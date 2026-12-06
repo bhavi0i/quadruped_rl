@@ -74,6 +74,54 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 56: 2026-12-05, D1 review at ~375M (20M steps of drill-ring training): rubble and slalom better, stairs not yet; the rear feet barely lift
+
+All numbers are local Mac evaluations: deterministic policy, 4 episodes per drill cell, 6 course
+layouts. They show direction only; success rates come from Amarel (report 52 rule).
+
+### 1. Drill rings at full size (level 1.0): share of obstacles passed (falls in 4 episodes)
+
+| Ring | C18 s1 before D1 (report 55) | D1 seed 0, 371M | D1 seed 1, 372M | D1 seed 2, 379M |
+|---|---|---|---|---|
+| rubble | 20 % (1) | **57 %** (0) | 43 % (1) | 20 % (0) |
+| hurdles | 93 % (0) | 81 % (2) | 90 % (1) | 90 % (0) |
+| ramp | 73 % (1) | 56 % (2) | 67 % (0) | 73 % (0) |
+| stairs | 67 % (1) | 50 % (2) | **20 % (3)** | 60 % (1) |
+| slalom | 60 % (2) | 71 % (1) | 60 % (2) | **75 %** (3) |
+
+- Better: rubble (seeds 0 and 1 pass 2–3× more fields, rubble stubs down from 10/s to 1–7/s),
+  slalom (two seeds).
+- Not yet: stairs are flat or worse. Stair stubs rose to 7–19/s at full size.
+- Hurdles, ramp: about unchanged. The hurdle and slalom rings already reached level 1.0 in
+  training; rubble, ramp and stairs are still at 0.7–0.75.
+- Touchdowns stay at 6–9/s (C18's calmer cadence is kept).
+
+### 2. Course benchmark (difficulty 0.5, 6 layouts) and gait checks
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| goal reached | 1 / 6 | 2 / 6 | **4 / 6** |
+| mean distance | 10.1 m | 16.3 m | 22.6 m |
+| speed (target 0.5) | 0.25 off | 0.41 m/s | 0.34 m/s |
+| trot match | 0.71 | 0.73 | 0.74 |
+| step height per leg FR / FL / RR / RL (cm) | — | 13.9 / 15.9 / **5.5 / 6.0** | 12.9 / 18.2 / **5.0 / 5.4** |
+
+### 3. Finding: the rear legs barely lift
+
+- The front feet lift 13–18 cm, the rear feet only 5–6 cm.
+- A 9 cm stair riser or an 11 cm hurdle needs more than that, so the rear feet hit the edges.
+  That matches the stair stubs above and the earlier stub counts on the course (report 53).
+- No change mid-run: D1 continues unchanged to 411M, so its effect can be judged cleanly.
+- Candidate for the next run: measure swing lift per leg (rear feet included) against the
+  obstacle ahead, or raise the stairs ring's share of simulations.
+
+Next review: when D1 finishes (411M), plus a validation on Amarel.
+
+Media: `docs/media/review_373M_20261205_2351/` (contact sheets for all seeds; course and walking
+videos for seed 2).
+
+---
+
 ## Report 55: 2026-12-05, a practice ring for every obstacle (D1). C18 walks more calmly but has lost the full-difficulty course
 
 **Group feedback:** the baseline walk across the course is still not smooth. The robot takes quick,

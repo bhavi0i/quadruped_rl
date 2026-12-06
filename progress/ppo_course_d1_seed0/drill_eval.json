@@ -1,0 +1,85 @@
+{
+ "model": "/Users/bhavi/Documents/GitHub/quadruped_rl/runs/_amarel_ppo/course_d1_seed0/ckpt_371005680_steps.zip",
+ "results": {
+  "rubble@0.7": {
+   "obstacles_passed": 2.75,
+   "pass_rate": 0.8461538461538461,
+   "falls": "0/4",
+   "speed": 0.4455535292857475,
+   "touchdowns_per_s": 8.2,
+   "stubs_per_s": 2.10625
+  },
+  "rubble@1.0": {
+   "obstacles_passed": 1.0,
+   "pass_rate": 0.5714285714285714,
+   "falls": "0/4",
+   "speed": 0.1940300176601481,
+   "touchdowns_per_s": 6.2625,
+   "stubs_per_s": 6.66875
+  },
+  "hurdles@0.7": {
+   "obstacles_passed": 5.25,
+   "pass_rate": 0.9545454545454546,
+   "falls": "0/4",
+   "speed": 0.29610589168984636,
+   "touchdowns_per_s": 8.8,
+   "stubs_per_s": 2.29375
+  },
+  "hurdles@1.0": {
+   "obstacles_passed": 3.25,
+   "pass_rate": 0.8125,
+   "falls": "2/4",
+   "speed": 0.27409875955588864,
+   "touchdowns_per_s": 8.65425759520753,
+   "stubs_per_s": 2.9525032092426184
+  },
+  "ramp@0.7": {
+   "obstacles_passed": 2.25,
+   "pass_rate": 0.8181818181818182,
+   "falls": "1/4",
+   "speed": 0.5034159837433829,
+   "touchdowns_per_s": 8.11046511627907,
+   "stubs_per_s": 0.10901162790697674
+  },
+  "ramp@1.0": {
+   "obstacles_passed": 1.25,
+   "pass_rate": 0.5555555555555556,
+   "falls": "2/4",
+   "speed": 0.4112226928024496,
+   "touchdowns_per_s": 7.935779816513762,
+   "stubs_per_s": 0.3486238532110092
+  },
+  "stairs@0.7": {
+   "obstacles_passed": 2.25,
+   "pass_rate": 0.6923076923076923,
+   "falls": "1/4",
+   "speed": 0.49360906505155705,
+   "touchdowns_per_s": 8.86860123899576,
+   "stubs_per_s": 2.396478643625693
+  },
+  "stairs@1.0": {
+   "obstacles_passed": 1.0,
+   "pass_rate": 0.5,
+   "falls": "2/4",
+   "speed": 0.28686585160497013,
+   "touchdowns_per_s": 7.066133108677338,
+   "stubs_per_s": 13.616259477674811
+  },
+  "slalom@0.7": {
+   "obstacles_passed": 8.75,
+   "pass_rate": 0.8974358974358975,
+   "falls": "2/4",
+   "speed": 0.42736900259965205,
+   "touchdowns_per_s": 9.053923596745276,
+   "stubs_per_s": 1.5584057371397046
+  },
+  "slalom@1.0": {
+   "obstacles_passed": 2.5,
+   "pass_rate": 0.7142857142857143,
+   "falls": "1/4",
+   "speed": 0.11884680076629428,
+   "touchdowns_per_s": 8.31346467561802,
+   "stubs_per_s": 0.1694064499937257
+  }
+ }
+}

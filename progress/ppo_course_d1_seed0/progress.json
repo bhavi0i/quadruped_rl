@@ -1,0 +1,3762 @@
+{
+ "arena": "course",
+ "difficulty": {
+  "rubble": 1.0,
+  "hurdles": 1.0,
+  "ramp": 1.0,
+  "stairs": 1.0,
+  "slalom": 1.0,
+  "drill_rubble": 0.7,
+  "drill_stairs": 0.7,
+  "drill_slalom": 1.0,
+  "drill_hurdles": 1.0,
+  "drill_ramp": 0.75
+ },
+ "history": [
+  {
+   "timesteps": 351442230,
+   "time": "2026-12-05 22:39",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.75,
+    "drill_hurdles": 0.75,
+    "drill_ramp": 0.7
+   },
+   "distance": 11.810410822438739,
+   "fall_rate": 0.445,
+   "goal_rate": 0.1,
+   "sections_or_laps": 3.81,
+   "speed": 0.29278982850568264,
+   "trot_match": 0.7157098659333104,
+   "body_contact_rate": 0.037508880485848516,
+   "by_arena": {
+    "course": {
+     "episodes": 63,
+     "distance": 7.131593694331559,
+     "fall_rate": 0.36507936507936506,
+     "goal_rate": 0.31746031746031744,
+     "sections_or_obstacles": 3.1587301587301586
+    },
+    "drill_hurdles": {
+     "episodes": 22,
+     "distance": 20.33275666605398,
+     "fall_rate": 0.36363636363636365,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 9.681818181818182
+    },
+    "drill_ramp": {
+     "episodes": 26,
+     "distance": 15.251131525533262,
+     "fall_rate": 0.5,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8076923076923077
+    },
+    "drill_rubble": {
+     "episodes": 24,
+     "distance": 12.292302215112182,
+     "fall_rate": 0.16666666666666666,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.7083333333333333
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 12.663169164119367,
+     "fall_rate": 0.5714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.928571428571429
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 11.333992045129,
+     "fall_rate": 0.6756756756756757,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.837837837837838
+    }
+   },
+   "clear_drill_slalom": 0.915,
+   "clear_drill_hurdles": 0.95
+  },
+  {
+   "timesteps": 351889830,
+   "time": "2026-12-05 22:40",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.75,
+    "drill_hurdles": 0.8,
+    "drill_ramp": 0.7
+   },
+   "distance": 12.961213016611973,
+   "fall_rate": 0.33,
+   "goal_rate": 0.135,
+   "sections_or_laps": 4.1,
+   "speed": 0.29750113510413617,
+   "trot_match": 0.7217303395889186,
+   "body_contact_rate": 0.050632260947274355,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 7.947614252424552,
+     "fall_rate": 0.3125,
+     "goal_rate": 0.421875,
+     "sections_or_obstacles": 3.578125
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 18.678372720594247,
+     "fall_rate": 0.28,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 9.32
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 21.993200016235292,
+     "fall_rate": 0.17391304347826086,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.782608695652174
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 15.185259169858805,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1538461538461537
+    },
+    "drill_slalom": {
+     "episodes": 27,
+     "distance": 11.815722691327046,
+     "fall_rate": 0.5555555555555556,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.407407407407407
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 11.341460619908458,
+     "fall_rate": 0.5142857142857142,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8571428571428572
+    }
+   },
+   "clear_drill_hurdles": 0.93
+  },
+  {
+   "timesteps": 352350600,
+   "time": "2026-12-05 22:42",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.8,
+    "drill_hurdles": 0.85,
+    "drill_ramp": 0.7
+   },
+   "distance": 14.547490950678835,
+   "fall_rate": 0.325,
+   "goal_rate": 0.09,
+   "sections_or_laps": 4.265,
+   "speed": 0.3053569792237371,
+   "trot_match": 0.7201114438874059,
+   "body_contact_rate": 0.04729908631204288,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 9.243737978683086,
+     "fall_rate": 0.2903225806451613,
+     "goal_rate": 0.2903225806451613,
+     "sections_or_obstacles": 3.467741935483871
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 21.205828117956894,
+     "fall_rate": 0.21739130434782608,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 9.73913043478261
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 22.182856190952048,
+     "fall_rate": 0.23809523809523808,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.761904761904762
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 17.67348404312245,
+     "fall_rate": 0.10714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4642857142857144
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 12.298389312588974,
+     "fall_rate": 0.6551724137931034,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.827586206896552
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 14.359501769240696,
+     "fall_rate": 0.40540540540540543,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4054054054054053
+    }
+   },
+   "clear_stairs": 0.61,
+   "clear_drill_slalom": 0.875,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.715,
+   "clear_drill_ramp": 0.765,
+   "clear_drill_rubble": 0.695
+  },
+  {
+   "timesteps": 352818000,
+   "time": "2026-12-05 22:43",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.85,
+    "drill_hurdles": 0.9,
+    "drill_ramp": 0.7
+   },
+   "distance": 14.22971264501507,
+   "fall_rate": 0.35,
+   "goal_rate": 0.06,
+   "sections_or_laps": 4.085,
+   "speed": 0.3003312577193469,
+   "trot_match": 0.7250058836114677,
+   "body_contact_rate": 0.046435601198117245,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 8.228371127107012,
+     "fall_rate": 0.38333333333333336,
+     "goal_rate": 0.2,
+     "sections_or_obstacles": 2.8833333333333333
+    },
+    "drill_hurdles": {
+     "episodes": 28,
+     "distance": 16.945854693263822,
+     "fall_rate": 0.4642857142857143,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.142857142857142
+    },
+    "drill_ramp": {
+     "episodes": 26,
+     "distance": 20.01877942270082,
+     "fall_rate": 0.38461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.269230769230769
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 18.242931471851865,
+     "fall_rate": 0.0,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.7777777777777777
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 11.894583053082217,
+     "fall_rate": 0.4827586206896552,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.620689655172414
+    },
+    "drill_stairs": {
+     "episodes": 30,
+     "distance": 17.325533556519996,
+     "fall_rate": 0.3333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.0
+    }
+   },
+   "clear_stairs": 0.59,
+   "clear_slalom": 0.76,
+   "clear_drill_slalom": 0.885,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.775,
+   "clear_drill_ramp": 0.76,
+   "clear_drill_rubble": 0.76,
+   "clear_ramp": 0.78,
+   "clear_hurdles": 0.85
+  },
+  {
+   "timesteps": 353257650,
+   "time": "2026-12-05 22:45",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.85,
+    "drill_hurdles": 0.95,
+    "drill_ramp": 0.7
+   },
+   "distance": 13.309282375273838,
+   "fall_rate": 0.365,
+   "goal_rate": 0.105,
+   "sections_or_laps": 3.925,
+   "speed": 0.2994377362149319,
+   "trot_match": 0.7271716137836916,
+   "body_contact_rate": 0.043621062208575,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 7.311123679321847,
+     "fall_rate": 0.36923076923076925,
+     "goal_rate": 0.3230769230769231,
+     "sections_or_obstacles": 3.0615384615384613
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 17.326116603458107,
+     "fall_rate": 0.44,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.08
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 21.670490157085503,
+     "fall_rate": 0.19047619047619047,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.761904761904762
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 18.740513833437625,
+     "fall_rate": 0.1111111111111111,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.740740740740741
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 10.777591805995359,
+     "fall_rate": 0.5517241379310345,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.896551724137931
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 14.54109671627025,
+     "fall_rate": 0.45454545454545453,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4545454545454546
+    }
+   },
+   "clear_stairs": 0.57,
+   "clear_slalom": 0.76,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.75,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.775,
+   "clear_ramp": 0.75,
+   "clear_rubble": 0.76,
+   "clear_hurdles": 0.81
+  },
+  {
+   "timesteps": 353726400,
+   "time": "2026-12-05 22:46",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.9,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.7
+   },
+   "distance": 14.518903494991052,
+   "fall_rate": 0.32,
+   "goal_rate": 0.115,
+   "sections_or_laps": 4.26,
+   "speed": 0.30765372582799955,
+   "trot_match": 0.7225696,
+   "body_contact_rate": 0.045499733333333334,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 8.135924704800024,
+     "fall_rate": 0.3230769230769231,
+     "goal_rate": 0.35384615384615387,
+     "sections_or_obstacles": 3.523076923076923
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 19.692058755651725,
+     "fall_rate": 0.30434782608695654,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 9.434782608695652
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 21.921477839508924,
+     "fall_rate": 0.24,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.76
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 19.93223486565341,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.0384615384615383
+    },
+    "drill_slalom": {
+     "episodes": 27,
+     "distance": 11.223733727427835,
+     "fall_rate": 0.5555555555555556,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.185185185185185
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 16.256246431498703,
+     "fall_rate": 0.38235294117647056,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.676470588235294
+    }
+   },
+   "clear_stairs": 0.56,
+   "clear_slalom": 0.74,
+   "clear_drill_slalom": 0.87,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.72,
+   "clear_drill_ramp": 0.76,
+   "clear_drill_rubble": 0.79,
+   "clear_ramp": 0.74,
+   "clear_rubble": 0.79,
+   "clear_hurdles": 0.81
+  },
+  {
+   "timesteps": 354187350,
+   "time": "2026-12-05 22:48",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.9,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 13.058912799507755,
+   "fall_rate": 0.36,
+   "goal_rate": 0.115,
+   "sections_or_laps": 3.915,
+   "speed": 0.2837587380938813,
+   "trot_match": 0.7213775897602777,
+   "body_contact_rate": 0.0477253498210218,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 7.597616993318122,
+     "fall_rate": 0.3,
+     "goal_rate": 0.38333333333333336,
+     "sections_or_obstacles": 3.2666666666666666
+    },
+    "drill_hurdles": {
+     "episodes": 29,
+     "distance": 15.049398390583043,
+     "fall_rate": 0.41379310344827586,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.586206896551724
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 22.95799157463183,
+     "fall_rate": 0.18181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.9545454545454546
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 18.386993745670914,
+     "fall_rate": 0.11538461538461539,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.6153846153846154
+    },
+    "drill_slalom": {
+     "episodes": 30,
+     "distance": 8.809779718550226,
+     "fall_rate": 0.7333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.066666666666666
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 14.304907375445595,
+     "fall_rate": 0.3939393939393939,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.484848484848485
+    }
+   },
+   "clear_stairs": 0.58,
+   "clear_slalom": 0.78,
+   "clear_drill_hurdles": 0.93,
+   "clear_drill_stairs": 0.735,
+   "clear_drill_ramp": 0.8,
+   "clear_drill_rubble": 0.765,
+   "clear_ramp": 0.71,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.76
+  },
+  {
+   "timesteps": 354640500,
+   "time": "2026-12-05 22:49",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.95,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.993126947669127,
+   "fall_rate": 0.335,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.805,
+   "speed": 0.27348477247777203,
+   "trot_match": 0.7223049762771709,
+   "body_contact_rate": 0.059472580823127,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 7.945347814816272,
+     "fall_rate": 0.31666666666666665,
+     "goal_rate": 0.25,
+     "sections_or_obstacles": 3.0166666666666666
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 15.45310689482686,
+     "fall_rate": 0.44,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.6
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 19.30777831678857,
+     "fall_rate": 0.28,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.44
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 14.390377884474935,
+     "fall_rate": 0.1111111111111111,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.962962962962963
+    },
+    "drill_slalom": {
+     "episodes": 31,
+     "distance": 10.78068290771993,
+     "fall_rate": 0.5806451612903226,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.032258064516129
+    },
+    "drill_stairs": {
+     "episodes": 32,
+     "distance": 16.566906791697566,
+     "fall_rate": 0.28125,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.78125
+    }
+   },
+   "clear_stairs": 0.59,
+   "clear_slalom": 0.79,
+   "clear_drill_slalom": 0.86,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.755,
+   "clear_drill_rubble": 0.73,
+   "clear_ramp": 0.65,
+   "clear_rubble": 0.82,
+   "clear_hurdles": 0.77
+  },
+  {
+   "timesteps": 355119000,
+   "time": "2026-12-05 22:50",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 0.95,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 13.28782653189612,
+   "fall_rate": 0.27,
+   "goal_rate": 0.095,
+   "sections_or_laps": 3.885,
+   "speed": 0.27818843034846463,
+   "trot_match": 0.7230397074190178,
+   "body_contact_rate": 0.051157784743991644,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 8.345971156748659,
+     "fall_rate": 0.265625,
+     "goal_rate": 0.296875,
+     "sections_or_obstacles": 3.0625
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 16.58929459436101,
+     "fall_rate": 0.3333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.25925925925926
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 20.300874354632864,
+     "fall_rate": 0.20833333333333334,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 14.028481222470463,
+     "fall_rate": 0.10714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9285714285714286
+    },
+    "drill_slalom": {
+     "episodes": 24,
+     "distance": 12.181341386868537,
+     "fall_rate": 0.25,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.75
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 15.246713523465337,
+     "fall_rate": 0.42424242424242425,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.484848484848485
+    }
+   },
+   "clear_stairs": 0.59,
+   "clear_slalom": 0.76,
+   "clear_drill_hurdles": 0.93,
+   "clear_drill_stairs": 0.745,
+   "clear_drill_rubble": 0.7,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.81,
+   "clear_hurdles": 0.75
+  },
+  {
+   "timesteps": 355567890,
+   "time": "2026-12-05 22:52",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.059202674932271,
+   "fall_rate": 0.38,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.45,
+   "speed": 0.2637714968176077,
+   "trot_match": 0.723119806634142,
+   "body_contact_rate": 0.05614961349105572,
+   "by_arena": {
+    "course": {
+     "episodes": 59,
+     "distance": 9.002192047056955,
+     "fall_rate": 0.3050847457627119,
+     "goal_rate": 0.2542372881355932,
+     "sections_or_obstacles": 3.2711864406779663
+    },
+    "drill_hurdles": {
+     "episodes": 26,
+     "distance": 15.374579791174794,
+     "fall_rate": 0.46153846153846156,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.653846153846154
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 18.954755417832803,
+     "fall_rate": 0.4166666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3333333333333335
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 14.936770582036383,
+     "fall_rate": 0.0,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.16
+    },
+    "drill_slalom": {
+     "episodes": 27,
+     "distance": 7.705304034558056,
+     "fall_rate": 0.4074074074074074,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.296296296296297
+    },
+    "drill_stairs": {
+     "episodes": 39,
+     "distance": 11.399885285322695,
+     "fall_rate": 0.6410256410256411,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8461538461538463
+    }
+   },
+   "clear_stairs": 0.53,
+   "clear_slalom": 0.74,
+   "clear_drill_slalom": 0.84,
+   "clear_drill_hurdles": 0.93,
+   "clear_drill_stairs": 0.705,
+   "clear_drill_ramp": 0.755,
+   "clear_drill_rubble": 0.685,
+   "clear_ramp": 0.71,
+   "clear_rubble": 0.79,
+   "clear_hurdles": 0.83
+  },
+  {
+   "timesteps": 356017710,
+   "time": "2026-12-05 22:53",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.01436554161417,
+   "fall_rate": 0.415,
+   "goal_rate": 0.095,
+   "sections_or_laps": 3.08,
+   "speed": 0.2499251452828662,
+   "trot_match": 0.7245809434885065,
+   "body_contact_rate": 0.06519052065270553,
+   "by_arena": {
+    "course": {
+     "episodes": 63,
+     "distance": 7.45393598529836,
+     "fall_rate": 0.42857142857142855,
+     "goal_rate": 0.30158730158730157,
+     "sections_or_obstacles": 3.0317460317460316
+    },
+    "drill_hurdles": {
+     "episodes": 22,
+     "distance": 15.731989392366916,
+     "fall_rate": 0.3181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.545454545454546
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 20.785742422359686,
+     "fall_rate": 0.36,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.52
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 12.022137036757297,
+     "fall_rate": 0.04,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.72
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 5.905234039405228,
+     "fall_rate": 0.6071428571428571,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.2142857142857144
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 10.85480635231606,
+     "fall_rate": 0.5945945945945946,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.7027027027027026
+    }
+   },
+   "clear_stairs": 0.53,
+   "clear_slalom": 0.74,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.655,
+   "clear_drill_ramp": 0.75,
+   "clear_drill_rubble": 0.7,
+   "clear_ramp": 0.78,
+   "clear_rubble": 0.78,
+   "clear_hurdles": 0.8
+  },
+  {
+   "timesteps": 356442570,
+   "time": "2026-12-05 22:54",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.544137181817938,
+   "fall_rate": 0.445,
+   "goal_rate": 0.03,
+   "sections_or_laps": 3.12,
+   "speed": 0.25471042618543865,
+   "trot_match": 0.7230411194275761,
+   "body_contact_rate": 0.05682813161982771,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 6.45490144238067,
+     "fall_rate": 0.5,
+     "goal_rate": 0.1,
+     "sections_or_obstacles": 2.2666666666666666
+    },
+    "drill_hurdles": {
+     "episodes": 31,
+     "distance": 14.70915903441013,
+     "fall_rate": 0.5483870967741935,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.870967741935484
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 21.82110001368057,
+     "fall_rate": 0.2727272727272727,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.727272727272727
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 14.660460611775845,
+     "fall_rate": 0.19230769230769232,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1153846153846154
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 5.893902491611106,
+     "fall_rate": 0.5517241379310345,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.103448275862069
+    },
+    "drill_stairs": {
+     "episodes": 32,
+     "distance": 13.543439727817695,
+     "fall_rate": 0.46875,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1875
+    }
+   },
+   "clear_stairs": 0.53,
+   "clear_slalom": 0.69,
+   "clear_drill_slalom": 0.765,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.77,
+   "clear_drill_rubble": 0.695,
+   "clear_ramp": 0.78,
+   "clear_rubble": 0.73,
+   "clear_hurdles": 0.74
+  },
+  {
+   "timesteps": 356883420,
+   "time": "2026-12-05 22:56",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.726494746159265,
+   "fall_rate": 0.47,
+   "goal_rate": 0.045,
+   "sections_or_laps": 3.15,
+   "speed": 0.2577153157197764,
+   "trot_match": 0.7272802540546671,
+   "body_contact_rate": 0.059734603606668935,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 7.6345699796816975,
+     "fall_rate": 0.45,
+     "goal_rate": 0.15,
+     "sections_or_obstacles": 2.75
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 17.52789887410959,
+     "fall_rate": 0.391304347826087,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.08695652173913
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 18.896448285915266,
+     "fall_rate": 0.30434782608695654,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.260869565217391
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 17.14349900660587,
+     "fall_rate": 0.23076923076923078,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5384615384615383
+    },
+    "drill_slalom": {
+     "episodes": 31,
+     "distance": 5.764717190178926,
+     "fall_rate": 0.6451612903225806,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.838709677419355
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 11.487231316299457,
+     "fall_rate": 0.6756756756756757,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.972972972972973
+    }
+   },
+   "clear_stairs": 0.5,
+   "clear_slalom": 0.66,
+   "clear_drill_slalom": 0.735,
+   "clear_drill_hurdles": 0.935,
+   "clear_drill_stairs": 0.71,
+   "clear_drill_ramp": 0.75,
+   "clear_drill_rubble": 0.715,
+   "clear_ramp": 0.77,
+   "clear_rubble": 0.7,
+   "clear_hurdles": 0.71
+  },
+  {
+   "timesteps": 357345900,
+   "time": "2026-12-05 22:57",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.809101087737846,
+   "fall_rate": 0.37,
+   "goal_rate": 0.06,
+   "sections_or_laps": 3.325,
+   "speed": 0.25341237559800023,
+   "trot_match": 0.7256357031655423,
+   "body_contact_rate": 0.07071008476042208,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 7.384853778022448,
+     "fall_rate": 0.46774193548387094,
+     "goal_rate": 0.1935483870967742,
+     "sections_or_obstacles": 2.9838709677419355
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 14.930864268986333,
+     "fall_rate": 0.5555555555555556,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.222222222222222
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 21.846807513886144,
+     "fall_rate": 0.125,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.8333333333333335
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 16.07562234233345,
+     "fall_rate": 0.038461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3076923076923075
+    },
+    "drill_slalom": {
+     "episodes": 30,
+     "distance": 5.989950767947823,
+     "fall_rate": 0.4666666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.2333333333333334
+    },
+    "drill_stairs": {
+     "episodes": 31,
+     "distance": 12.220576250812082,
+     "fall_rate": 0.3870967741935484,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.935483870967742
+    }
+   },
+   "clear_stairs": 0.46,
+   "clear_slalom": 0.66,
+   "clear_drill_slalom": 0.745,
+   "clear_drill_hurdles": 0.895,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.78,
+   "clear_drill_rubble": 0.735,
+   "clear_ramp": 0.7,
+   "clear_rubble": 0.69,
+   "clear_hurdles": 0.75
+  },
+  {
+   "timesteps": 357785550,
+   "time": "2026-12-05 22:58",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.994046693490946,
+   "fall_rate": 0.44,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.26,
+   "speed": 0.2696276256403909,
+   "trot_match": 0.7270300238826339,
+   "body_contact_rate": 0.049839645172296144,
+   "by_arena": {
+    "course": {
+     "episodes": 59,
+     "distance": 7.660387347307236,
+     "fall_rate": 0.423728813559322,
+     "goal_rate": 0.23728813559322035,
+     "sections_or_obstacles": 2.9152542372881354
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 16.396020057248723,
+     "fall_rate": 0.36,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.76
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 20.47208112428366,
+     "fall_rate": 0.30434782608695654,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4782608695652173
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 15.174137333154773,
+     "fall_rate": 0.17857142857142858,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1785714285714284
+    },
+    "drill_slalom": {
+     "episodes": 26,
+     "distance": 6.491654266547114,
+     "fall_rate": 0.6538461538461539,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.5
+    },
+    "drill_stairs": {
+     "episodes": 39,
+     "distance": 12.113570811763115,
+     "fall_rate": 0.6410256410256411,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9743589743589745
+    }
+   },
+   "clear_stairs": 0.41,
+   "clear_slalom": 0.69,
+   "clear_drill_slalom": 0.785,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.78,
+   "clear_drill_rubble": 0.705,
+   "clear_ramp": 0.7,
+   "clear_rubble": 0.7,
+   "clear_hurdles": 0.82
+  },
+  {
+   "timesteps": 358192200,
+   "time": "2026-12-05 23:00",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.13643523111597,
+   "fall_rate": 0.43,
+   "goal_rate": 0.11,
+   "sections_or_laps": 3.34,
+   "speed": 0.26536515390825854,
+   "trot_match": 0.722995204721505,
+   "body_contact_rate": 0.050726669125783844,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 7.413928697789883,
+     "fall_rate": 0.40625,
+     "goal_rate": 0.34375,
+     "sections_or_obstacles": 3.25
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 15.522454684931793,
+     "fall_rate": 0.56,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.44
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 15.961420299150872,
+     "fall_rate": 0.4782608695652174,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.826086956521739
+    },
+    "drill_rubble": {
+     "episodes": 29,
+     "distance": 12.168181649655246,
+     "fall_rate": 0.2413793103448276,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.5172413793103448
+    },
+    "drill_slalom": {
+     "episodes": 30,
+     "distance": 7.669824582202076,
+     "fall_rate": 0.5666666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.1
+    },
+    "drill_stairs": {
+     "episodes": 29,
+     "distance": 14.298261043269385,
+     "fall_rate": 0.3793103448275862,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2413793103448274
+    }
+   },
+   "clear_stairs": 0.43,
+   "clear_slalom": 0.73,
+   "clear_drill_slalom": 0.805,
+   "clear_drill_hurdles": 0.915,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.67,
+   "clear_ramp": 0.7,
+   "clear_rubble": 0.73,
+   "clear_hurdles": 0.86
+  },
+  {
+   "timesteps": 358663740,
+   "time": "2026-12-05 23:01",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.991898887838657,
+   "fall_rate": 0.36,
+   "goal_rate": 0.085,
+   "sections_or_laps": 3.415,
+   "speed": 0.2552274703776806,
+   "trot_match": 0.7248907833905925,
+   "body_contact_rate": 0.041207532764982825,
+   "by_arena": {
+    "course": {
+     "episodes": 63,
+     "distance": 6.7267047982521335,
+     "fall_rate": 0.4126984126984127,
+     "goal_rate": 0.2698412698412698,
+     "sections_or_obstacles": 2.984126984126984
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 16.917957641983723,
+     "fall_rate": 0.25,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.083333333333334
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 21.540242106671425,
+     "fall_rate": 0.17391304347826086,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.652173913043478
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 14.914983737155328,
+     "fall_rate": 0.14814814814814814,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.185185185185185
+    },
+    "drill_slalom": {
+     "episodes": 25,
+     "distance": 8.00050069253557,
+     "fall_rate": 0.4,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.12
+    },
+    "drill_stairs": {
+     "episodes": 38,
+     "distance": 12.379572242110838,
+     "fall_rate": 0.5789473684210527,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0526315789473686
+    }
+   },
+   "clear_stairs": 0.46,
+   "clear_slalom": 0.8,
+   "clear_drill_slalom": 0.82,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.68,
+   "clear_drill_ramp": 0.72,
+   "clear_drill_rubble": 0.68,
+   "clear_ramp": 0.71,
+   "clear_rubble": 0.75,
+   "clear_hurdles": 0.82
+  },
+  {
+   "timesteps": 359112030,
+   "time": "2026-12-05 23:02",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.41053610723798,
+   "fall_rate": 0.39,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.63,
+   "speed": 0.2752289897859368,
+   "trot_match": 0.7252777220103058,
+   "body_contact_rate": 0.04853554618662027,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 6.453645013830073,
+     "fall_rate": 0.46153846153846156,
+     "goal_rate": 0.23076923076923078,
+     "sections_or_obstacles": 2.8615384615384616
+    },
+    "drill_hurdles": {
+     "episodes": 29,
+     "distance": 13.724141015207241,
+     "fall_rate": 0.5517241379310345,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.689655172413793
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 20.894276819891328,
+     "fall_rate": 0.21739130434782608,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5652173913043477
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 15.840512054551546,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1923076923076925
+    },
+    "drill_slalom": {
+     "episodes": 24,
+     "distance": 11.063719023667772,
+     "fall_rate": 0.4166666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.166666666666667
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 15.353614220114071,
+     "fall_rate": 0.45454545454545453,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.484848484848485
+    }
+   },
+   "clear_stairs": 0.52,
+   "clear_slalom": 0.82,
+   "clear_drill_slalom": 0.875,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.705,
+   "clear_drill_ramp": 0.72,
+   "clear_drill_rubble": 0.705,
+   "clear_ramp": 0.68,
+   "clear_rubble": 0.74,
+   "clear_hurdles": 0.79
+  },
+  {
+   "timesteps": 359550330,
+   "time": "2026-12-05 23:04",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.170078077721003,
+   "fall_rate": 0.445,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.265,
+   "speed": 0.2503421393356986,
+   "trot_match": 0.7209588181610769,
+   "body_contact_rate": 0.054125028519279035,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 6.907222860146621,
+     "fall_rate": 0.5230769230769231,
+     "goal_rate": 0.2153846153846154,
+     "sections_or_obstacles": 2.9384615384615387
+    },
+    "drill_hurdles": {
+     "episodes": 29,
+     "distance": 14.223264480214734,
+     "fall_rate": 0.5172413793103449,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.793103448275862
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 20.325973732518513,
+     "fall_rate": 0.36363636363636365,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4545454545454546
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 11.806147517374017,
+     "fall_rate": 0.15384615384615385,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.6538461538461537
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 6.496037642877085,
+     "fall_rate": 0.5862068965517241,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.413793103448276
+    },
+    "drill_stairs": {
+     "episodes": 29,
+     "distance": 14.82948656889227,
+     "fall_rate": 0.3793103448275862,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3793103448275863
+    }
+   },
+   "clear_stairs": 0.47,
+   "clear_slalom": 0.85,
+   "clear_drill_slalom": 0.825,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.735,
+   "clear_drill_ramp": 0.745,
+   "clear_drill_rubble": 0.71,
+   "clear_ramp": 0.65,
+   "clear_rubble": 0.74,
+   "clear_hurdles": 0.76
+  },
+  {
+   "timesteps": 360012300,
+   "time": "2026-12-05 23:05",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.116471664488023,
+   "fall_rate": 0.365,
+   "goal_rate": 0.065,
+   "sections_or_laps": 3.45,
+   "speed": 0.2618320423689091,
+   "trot_match": 0.7219878996471633,
+   "body_contact_rate": 0.04901833452388683,
+   "by_arena": {
+    "course": {
+     "episodes": 61,
+     "distance": 7.674177971226183,
+     "fall_rate": 0.4262295081967213,
+     "goal_rate": 0.21311475409836064,
+     "sections_or_obstacles": 2.918032786885246
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 16.070591246334782,
+     "fall_rate": 0.36,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.28
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 19.869494351805407,
+     "fall_rate": 0.21739130434782608,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.391304347826087
+    },
+    "drill_rubble": {
+     "episodes": 29,
+     "distance": 12.993077303062215,
+     "fall_rate": 0.13793103448275862,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.6896551724137931
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 9.183456583624436,
+     "fall_rate": 0.5517241379310345,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.206896551724138
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 13.7359649299697,
+     "fall_rate": 0.3939393939393939,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.272727272727273
+    }
+   },
+   "clear_stairs": 0.45,
+   "clear_slalom": 0.8,
+   "clear_drill_slalom": 0.825,
+   "clear_drill_hurdles": 0.915,
+   "clear_drill_stairs": 0.715,
+   "clear_drill_ramp": 0.725,
+   "clear_drill_rubble": 0.67,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.72,
+   "clear_hurdles": 0.76
+  },
+  {
+   "timesteps": 360456900,
+   "time": "2026-12-05 23:07",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.703786814734553,
+   "fall_rate": 0.355,
+   "goal_rate": 0.105,
+   "sections_or_laps": 3.605,
+   "speed": 0.27551108022823756,
+   "trot_match": 0.7236920827710301,
+   "body_contact_rate": 0.05153621232568601,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 7.654646273558267,
+     "fall_rate": 0.453125,
+     "goal_rate": 0.328125,
+     "sections_or_obstacles": 3.140625
+    },
+    "drill_hurdles": {
+     "episodes": 22,
+     "distance": 17.857096682322325,
+     "fall_rate": 0.22727272727272727,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.727272727272727
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 20.170531892814378,
+     "fall_rate": 0.24,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.32
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 15.022919072286363,
+     "fall_rate": 0.07407407407407407,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.074074074074074
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 7.821880537097492,
+     "fall_rate": 0.4827586206896552,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.275862068965517
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 15.796582623641568,
+     "fall_rate": 0.45454545454545453,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.727272727272727
+    }
+   },
+   "clear_stairs": 0.53,
+   "clear_slalom": 0.78,
+   "clear_drill_slalom": 0.83,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.735,
+   "clear_drill_ramp": 0.715,
+   "clear_drill_rubble": 0.665,
+   "clear_ramp": 0.73,
+   "clear_rubble": 0.72,
+   "clear_hurdles": 0.76
+  },
+  {
+   "timesteps": 360881190,
+   "time": "2026-12-05 23:08",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.870459898274913,
+   "fall_rate": 0.4,
+   "goal_rate": 0.095,
+   "sections_or_laps": 3.38,
+   "speed": 0.2534349168911828,
+   "trot_match": 0.7231280492116241,
+   "body_contact_rate": 0.05811355440854133,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 6.6632912118881915,
+     "fall_rate": 0.38461538461538464,
+     "goal_rate": 0.2923076923076923,
+     "sections_or_obstacles": 3.0615384615384613
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 15.968110706813397,
+     "fall_rate": 0.4583333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.125
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 16.052427289787012,
+     "fall_rate": 0.34782608695652173,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8695652173913044
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 13.893583676397748,
+     "fall_rate": 0.16,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.92
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 7.565623267454348,
+     "fall_rate": 0.6206896551724138,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.241379310344827
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 12.405732340809061,
+     "fall_rate": 0.4117647058823529,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0
+    }
+   },
+   "clear_stairs": 0.51,
+   "clear_slalom": 0.77,
+   "clear_drill_slalom": 0.805,
+   "clear_drill_hurdles": 0.93,
+   "clear_drill_stairs": 0.725,
+   "clear_drill_ramp": 0.705,
+   "clear_drill_rubble": 0.695,
+   "clear_ramp": 0.73,
+   "clear_rubble": 0.74,
+   "clear_hurdles": 0.73
+  },
+  {
+   "timesteps": 361343640,
+   "time": "2026-12-05 23:09",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.266671327934823,
+   "fall_rate": 0.375,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.645,
+   "speed": 0.2529897165206661,
+   "trot_match": 0.7215996323926911,
+   "body_contact_rate": 0.05823980970915775,
+   "by_arena": {
+    "course": {
+     "episodes": 61,
+     "distance": 6.369746125080842,
+     "fall_rate": 0.4098360655737705,
+     "goal_rate": 0.2459016393442623,
+     "sections_or_obstacles": 2.901639344262295
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 18.39645741139791,
+     "fall_rate": 0.32,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.96
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 20.16176037746123,
+     "fall_rate": 0.21739130434782608,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4782608695652173
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 14.40035687181623,
+     "fall_rate": 0.10714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8928571428571428
+    },
+    "drill_slalom": {
+     "episodes": 31,
+     "distance": 8.36217982458424,
+     "fall_rate": 0.6129032258064516,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.451612903225806
+    },
+    "drill_stairs": {
+     "episodes": 32,
+     "distance": 14.959695656797223,
+     "fall_rate": 0.46875,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5
+    }
+   },
+   "clear_stairs": 0.47,
+   "clear_slalom": 0.77,
+   "clear_drill_slalom": 0.82,
+   "clear_drill_hurdles": 0.945,
+   "clear_drill_stairs": 0.725,
+   "clear_drill_ramp": 0.715,
+   "clear_drill_rubble": 0.67,
+   "clear_ramp": 0.73,
+   "clear_rubble": 0.73,
+   "clear_hurdles": 0.72
+  },
+  {
+   "timesteps": 361771980,
+   "time": "2026-12-05 23:11",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.722760161052083,
+   "fall_rate": 0.41,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.18,
+   "speed": 0.24632645452226384,
+   "trot_match": 0.7209769108652005,
+   "body_contact_rate": 0.05794695802399963,
+   "by_arena": {
+    "course": {
+     "episodes": 66,
+     "distance": 6.0422947228321435,
+     "fall_rate": 0.4696969696969697,
+     "goal_rate": 0.22727272727272727,
+     "sections_or_obstacles": 3.0
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 13.05433826345975,
+     "fall_rate": 0.4583333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.166666666666667
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 20.378335827438733,
+     "fall_rate": 0.18181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4545454545454546
+    },
+    "drill_rubble": {
+     "episodes": 24,
+     "distance": 12.9083900927441,
+     "fall_rate": 0.041666666666666664,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8333333333333333
+    },
+    "drill_slalom": {
+     "episodes": 30,
+     "distance": 7.536709242491735,
+     "fall_rate": 0.6666666666666666,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.9
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 13.183248072829368,
+     "fall_rate": 0.4411764705882353,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2058823529411766
+    }
+   },
+   "clear_stairs": 0.4,
+   "clear_slalom": 0.79,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.745,
+   "clear_drill_ramp": 0.725,
+   "clear_drill_rubble": 0.665,
+   "clear_ramp": 0.67,
+   "clear_rubble": 0.7,
+   "clear_hurdles": 0.73
+  },
+  {
+   "timesteps": 362256030,
+   "time": "2026-12-05 23:12",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 13.274930508825198,
+   "fall_rate": 0.36,
+   "goal_rate": 0.055,
+   "sections_or_laps": 3.73,
+   "speed": 0.2738099674567221,
+   "trot_match": 0.7273608098336949,
+   "body_contact_rate": 0.043598801776675966,
+   "by_arena": {
+    "course": {
+     "episodes": 61,
+     "distance": 7.391578903186306,
+     "fall_rate": 0.4426229508196721,
+     "goal_rate": 0.18032786885245902,
+     "sections_or_obstacles": 3.0
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 16.97929079874625,
+     "fall_rate": 0.4444444444444444,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.11111111111111
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 22.578951496451,
+     "fall_rate": 0.14285714285714285,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.7142857142857144
+    },
+    "drill_rubble": {
+     "episodes": 29,
+     "distance": 18.07459418971546,
+     "fall_rate": 0.0,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.6206896551724137
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 8.588345683750966,
+     "fall_rate": 0.4642857142857143,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.428571428571429
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 14.90776603036118,
+     "fall_rate": 0.5,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5588235294117645
+    }
+   },
+   "clear_stairs": 0.4,
+   "clear_slalom": 0.75,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.755,
+   "clear_drill_ramp": 0.735,
+   "clear_drill_rubble": 0.71,
+   "clear_ramp": 0.63,
+   "clear_rubble": 0.76,
+   "clear_hurdles": 0.81
+  },
+  {
+   "timesteps": 362690580,
+   "time": "2026-12-05 23:13",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.75092602082614,
+   "fall_rate": 0.37,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.225,
+   "speed": 0.26132971762787566,
+   "trot_match": 0.7229846968127949,
+   "body_contact_rate": 0.06144747439880336,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 7.04527212601587,
+     "fall_rate": 0.453125,
+     "goal_rate": 0.21875,
+     "sections_or_obstacles": 2.78125
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 15.698664960714925,
+     "fall_rate": 0.391304347826087,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.260869565217392
+    },
+    "drill_ramp": {
+     "episodes": 26,
+     "distance": 17.666500969790526,
+     "fall_rate": 0.3076923076923077,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1923076923076925
+    },
+    "drill_rubble": {
+     "episodes": 22,
+     "distance": 16.58264038995139,
+     "fall_rate": 0.045454545454545456,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.409090909090909
+    },
+    "drill_slalom": {
+     "episodes": 24,
+     "distance": 8.375759458571503,
+     "fall_rate": 0.25,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.416666666666667
+    },
+    "drill_stairs": {
+     "episodes": 41,
+     "distance": 12.513491541574856,
+     "fall_rate": 0.5121951219512195,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.048780487804878
+    }
+   },
+   "clear_stairs": 0.41,
+   "clear_slalom": 0.77,
+   "clear_drill_slalom": 0.825,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.73,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.74,
+   "clear_ramp": 0.63,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.8
+  },
+  {
+   "timesteps": 363157440,
+   "time": "2026-12-05 23:15",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.00871327196787,
+   "fall_rate": 0.34,
+   "goal_rate": 0.05,
+   "sections_or_laps": 3.63,
+   "speed": 0.24554681915469898,
+   "trot_match": 0.7235836224992503,
+   "body_contact_rate": 0.055631238486912565,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 6.299807424636304,
+     "fall_rate": 0.4375,
+     "goal_rate": 0.15625,
+     "sections_or_obstacles": 2.875
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 15.890330601352836,
+     "fall_rate": 0.37037037037037035,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.62962962962963
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 20.289534123535955,
+     "fall_rate": 0.2727272727272727,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 15.156434894114,
+     "fall_rate": 0.0,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.142857142857143
+    },
+    "drill_slalom": {
+     "episodes": 26,
+     "distance": 10.78763168572791,
+     "fall_rate": 0.38461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.884615384615385
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 12.675384890861059,
+     "fall_rate": 0.42424242424242425,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0606060606060606
+    }
+   },
+   "clear_stairs": 0.36,
+   "clear_slalom": 0.8,
+   "clear_drill_slalom": 0.875,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.73,
+   "clear_ramp": 0.6,
+   "clear_rubble": 0.8,
+   "clear_hurdles": 0.81
+  },
+  {
+   "timesteps": 363618990,
+   "time": "2026-12-05 23:16",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.764672610728429,
+   "fall_rate": 0.38,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.48,
+   "speed": 0.2578068833068742,
+   "trot_match": 0.7259175603943234,
+   "body_contact_rate": 0.05354782797096739,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 7.426907040035156,
+     "fall_rate": 0.41935483870967744,
+     "goal_rate": 0.22580645161290322,
+     "sections_or_obstacles": 3.1774193548387095
+    },
+    "drill_hurdles": {
+     "episodes": 33,
+     "distance": 11.94048003889709,
+     "fall_rate": 0.5757575757575758,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.787878787878788
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 21.403805271930885,
+     "fall_rate": 0.18181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.590909090909091
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 13.341098497391338,
+     "fall_rate": 0.14285714285714285,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8214285714285714
+    },
+    "drill_slalom": {
+     "episodes": 20,
+     "distance": 11.427608317290742,
+     "fall_rate": 0.2,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.5
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 12.155537260704293,
+     "fall_rate": 0.5428571428571428,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0
+    }
+   },
+   "clear_stairs": 0.4,
+   "clear_slalom": 0.74,
+   "clear_drill_slalom": 0.87,
+   "clear_drill_hurdles": 0.88,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.75,
+   "clear_drill_rubble": 0.71,
+   "clear_ramp": 0.61,
+   "clear_rubble": 0.83,
+   "clear_hurdles": 0.79
+  },
+  {
+   "timesteps": 364055070,
+   "time": "2026-12-05 23:17",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.304289984501883,
+   "fall_rate": 0.43,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.36,
+   "speed": 0.25191731224358754,
+   "trot_match": 0.7261718033388369,
+   "body_contact_rate": 0.04954595487066593,
+   "by_arena": {
+    "course": {
+     "episodes": 66,
+     "distance": 6.389988220478816,
+     "fall_rate": 0.5151515151515151,
+     "goal_rate": 0.21212121212121213,
+     "sections_or_obstacles": 2.742424242424242
+    },
+    "drill_hurdles": {
+     "episodes": 22,
+     "distance": 15.629715594854686,
+     "fall_rate": 0.3181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.5
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 18.13125876210928,
+     "fall_rate": 0.4166666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.125
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 11.87896851084462,
+     "fall_rate": 0.04,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.68
+    },
+    "drill_slalom": {
+     "episodes": 26,
+     "distance": 11.139874696569459,
+     "fall_rate": 0.46153846153846156,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.0
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 12.79740178620074,
+     "fall_rate": 0.5945945945945946,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.081081081081081
+    }
+   },
+   "clear_stairs": 0.39,
+   "clear_slalom": 0.75,
+   "clear_drill_slalom": 0.87,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.73,
+   "clear_drill_rubble": 0.67,
+   "clear_ramp": 0.58,
+   "clear_rubble": 0.82,
+   "clear_hurdles": 0.78
+  },
+  {
+   "timesteps": 364473330,
+   "time": "2026-12-05 23:19",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.938180035560997,
+   "fall_rate": 0.48,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.3,
+   "speed": 0.2580311094549036,
+   "trot_match": 0.7255277817625401,
+   "body_contact_rate": 0.049677234256204274,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 6.513841049869873,
+     "fall_rate": 0.5384615384615384,
+     "goal_rate": 0.2153846153846154,
+     "sections_or_obstacles": 2.9692307692307693
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 16.346270572581517,
+     "fall_rate": 0.391304347826087,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.826086956521739
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 17.379595279941256,
+     "fall_rate": 0.34782608695652173,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0869565217391304
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 15.187483373161822,
+     "fall_rate": 0.28,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.16
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 7.904093135827355,
+     "fall_rate": 0.6071428571428571,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.25
+    },
+    "drill_stairs": {
+     "episodes": 36,
+     "distance": 10.764992559178403,
+     "fall_rate": 0.5555555555555556,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8333333333333333
+    }
+   },
+   "clear_stairs": 0.43,
+   "clear_slalom": 0.76,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.68,
+   "clear_drill_ramp": 0.725,
+   "clear_drill_rubble": 0.66,
+   "clear_ramp": 0.6,
+   "clear_rubble": 0.81,
+   "clear_hurdles": 0.76
+  },
+  {
+   "timesteps": 364920630,
+   "time": "2026-12-05 23:20",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.746595599807513,
+   "fall_rate": 0.38,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.405,
+   "speed": 0.2548391284820917,
+   "trot_match": 0.7240928906773977,
+   "body_contact_rate": 0.06625307399955287,
+   "by_arena": {
+    "course": {
+     "episodes": 65,
+     "distance": 6.2865216449879044,
+     "fall_rate": 0.49230769230769234,
+     "goal_rate": 0.2153846153846154,
+     "sections_or_obstacles": 2.723076923076923
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 14.619124251358452,
+     "fall_rate": 0.48148148148148145,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.962962962962963
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 19.060199205473868,
+     "fall_rate": 0.2916666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3333333333333335
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 17.309255095107822,
+     "fall_rate": 0.08,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.48
+    },
+    "drill_slalom": {
+     "episodes": 26,
+     "distance": 8.97162322145585,
+     "fall_rate": 0.3076923076923077,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.961538461538462
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 12.804257460111813,
+     "fall_rate": 0.42424242424242425,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.090909090909091
+    }
+   },
+   "clear_stairs": 0.41,
+   "clear_slalom": 0.76,
+   "clear_drill_slalom": 0.835,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.675,
+   "clear_drill_ramp": 0.72,
+   "clear_drill_rubble": 0.71,
+   "clear_ramp": 0.63,
+   "clear_rubble": 0.75,
+   "clear_hurdles": 0.71
+  },
+  {
+   "timesteps": 365348070,
+   "time": "2026-12-05 23:21",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.58478360729814,
+   "fall_rate": 0.4,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.39,
+   "speed": 0.25991504577123536,
+   "trot_match": 0.7222423030132884,
+   "body_contact_rate": 0.05501122964626614,
+   "by_arena": {
+    "course": {
+     "episodes": 66,
+     "distance": 6.451470700016999,
+     "fall_rate": 0.45454545454545453,
+     "goal_rate": 0.21212121212121213,
+     "sections_or_obstacles": 2.9545454545454546
+    },
+    "drill_hurdles": {
+     "episodes": 26,
+     "distance": 14.982564629097395,
+     "fall_rate": 0.46153846153846156,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.1923076923076925
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 20.884043667175792,
+     "fall_rate": 0.19047619047619047,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5714285714285716
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 14.889111408064219,
+     "fall_rate": 0.18518518518518517,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.185185185185185
+    },
+    "drill_slalom": {
+     "episodes": 27,
+     "distance": 6.938455841863934,
+     "fall_rate": 0.5185185185185185,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.7777777777777777
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 14.354658852824917,
+     "fall_rate": 0.45454545454545453,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4545454545454546
+    }
+   },
+   "clear_stairs": 0.37,
+   "clear_slalom": 0.75,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.905,
+   "clear_drill_stairs": 0.715,
+   "clear_drill_ramp": 0.735,
+   "clear_drill_rubble": 0.73,
+   "clear_ramp": 0.61,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.73
+  },
+  {
+   "timesteps": 365791980,
+   "time": "2026-12-05 23:23",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.518043644467442,
+   "fall_rate": 0.365,
+   "goal_rate": 0.095,
+   "sections_or_laps": 3.415,
+   "speed": 0.25844251290023107,
+   "trot_match": 0.7153606586920772,
+   "body_contact_rate": 0.051348246266135024,
+   "by_arena": {
+    "course": {
+     "episodes": 73,
+     "distance": 6.049892365929382,
+     "fall_rate": 0.4383561643835616,
+     "goal_rate": 0.2602739726027397,
+     "sections_or_obstacles": 2.712328767123288
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 16.575586760245372,
+     "fall_rate": 0.5,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.5
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 20.965136022930878,
+     "fall_rate": 0.09523809523809523,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.6666666666666665
+    },
+    "drill_rubble": {
+     "episodes": 24,
+     "distance": 16.983836562214172,
+     "fall_rate": 0.041666666666666664,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5416666666666665
+    },
+    "drill_slalom": {
+     "episodes": 23,
+     "distance": 10.764699028837743,
+     "fall_rate": 0.391304347826087,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.6521739130434785
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 10.533842637051366,
+     "fall_rate": 0.4857142857142857,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.6571428571428573
+    }
+   },
+   "clear_stairs": 0.36,
+   "clear_slalom": 0.83,
+   "clear_drill_slalom": 0.84,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.75,
+   "clear_drill_rubble": 0.74,
+   "clear_ramp": 0.64,
+   "clear_rubble": 0.74,
+   "clear_hurdles": 0.64
+  },
+  {
+   "timesteps": 366260160,
+   "time": "2026-12-05 23:24",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.176259822306488,
+   "fall_rate": 0.355,
+   "goal_rate": 0.065,
+   "sections_or_laps": 3.565,
+   "speed": 0.25521118014746724,
+   "trot_match": 0.7187657524883592,
+   "body_contact_rate": 0.04843863471314452,
+   "by_arena": {
+    "course": {
+     "episodes": 63,
+     "distance": 7.5379190616845015,
+     "fall_rate": 0.47619047619047616,
+     "goal_rate": 0.20634920634920634,
+     "sections_or_obstacles": 2.9206349206349205
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 16.459647978378523,
+     "fall_rate": 0.36,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.8
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 18.71639236025586,
+     "fall_rate": 0.21739130434782608,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.260869565217391
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 12.374920829616094,
+     "fall_rate": 0.07407407407407407,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8518518518518519
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 8.44966270117941,
+     "fall_rate": 0.41379310344827586,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.758620689655173
+    },
+    "drill_stairs": {
+     "episodes": 33,
+     "distance": 16.340356336242074,
+     "fall_rate": 0.3939393939393939,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.8484848484848486
+    }
+   },
+   "clear_stairs": 0.33,
+   "clear_slalom": 0.82,
+   "clear_drill_slalom": 0.845,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.725,
+   "clear_drill_ramp": 0.75,
+   "clear_drill_rubble": 0.71,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.79,
+   "clear_hurdles": 0.7
+  },
+  {
+   "timesteps": 366707910,
+   "time": "2026-12-05 23:25",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.420314472857635,
+   "fall_rate": 0.395,
+   "goal_rate": 0.055,
+   "sections_or_laps": 3.19,
+   "speed": 0.2513829319974171,
+   "trot_match": 0.7208771635957566,
+   "body_contact_rate": 0.04045114461194863,
+   "by_arena": {
+    "course": {
+     "episodes": 61,
+     "distance": 6.654026257024532,
+     "fall_rate": 0.4426229508196721,
+     "goal_rate": 0.18032786885245902,
+     "sections_or_obstacles": 2.7868852459016393
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 15.530847457080592,
+     "fall_rate": 0.4,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.08
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 20.554932795447083,
+     "fall_rate": 0.18181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 14.266886509993158,
+     "fall_rate": 0.1111111111111111,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.037037037037037
+    },
+    "drill_slalom": {
+     "episodes": 31,
+     "distance": 6.2204625790479655,
+     "fall_rate": 0.6129032258064516,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.4193548387096775
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 13.519038507231699,
+     "fall_rate": 0.47058823529411764,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2058823529411766
+    }
+   },
+   "clear_stairs": 0.36,
+   "clear_slalom": 0.8,
+   "clear_drill_slalom": 0.8,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.73,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.705,
+   "clear_ramp": 0.61,
+   "clear_rubble": 0.8,
+   "clear_hurdles": 0.72
+  },
+  {
+   "timesteps": 367154880,
+   "time": "2026-12-05 23:27",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.78817299099613,
+   "fall_rate": 0.37,
+   "goal_rate": 0.075,
+   "sections_or_laps": 3.395,
+   "speed": 0.254110672887417,
+   "trot_match": 0.7175626999574916,
+   "body_contact_rate": 0.046806273351679084,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 7.6823327730004225,
+     "fall_rate": 0.4032258064516129,
+     "goal_rate": 0.24193548387096775,
+     "sections_or_obstacles": 2.9838709677419355
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 14.130656422532663,
+     "fall_rate": 0.4444444444444444,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.296296296296297
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 17.725489538051743,
+     "fall_rate": 0.17391304347826086,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.217391304347826
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 17.32730673683636,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.6153846153846154
+    },
+    "drill_slalom": {
+     "episodes": 27,
+     "distance": 7.777297191173785,
+     "fall_rate": 0.4444444444444444,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.185185185185185
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 12.331970976291162,
+     "fall_rate": 0.5428571428571428,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8571428571428572
+    }
+   },
+   "clear_stairs": 0.37,
+   "clear_slalom": 0.78,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.91,
+   "clear_drill_stairs": 0.67,
+   "clear_drill_ramp": 0.725,
+   "clear_drill_rubble": 0.72,
+   "clear_ramp": 0.67,
+   "clear_rubble": 0.79,
+   "clear_hurdles": 0.77
+  },
+  {
+   "timesteps": 367602480,
+   "time": "2026-12-05 23:28",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.330853238901982,
+   "fall_rate": 0.38,
+   "goal_rate": 0.09,
+   "sections_or_laps": 3.45,
+   "speed": 0.24736246899682532,
+   "trot_match": 0.7149268319928508,
+   "body_contact_rate": 0.04945487042001787,
+   "by_arena": {
+    "course": {
+     "episodes": 60,
+     "distance": 6.298294378813861,
+     "fall_rate": 0.36666666666666664,
+     "goal_rate": 0.3,
+     "sections_or_obstacles": 3.0166666666666666
+    },
+    "drill_hurdles": {
+     "episodes": 26,
+     "distance": 15.336060153305446,
+     "fall_rate": 0.46153846153846156,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.576923076923077
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 16.615877371667438,
+     "fall_rate": 0.30434782608695654,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0
+    },
+    "drill_rubble": {
+     "episodes": 27,
+     "distance": 15.39357727808848,
+     "fall_rate": 0.07407407407407407,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3333333333333335
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 8.278967141194483,
+     "fall_rate": 0.5517241379310345,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.448275862068965
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 12.904388797549801,
+     "fall_rate": 0.4857142857142857,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1142857142857143
+    }
+   },
+   "clear_stairs": 0.44,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.815,
+   "clear_drill_hurdles": 0.905,
+   "clear_drill_stairs": 0.685,
+   "clear_drill_ramp": 0.695,
+   "clear_drill_rubble": 0.755,
+   "clear_ramp": 0.63,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.78
+  },
+  {
+   "timesteps": 368086680,
+   "time": "2026-12-05 23:30",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.945083702383888,
+   "fall_rate": 0.31,
+   "goal_rate": 0.065,
+   "sections_or_laps": 3.605,
+   "speed": 0.2440865832179601,
+   "trot_match": 0.7148523337463858,
+   "body_contact_rate": 0.057001239157372985,
+   "by_arena": {
+    "course": {
+     "episodes": 63,
+     "distance": 7.011341951370521,
+     "fall_rate": 0.3492063492063492,
+     "goal_rate": 0.20634920634920634,
+     "sections_or_obstacles": 2.7936507936507935
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 15.452799996756367,
+     "fall_rate": 0.4074074074074074,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.555555555555555
+    },
+    "drill_ramp": {
+     "episodes": 21,
+     "distance": 21.16703963741754,
+     "fall_rate": 0.047619047619047616,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.619047619047619
+    },
+    "drill_rubble": {
+     "episodes": 29,
+     "distance": 13.273816192657105,
+     "fall_rate": 0.13793103448275862,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9655172413793103
+    },
+    "drill_slalom": {
+     "episodes": 25,
+     "distance": 10.943733271214024,
+     "fall_rate": 0.32,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.28
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 12.20099325356681,
+     "fall_rate": 0.45714285714285713,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.057142857142857
+    }
+   },
+   "clear_stairs": 0.42,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.87,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.705,
+   "clear_drill_rubble": 0.74,
+   "clear_ramp": 0.62,
+   "clear_rubble": 0.78,
+   "clear_hurdles": 0.77
+  },
+  {
+   "timesteps": 368555610,
+   "time": "2026-12-05 23:31",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.45114625588715,
+   "fall_rate": 0.305,
+   "goal_rate": 0.1,
+   "sections_or_laps": 3.54,
+   "speed": 0.25686585357453645,
+   "trot_match": 0.7142062781225342,
+   "body_contact_rate": 0.05398033821679142,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 7.963416525632087,
+     "fall_rate": 0.3064516129032258,
+     "goal_rate": 0.3225806451612903,
+     "sections_or_obstacles": 3.370967741935484
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 15.071436216993227,
+     "fall_rate": 0.3333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.25
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 18.716937109852147,
+     "fall_rate": 0.32,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.32
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 18.292535715160184,
+     "fall_rate": 0.038461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.730769230769231
+    },
+    "drill_slalom": {
+     "episodes": 24,
+     "distance": 9.092644207099648,
+     "fall_rate": 0.25,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.041666666666667
+    },
+    "drill_stairs": {
+     "episodes": 39,
+     "distance": 12.128977950501106,
+     "fall_rate": 0.48717948717948717,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9230769230769231
+    }
+   },
+   "clear_stairs": 0.43,
+   "clear_slalom": 0.8,
+   "clear_drill_slalom": 0.855,
+   "clear_drill_hurdles": 0.92,
+   "clear_drill_stairs": 0.68,
+   "clear_drill_ramp": 0.715,
+   "clear_drill_rubble": 0.755,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.81
+  },
+  {
+   "timesteps": 369030060,
+   "time": "2026-12-05 23:32",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 12.201161949835102,
+   "fall_rate": 0.32,
+   "goal_rate": 0.08,
+   "sections_or_laps": 3.505,
+   "speed": 0.2507815778578198,
+   "trot_match": 0.7178954578986194,
+   "body_contact_rate": 0.0417156707766888,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 6.347662179631806,
+     "fall_rate": 0.40625,
+     "goal_rate": 0.25,
+     "sections_or_obstacles": 3.0
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 17.664934818341298,
+     "fall_rate": 0.375,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 8.083333333333334
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 20.429697036167756,
+     "fall_rate": 0.13043478260869565,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4347826086956523
+    },
+    "drill_rubble": {
+     "episodes": 30,
+     "distance": 14.288490980143594,
+     "fall_rate": 0.16666666666666666,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1
+    },
+    "drill_slalom": {
+     "episodes": 24,
+     "distance": 8.635063978555246,
+     "fall_rate": 0.2916666666666667,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.666666666666667
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 14.40697937454006,
+     "fall_rate": 0.4,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.4
+    }
+   },
+   "clear_stairs": 0.42,
+   "clear_slalom": 0.82,
+   "clear_drill_slalom": 0.83,
+   "clear_drill_hurdles": 0.905,
+   "clear_drill_stairs": 0.73,
+   "clear_drill_ramp": 0.735,
+   "clear_drill_rubble": 0.72,
+   "clear_ramp": 0.64,
+   "clear_rubble": 0.75,
+   "clear_hurdles": 0.86
+  },
+  {
+   "timesteps": 369450270,
+   "time": "2026-12-05 23:34",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.35966291752035,
+   "fall_rate": 0.46,
+   "goal_rate": 0.06,
+   "sections_or_laps": 3.035,
+   "speed": 0.24031579533084035,
+   "trot_match": 0.7174412793603199,
+   "body_contact_rate": 0.046145974631731757,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 6.284684189468934,
+     "fall_rate": 0.5483870967741935,
+     "goal_rate": 0.1935483870967742,
+     "sections_or_obstacles": 2.774193548387097
+    },
+    "drill_hurdles": {
+     "episodes": 23,
+     "distance": 15.795532727479433,
+     "fall_rate": 0.2608695652173913,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.6521739130434785
+    },
+    "drill_ramp": {
+     "episodes": 26,
+     "distance": 17.24439142039352,
+     "fall_rate": 0.4230769230769231,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0
+    },
+    "drill_rubble": {
+     "episodes": 25,
+     "distance": 11.122599260999747,
+     "fall_rate": 0.12,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.44
+    },
+    "drill_slalom": {
+     "episodes": 30,
+     "distance": 6.363320916963136,
+     "fall_rate": 0.6,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 3.3666666666666667
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 11.81370956061322,
+     "fall_rate": 0.5882352941176471,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0588235294117645
+    }
+   },
+   "clear_stairs": 0.39,
+   "clear_slalom": 0.83,
+   "clear_drill_slalom": 0.795,
+   "clear_drill_hurdles": 0.915,
+   "clear_drill_stairs": 0.73,
+   "clear_drill_ramp": 0.705,
+   "clear_drill_rubble": 0.7,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.73,
+   "clear_hurdles": 0.83
+  },
+  {
+   "timesteps": 369886080,
+   "time": "2026-12-05 23:35",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.383738538076075,
+   "fall_rate": 0.405,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.145,
+   "speed": 0.23452888148295026,
+   "trot_match": 0.715139051421491,
+   "body_contact_rate": 0.05260090406369748,
+   "by_arena": {
+    "course": {
+     "episodes": 66,
+     "distance": 6.002856934125993,
+     "fall_rate": 0.4696969696969697,
+     "goal_rate": 0.21212121212121213,
+     "sections_or_obstacles": 2.712121212121212
+    },
+    "drill_hurdles": {
+     "episodes": 22,
+     "distance": 15.481031333118132,
+     "fall_rate": 0.3181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.590909090909091
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 17.21232625174373,
+     "fall_rate": 0.3181818181818182,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.090909090909091
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 10.156980513565543,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.3076923076923077
+    },
+    "drill_slalom": {
+     "episodes": 29,
+     "distance": 8.00899215521395,
+     "fall_rate": 0.5172413793103449,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.448275862068965
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 13.28465763548657,
+     "fall_rate": 0.5428571428571428,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1142857142857143
+    }
+   },
+   "clear_stairs": 0.37,
+   "clear_slalom": 0.82,
+   "clear_drill_slalom": 0.805,
+   "clear_drill_hurdles": 0.925,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.705,
+   "clear_drill_rubble": 0.64,
+   "clear_ramp": 0.62,
+   "clear_rubble": 0.78,
+   "clear_hurdles": 0.74
+  },
+  {
+   "timesteps": 370328820,
+   "time": "2026-12-05 23:36",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.787564413214708,
+   "fall_rate": 0.41,
+   "goal_rate": 0.1,
+   "sections_or_laps": 3.375,
+   "speed": 0.2593761571263762,
+   "trot_match": 0.7163978858923974,
+   "body_contact_rate": 0.0390906626914216,
+   "by_arena": {
+    "course": {
+     "episodes": 59,
+     "distance": 7.534221500988071,
+     "fall_rate": 0.423728813559322,
+     "goal_rate": 0.3389830508474576,
+     "sections_or_obstacles": 3.3220338983050848
+    },
+    "drill_hurdles": {
+     "episodes": 24,
+     "distance": 15.533819643837555,
+     "fall_rate": 0.3333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.208333333333333
+    },
+    "drill_ramp": {
+     "episodes": 32,
+     "distance": 14.550398145972595,
+     "fall_rate": 0.4375,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.71875
+    },
+    "drill_rubble": {
+     "episodes": 24,
+     "distance": 17.27084721286921,
+     "fall_rate": 0.08333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5
+    },
+    "drill_slalom": {
+     "episodes": 25,
+     "distance": 8.663434669549472,
+     "fall_rate": 0.44,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.68
+    },
+    "drill_stairs": {
+     "episodes": 36,
+     "distance": 12.3189778364951,
+     "fall_rate": 0.6111111111111112,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.0555555555555554
+    }
+   },
+   "clear_stairs": 0.41,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.825,
+   "clear_drill_hurdles": 0.935,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.68,
+   "clear_drill_rubble": 0.65,
+   "clear_ramp": 0.61,
+   "clear_rubble": 0.78,
+   "clear_hurdles": 0.72
+  },
+  {
+   "timesteps": 370805580,
+   "time": "2026-12-05 23:38",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.92996678339971,
+   "fall_rate": 0.33,
+   "goal_rate": 0.05,
+   "sections_or_laps": 3.36,
+   "speed": 0.2444255669863642,
+   "trot_match": 0.7110333291383505,
+   "body_contact_rate": 0.06289327963755349,
+   "by_arena": {
+    "course": {
+     "episodes": 57,
+     "distance": 7.5536203117189356,
+     "fall_rate": 0.3508771929824561,
+     "goal_rate": 0.17543859649122806,
+     "sections_or_obstacles": 2.807017543859649
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 13.802008601932705,
+     "fall_rate": 0.37037037037037035,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.888888888888889
+    },
+    "drill_ramp": {
+     "episodes": 27,
+     "distance": 14.73904472843511,
+     "fall_rate": 0.3333333333333333,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.7037037037037037
+    },
+    "drill_rubble": {
+     "episodes": 29,
+     "distance": 17.453267213318455,
+     "fall_rate": 0.10344827586206896,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.5517241379310347
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 9.426648868743976,
+     "fall_rate": 0.32142857142857145,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.964285714285714
+    },
+    "drill_stairs": {
+     "episodes": 32,
+     "distance": 12.96055129628015,
+     "fall_rate": 0.46875,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.09375
+    }
+   },
+   "clear_stairs": 0.45,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.845,
+   "clear_drill_hurdles": 0.915,
+   "clear_drill_stairs": 0.695,
+   "clear_drill_ramp": 0.67,
+   "clear_drill_rubble": 0.725,
+   "clear_ramp": 0.64,
+   "clear_rubble": 0.79,
+   "clear_hurdles": 0.73
+  },
+  {
+   "timesteps": 371268900,
+   "time": "2026-12-05 23:39",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.847834510375224,
+   "fall_rate": 0.345,
+   "goal_rate": 0.07,
+   "sections_or_laps": 3.41,
+   "speed": 0.2480314900129752,
+   "trot_match": 0.7129581067081067,
+   "body_contact_rate": 0.061935595268928605,
+   "by_arena": {
+    "course": {
+     "episodes": 58,
+     "distance": 6.857019686725929,
+     "fall_rate": 0.29310344827586204,
+     "goal_rate": 0.2413793103448276,
+     "sections_or_obstacles": 2.896551724137931
+    },
+    "drill_hurdles": {
+     "episodes": 26,
+     "distance": 14.644080737002188,
+     "fall_rate": 0.38461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.115384615384615
+    },
+    "drill_ramp": {
+     "episodes": 25,
+     "distance": 17.98225558156678,
+     "fall_rate": 0.44,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 18.590698275706774,
+     "fall_rate": 0.038461538461538464,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.769230769230769
+    },
+    "drill_slalom": {
+     "episodes": 28,
+     "distance": 8.060288317600127,
+     "fall_rate": 0.42857142857142855,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.642857142857143
+    },
+    "drill_stairs": {
+     "episodes": 37,
+     "distance": 11.689487661690134,
+     "fall_rate": 0.4864864864864865,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.945945945945946
+    }
+   },
+   "clear_stairs": 0.44,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.845,
+   "clear_drill_hurdles": 0.93,
+   "clear_drill_stairs": 0.685,
+   "clear_drill_ramp": 0.685,
+   "clear_drill_rubble": 0.745,
+   "clear_ramp": 0.66,
+   "clear_rubble": 0.77,
+   "clear_hurdles": 0.75
+  },
+  {
+   "timesteps": 371705430,
+   "time": "2026-12-05 23:40",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.357350236880297,
+   "fall_rate": 0.39,
+   "goal_rate": 0.09,
+   "sections_or_laps": 3.39,
+   "speed": 0.2500618388415147,
+   "trot_match": 0.7200845302728335,
+   "body_contact_rate": 0.048725173527592605,
+   "by_arena": {
+    "course": {
+     "episodes": 62,
+     "distance": 6.514917380038522,
+     "fall_rate": 0.3870967741935484,
+     "goal_rate": 0.2903225806451613,
+     "sections_or_obstacles": 3.0483870967741935
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 15.5106026231544,
+     "fall_rate": 0.37037037037037035,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 7.296296296296297
+    },
+    "drill_ramp": {
+     "episodes": 23,
+     "distance": 19.290630384847862,
+     "fall_rate": 0.30434782608695654,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.3043478260869565
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 12.492819064992943,
+     "fall_rate": 0.11538461538461539,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.7307692307692308
+    },
+    "drill_slalom": {
+     "episodes": 22,
+     "distance": 9.629395519541212,
+     "fall_rate": 0.5454545454545454,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.363636363636363
+    },
+    "drill_stairs": {
+     "episodes": 40,
+     "distance": 11.710360075431959,
+     "fall_rate": 0.55,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9
+    }
+   },
+   "clear_stairs": 0.42,
+   "clear_slalom": 0.83,
+   "clear_drill_slalom": 0.85,
+   "clear_drill_hurdles": 0.915,
+   "clear_drill_stairs": 0.68,
+   "clear_drill_ramp": 0.705,
+   "clear_drill_rubble": 0.695,
+   "clear_ramp": 0.67,
+   "clear_rubble": 0.78,
+   "clear_hurdles": 0.8
+  },
+  {
+   "timesteps": 372148200,
+   "time": "2026-12-05 23:42",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.4203648321268,
+   "fall_rate": 0.425,
+   "goal_rate": 0.06,
+   "sections_or_laps": 3.425,
+   "speed": 0.2548787370689265,
+   "trot_match": 0.7196631433927321,
+   "body_contact_rate": 0.052237053097545,
+   "by_arena": {
+    "course": {
+     "episodes": 66,
+     "distance": 5.47537989973174,
+     "fall_rate": 0.4696969696969697,
+     "goal_rate": 0.18181818181818182,
+     "sections_or_obstacles": 2.621212121212121
+    },
+    "drill_hurdles": {
+     "episodes": 25,
+     "distance": 14.674768865465683,
+     "fall_rate": 0.52,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.8
+    },
+    "drill_ramp": {
+     "episodes": 22,
+     "distance": 21.354378118897323,
+     "fall_rate": 0.22727272727272727,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.6818181818181817
+    },
+    "drill_rubble": {
+     "episodes": 28,
+     "distance": 13.705612115922577,
+     "fall_rate": 0.25,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.9642857142857142
+    },
+    "drill_slalom": {
+     "episodes": 25,
+     "distance": 11.036055167381289,
+     "fall_rate": 0.36,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.2
+    },
+    "drill_stairs": {
+     "episodes": 34,
+     "distance": 12.54040689295052,
+     "fall_rate": 0.5882352941176471,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1470588235294117
+    }
+   },
+   "clear_stairs": 0.37,
+   "clear_slalom": 0.83,
+   "clear_drill_slalom": 0.865,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.69,
+   "clear_drill_ramp": 0.74,
+   "clear_drill_rubble": 0.695,
+   "clear_ramp": 0.59,
+   "clear_rubble": 0.73,
+   "clear_hurdles": 0.77
+  },
+  {
+   "timesteps": 372563040,
+   "time": "2026-12-05 23:43",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 11.197248785476637,
+   "fall_rate": 0.44,
+   "goal_rate": 0.065,
+   "sections_or_laps": 3.325,
+   "speed": 0.25377704236810256,
+   "trot_match": 0.7209134847169993,
+   "body_contact_rate": 0.03674187638607656,
+   "by_arena": {
+    "course": {
+     "episodes": 58,
+     "distance": 6.500558755868025,
+     "fall_rate": 0.41379310344827586,
+     "goal_rate": 0.22413793103448276,
+     "sections_or_obstacles": 2.913793103448276
+    },
+    "drill_hurdles": {
+     "episodes": 31,
+     "distance": 12.855391951265412,
+     "fall_rate": 0.6129032258064516,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.258064516129032
+    },
+    "drill_ramp": {
+     "episodes": 24,
+     "distance": 18.557710941296907,
+     "fall_rate": 0.375,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.1666666666666665
+    },
+    "drill_rubble": {
+     "episodes": 26,
+     "distance": 12.851464830644643,
+     "fall_rate": 0.07692307692307693,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8461538461538463
+    },
+    "drill_slalom": {
+     "episodes": 26,
+     "distance": 8.778800570489398,
+     "fall_rate": 0.5384615384615384,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 4.6923076923076925
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 13.032235307004072,
+     "fall_rate": 0.5714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2857142857142856
+    }
+   },
+   "clear_stairs": 0.39,
+   "clear_slalom": 0.81,
+   "clear_drill_slalom": 0.85,
+   "clear_drill_hurdles": 0.89,
+   "clear_drill_stairs": 0.705,
+   "clear_drill_ramp": 0.735,
+   "clear_drill_rubble": 0.665,
+   "clear_ramp": 0.59,
+   "clear_rubble": 0.72,
+   "clear_hurdles": 0.74
+  },
+  {
+   "timesteps": 373002540,
+   "time": "2026-12-05 23:44",
+   "difficulty": {
+    "rubble": 1.0,
+    "hurdles": 1.0,
+    "ramp": 1.0,
+    "stairs": 1.0,
+    "slalom": 1.0,
+    "drill_rubble": 0.7,
+    "drill_stairs": 0.7,
+    "drill_slalom": 1.0,
+    "drill_hurdles": 1.0,
+    "drill_ramp": 0.75
+   },
+   "distance": 10.740132937162715,
+   "fall_rate": 0.465,
+   "goal_rate": 0.055,
+   "sections_or_laps": 3.295,
+   "speed": 0.2445531411770931,
+   "trot_match": 0.716853811149033,
+   "body_contact_rate": 0.057244596131968147,
+   "by_arena": {
+    "course": {
+     "episodes": 64,
+     "distance": 6.051422217213846,
+     "fall_rate": 0.53125,
+     "goal_rate": 0.171875,
+     "sections_or_obstacles": 2.8125
+    },
+    "drill_hurdles": {
+     "episodes": 27,
+     "distance": 13.734603111483148,
+     "fall_rate": 0.5925925925925926,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 6.666666666666667
+    },
+    "drill_ramp": {
+     "episodes": 26,
+     "distance": 15.30329236915529,
+     "fall_rate": 0.4230769230769231,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.8076923076923077
+    },
+    "drill_rubble": {
+     "episodes": 23,
+     "distance": 12.081370512397774,
+     "fall_rate": 0.0,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 1.6521739130434783
+    },
+    "drill_slalom": {
+     "episodes": 25,
+     "distance": 10.191176985924066,
+     "fall_rate": 0.48,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 5.48
+    },
+    "drill_stairs": {
+     "episodes": 35,
+     "distance": 13.124706671129243,
+     "fall_rate": 0.5714285714285714,
+     "goal_rate": 0.0,
+     "sections_or_obstacles": 2.2
+    }
+   },
+   "clear_stairs": 0.31,
+   "clear_slalom": 0.79,
+   "clear_drill_slalom": 0.855,
+   "clear_drill_hurdles": 0.9,
+   "clear_drill_stairs": 0.73,
+   "clear_drill_ramp": 0.71,
+   "clear_drill_rubble": 0.66,
+   "clear_ramp": 0.6,
+   "clear_rubble": 0.72,
+   "clear_hurdles": 0.75
+  }
+ ]
+}

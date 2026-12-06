@@ -829,6 +829,10 @@ independent runs, not 3. It was left running (no-restart rule).
     touchdowns/s, stubs/s; optional video.
   - `tools/drill_pictures.py`: the docs pictures.
   - `show_world.py --arena drill_<kind>` / `--drills`.
+- **Review at ~375M (report 56, local, 4 episodes per cell):**
+  - rubble better (pass rate 20 % → 57 / 43 / 20 % by seed), slalom slightly better
+  - stairs flat or worse (67 % → 50 / 20 / 60 %), with stair stubs 7–19/s
+  - Finding: rear feet lift only 5–6 cm (front 13–18 cm), less than a 9 cm riser.
 - **Success test:**
   - drill pass rate ≥ 90 % at level 1.0 on every ring, with falls ≤ 1 of 4
   - rubble stubs < 3/s, stair stubs < 2/s, touchdowns ≤ 8/s
