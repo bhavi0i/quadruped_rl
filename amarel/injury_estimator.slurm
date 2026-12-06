@@ -14,4 +14,4 @@
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
 cd obstacle_course
 ~/.conda/envs/rlq/bin/python ../tools/injury_estimator.py train --teacher $TEACHER --episodes ${EPISODES:-600} \
-    --rounds ${ROUNDS:-2} --epochs ${EPOCHS:-40} --workers $((SLURM_CPUS_PER_TASK - 1)) --out $OUT
+    --rounds ${ROUNDS:-2} --epochs ${EPOCHS:-40} --arena ${ARENA:-course} --workers $((SLURM_CPUS_PER_TASK - 1)) --out $OUT

@@ -88,7 +88,7 @@ class OnlineEstimator:
 
 
 def rollout(job):
-    teacher, est_path, ep, difficulty = job
+    teacher, est_path, ep, difficulty, arena = job
     import torch
     torch.set_num_threads(1)
     from stable_baselines3 import PPO
@@ -96,7 +96,7 @@ def rollout(job):
     from quadruped_env import QuadrupedCourseEnv, pd_for
     cfg_f = os.path.join(os.path.dirname(teacher), "config.json")
     cfg = json.load(open(cfg_f)) if os.path.exists(cfg_f) else {}
-    env = QuadrupedCourseEnv(arena="course", difficulty=difficulty, random_start=True, max_steps=1500,
+    env = QuadrupedCourseEnv(arena=arena, difficulty=difficulty, random_start=True, max_steps=1500,
                              friction_model="elliptic", course_seed=ep % 50, injury="random_leg_full",
                              injury_onset=0.5, expose_injury=True, randomize=bool(cfg.get("randomize")),
                              gait_period=cfg.get("gait_period") or 0.5, target_speed=cfg.get("target_speed") or 0.6,
@@ -131,7 +131,7 @@ def train(a):
     import torch
     X, Y, est = [], [], None
     for rnd in range(a.rounds):
-        jobs = [(a.teacher, est, rnd * 100_000 + e, a.difficulty) for e in range(a.episodes)]
+        jobs = [(a.teacher, est, rnd * 100_000 + e, a.difficulty, a.arena) for e in range(a.episodes)]
         with Pool(a.workers) as pool:
             for x, y in pool.imap_unordered(rollout, jobs, chunksize=2):
                 if len(x):
@@ -177,6 +177,7 @@ if __name__ == "__main__":
     p.add_argument("--rounds", type=int, default=2)
     p.add_argument("--epochs", type=int, default=40)
     p.add_argument("--difficulty", type=float, default=0.5)
+    p.add_argument("--arena", default="course", choices=["course", "ring"])
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--out", required=True)
     train(p.parse_args())
