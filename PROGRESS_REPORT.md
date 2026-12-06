@@ -74,6 +74,70 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 57: 2026-12-06, D1 finished (411M): rubble and slalom rings better than before D1, stairs still the weak spot; course benchmark not improved
+
+All numbers are local Mac evaluations: deterministic policy, 4 episodes per drill cell, 6 course
+layouts. They show direction only; success rates come from Amarel (report 52 rule). The Amarel
+validation of D1 (job 64849317, checkpoints from 355M on, difficulties 0.5 / 0.75 / 1.0, 12
+layouts) is running and will be reported next.
+
+### 1. Drill rings at full size (level 1.0): share of obstacles passed (falls in 4 episodes)
+
+| Ring | C18 s1 before D1 (report 55) | D1 seed 0, 410M | D1 seed 1, 410M | D1 seed 2, 410M |
+|---|---|---|---|---|
+| rubble | 20 % (1) | **56 %** (2) | 43 % (1) | 33 % (1) |
+| hurdles | 93 % (0) | 90 % (2) | 73 % (1) | 93 % (2) |
+| ramp | 73 % (1) | 67 % (2) | 67 % (1) | 60 % (2) |
+| stairs | 67 % (1) | 43 % (**4**) | 50 % (2) | **20 % (4)** |
+| slalom | 60 % (2) | **76 %** (1) | **88 %** (2) | **80 %** (2) |
+
+- Better than before D1: rubble on all three seeds (20 % → 33–56 %), slalom on all three
+  (60 % → 76–88 %).
+- Worse: stairs (67 % → 20–50 %, two seeds fall in every full-size stairs episode), and the
+  ramp slightly.
+- At level 0.7 (the level the ring curriculum trains at), stairs pass 56–77 % and rubble 33–73 %.
+- Touchdowns 5.5–9.7/s, about the same as C18.
+
+### 2. The ring curriculum stalled on rubble, stairs and ramp
+
+Final training levels (Amarel log, 411M):
+
+| | rubble ring | stairs ring | ramp ring | hurdles ring | slalom ring | course stairs |
+|---|---|---|---|---|---|---|
+| all seeds | 0.70 | 0.65–0.70 | 0.75 | 1.0 | 1.0 | 0.85–0.90 |
+
+- The hurdles and slalom rings reached full size early. Rubble, stairs and ramp never rose above
+  their 0.7 start: the promotion rule (80 % passed over 200 obstacles) was not met in 60M steps.
+- In training, 52–81 % of stairs-ring episodes end in a fall.
+
+### 3. Course benchmark (difficulty 0.5, 6 layouts) and gait checks
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| goal reached at 375M (report 56) | 1 / 6 | 2 / 6 | 4 / 6 |
+| goal reached at 411M | 2 / 6 | 2 / 6 | 1 / 6 |
+| speed (target 0.5) | 0.40 m/s | 0.28 m/s | 0.42 m/s |
+| trot match (goal ≥ 0.75) | 0.73 | 0.72 | 0.75 |
+| step height per leg FR / FL / RR / RL (cm) | — | 12.4 / 14.2 / **5.4 / 5.8** | 13.8 / 16.7 / **5.5 / 5.3** |
+
+- Where it stops on the course: stairs (4 of the 9 failed seed 1 and 2 runs) and the ramp (3).
+- The rear feet still lift only 5–6 cm. Front feet 12–17 cm. Same as report 56.
+
+### 4. Conclusion
+
+- The drill rings work for obstacles the robot can solve by stepping more carefully or by
+  steering: rubble and slalom improved on every seed.
+- They do not fix stairs. The rear legs do not lift high enough for a 9 cm riser, and practising
+  more stairs at 0.7 did not teach them to. More stairs practice alone is unlikely to be enough.
+- Next run (proposal, D2): a per-leg swing-lift term measured against the terrain the foot scan
+  sees ahead, so the rear feet are rewarded for clearing an edge, plus a larger share of stairs
+  and rubble rings and a gentler promotion rule (e.g. 70 %) so those rings can progress.
+
+Media: `docs/media/review_410M_20261206_0159/` (contact sheets for all seeds; course and walking
+videos for seed 0). Drill numbers: `progress/ppo_course_d1_seed{0,1,2}/drill_eval.json`.
+
+---
+
 ## Report 56: 2026-12-05, D1 review at ~375M (20M steps of drill-ring training): rubble and slalom better, stairs not yet; the rear feet barely lift
 
 All numbers are local Mac evaluations: deterministic policy, 4 episodes per drill cell, 6 course

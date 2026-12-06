@@ -1,0 +1,172 @@
+{
+  "speed": 0.41965879282342944,
+  "trot_match": 0.745045632333768,
+  "feet_down": 2.2260756192959583,
+  "body_contact_rate": 0.23989569752281617,
+  "shin_contact_rate": 0.032073011734028684,
+  "swing_lift_cm": 11.608295632553622,
+  "fall_rate": 0.0,
+  "track_error_m": null,
+  "speed_err": 0.08034120717657056,
+  "foot_splay_cm": 5.639332477998744,
+  "foot_fore_aft_cm": 13.364561631483946,
+  "step_height_spread": 1.1050919147487075,
+  "step_height_per_leg_cm": [
+    13.8,
+    16.7,
+    5.5,
+    5.3
+  ],
+  "crab_angle_signed_deg": -4.745304522256189,
+  "crab_angle_deg": 4.745304522256189,
+  "roll_deg": 0.3423041223367535,
+  "pitch_deg": 2.4329163495313444,
+  "sideways_speed": -0.027386570769878087,
+  "goal_rate": 0.16666666666666666,
+  "mean_progress_m": 16.19333333333333,
+  "course_progress": 0.6890780141843971,
+  "course_runs": [
+    {
+      "layout": 0,
+      "max_x": 14.94,
+      "sections_cleared": [
+        "rubble",
+        "hurdles",
+        "ramp"
+      ],
+      "reached_goal": false,
+      "fell": false,
+      "time_s": 60.0,
+      "stopped_in": "stairs"
+    },
+    {
+      "layout": 1,
+      "max_x": 20.3,
+      "sections_cleared": [
+        "rubble",
+        "hurdles",
+        "ramp",
+        "stairs"
+      ],
+      "reached_goal": false,
+      "fell": true,
+      "time_s": 44.0,
+      "stopped_in": "slalom"
+    },
+    {
+      "layout": 2,
+      "max_x": 13.75,
+      "sections_cleared": [
+        "rubble",
+        "hurdles"
+      ],
+      "reached_goal": false,
+      "fell": false,
+      "time_s": 60.0,
+      "stopped_in": "ramp"
+    },
+    {
+      "layout": 3,
+      "max_x": 23.2,
+      "sections_cleared": [
+        "rubble",
+        "hurdles",
+        "ramp",
+        "stairs",
+        "slalom"
+      ],
+      "reached_goal": true,
+      "fell": false,
+      "time_s": 57.7,
+      "stopped_in": "goal"
+    },
+    {
+      "layout": 4,
+      "max_x": 14.25,
+      "sections_cleared": [
+        "rubble",
+        "hurdles",
+        "ramp"
+      ],
+      "reached_goal": false,
+      "fell": true,
+      "time_s": 28.4,
+      "stopped_in": "stairs"
+    },
+    {
+      "layout": 5,
+      "max_x": 10.72,
+      "sections_cleared": [
+        "rubble",
+        "hurdles"
+      ],
+      "reached_goal": false,
+      "fell": true,
+      "time_s": 18.1,
+      "stopped_in": "ramp"
+    }
+  ],
+  "goals": {
+    "speed_err": {
+      "value": 0.08,
+      "goal": "<= 0.15",
+      "passed": true
+    },
+    "trot_match": {
+      "value": 0.745,
+      "goal": ">= 0.75",
+      "passed": false
+    },
+    "feet_down": {
+      "value": 2.226,
+      "goal": "between (1.6, 2.6)",
+      "passed": true
+    },
+    "shin_contact_rate": {
+      "value": 0.032,
+      "goal": "<= 0.05",
+      "passed": true
+    },
+    "fall_rate": {
+      "value": 0.0,
+      "goal": "<= 0.05",
+      "passed": true
+    },
+    "crab_angle_deg": {
+      "value": 4.745,
+      "goal": "<= 10.0",
+      "passed": true
+    },
+    "roll_deg": {
+      "value": 0.342,
+      "goal": "<= 3.0",
+      "passed": true
+    },
+    "pitch_deg": {
+      "value": 2.433,
+      "goal": "<= 4.0",
+      "passed": true
+    },
+    "foot_splay_cm": {
+      "value": 5.639,
+      "goal": "<= 5.0",
+      "passed": false
+    },
+    "foot_fore_aft_cm": {
+      "value": 13.365,
+      "goal": "<= 8.0",
+      "passed": false
+    },
+    "step_height_spread": {
+      "value": 1.105,
+      "goal": "<= 0.2",
+      "passed": false
+    },
+    "goal_rate": {
+      "value": 0.167,
+      "goal": ">= 0.67",
+      "passed": false
+    }
+  },
+  "model": "/Users/bhavi/Documents/GitHub/quadruped_rl/runs/_amarel_ppo/course_d1_seed2/final.zip"
+}

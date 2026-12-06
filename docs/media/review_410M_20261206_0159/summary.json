@@ -1,0 +1,212 @@
+{
+ "best_run": "course_d1_seed0",
+ "runs": {
+  "course_d1_seed0": {
+   "steps": 410619930,
+   "checkpoint": "final.zip",
+   "goals": {
+    "speed_err": {
+     "value": 0.096,
+     "goal": "<= 0.15",
+     "passed": true
+    },
+    "trot_match": {
+     "value": 0.732,
+     "goal": ">= 0.75",
+     "passed": false
+    },
+    "feet_down": {
+     "value": 2.184,
+     "goal": "between (1.6, 2.6)",
+     "passed": true
+    },
+    "shin_contact_rate": {
+     "value": 0.023,
+     "goal": "<= 0.05",
+     "passed": true
+    },
+    "fall_rate": {
+     "value": 0.4,
+     "goal": "<= 0.05",
+     "passed": false
+    },
+    "crab_angle_deg": {
+     "value": 0.959,
+     "goal": "<= 10.0",
+     "passed": true
+    },
+    "roll_deg": {
+     "value": 0.055,
+     "goal": "<= 3.0",
+     "passed": true
+    },
+    "pitch_deg": {
+     "value": 2.848,
+     "goal": "<= 4.0",
+     "passed": true
+    },
+    "foot_splay_cm": {
+     "value": 5.81,
+     "goal": "<= 5.0",
+     "passed": false
+    },
+    "foot_fore_aft_cm": {
+     "value": 13.211,
+     "goal": "<= 8.0",
+     "passed": false
+    },
+    "step_height_spread": {
+     "value": 0.994,
+     "goal": "<= 0.2",
+     "passed": false
+    },
+    "goal_rate": {
+     "value": 0.333,
+     "goal": ">= 0.67",
+     "passed": false
+    }
+   },
+   "swing_lift_cm": 12.227701330114838,
+   "speed": 0.4037730573692242,
+   "wall_trials": null
+  },
+  "course_d1_seed1": {
+   "steps": 410935290,
+   "checkpoint": "final.zip",
+   "goals": {
+    "speed_err": {
+     "value": 0.22,
+     "goal": "<= 0.15",
+     "passed": false
+    },
+    "trot_match": {
+     "value": 0.72,
+     "goal": ">= 0.75",
+     "passed": false
+    },
+    "feet_down": {
+     "value": 2.257,
+     "goal": "between (1.6, 2.6)",
+     "passed": true
+    },
+    "shin_contact_rate": {
+     "value": 0.05,
+     "goal": "<= 0.05",
+     "passed": false
+    },
+    "fall_rate": {
+     "value": 0.2,
+     "goal": "<= 0.05",
+     "passed": false
+    },
+    "crab_angle_deg": {
+     "value": 6.305,
+     "goal": "<= 10.0",
+     "passed": true
+    },
+    "roll_deg": {
+     "value": 0.245,
+     "goal": "<= 3.0",
+     "passed": true
+    },
+    "pitch_deg": {
+     "value": 0.847,
+     "goal": "<= 4.0",
+     "passed": true
+    },
+    "foot_splay_cm": {
+     "value": 5.457,
+     "goal": "<= 5.0",
+     "passed": false
+    },
+    "foot_fore_aft_cm": {
+     "value": 12.86,
+     "goal": "<= 8.0",
+     "passed": false
+    },
+    "step_height_spread": {
+     "value": 0.934,
+     "goal": "<= 0.2",
+     "passed": false
+    },
+    "goal_rate": {
+     "value": 0.333,
+     "goal": ">= 0.67",
+     "passed": false
+    }
+   },
+   "swing_lift_cm": 11.61673724972527,
+   "speed": 0.2802141115521191,
+   "wall_trials": null
+  },
+  "course_d1_seed2": {
+   "steps": 410631870,
+   "checkpoint": "final.zip",
+   "goals": {
+    "speed_err": {
+     "value": 0.08,
+     "goal": "<= 0.15",
+     "passed": true
+    },
+    "trot_match": {
+     "value": 0.745,
+     "goal": ">= 0.75",
+     "passed": false
+    },
+    "feet_down": {
+     "value": 2.226,
+     "goal": "between (1.6, 2.6)",
+     "passed": true
+    },
+    "shin_contact_rate": {
+     "value": 0.032,
+     "goal": "<= 0.05",
+     "passed": true
+    },
+    "fall_rate": {
+     "value": 0.0,
+     "goal": "<= 0.05",
+     "passed": true
+    },
+    "crab_angle_deg": {
+     "value": 4.745,
+     "goal": "<= 10.0",
+     "passed": true
+    },
+    "roll_deg": {
+     "value": 0.342,
+     "goal": "<= 3.0",
+     "passed": true
+    },
+    "pitch_deg": {
+     "value": 2.433,
+     "goal": "<= 4.0",
+     "passed": true
+    },
+    "foot_splay_cm": {
+     "value": 5.639,
+     "goal": "<= 5.0",
+     "passed": false
+    },
+    "foot_fore_aft_cm": {
+     "value": 13.365,
+     "goal": "<= 8.0",
+     "passed": false
+    },
+    "step_height_spread": {
+     "value": 1.105,
+     "goal": "<= 0.2",
+     "passed": false
+    },
+    "goal_rate": {
+     "value": 0.167,
+     "goal": ">= 0.67",
+     "passed": false
+    }
+   },
+   "swing_lift_cm": 11.608295632553622,
+   "speed": 0.41965879282342944,
+   "wall_trials": null
+  }
+ }
+}

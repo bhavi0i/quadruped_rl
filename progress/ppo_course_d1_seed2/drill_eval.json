@@ -1,85 +1,85 @@
 {
- "model": "/Users/bhavi/Documents/GitHub/quadruped_rl/runs/_amarel_ppo/course_d1_seed2/ckpt_379005600_steps.zip",
+ "model": "/Users/bhavi/Documents/GitHub/quadruped_rl/runs/_amarel_ppo/course_d1_seed2/ckpt_410005290_steps.zip",
  "results": {
   "rubble@0.7": {
-   "obstacles_passed": 1.5,
-   "pass_rate": 0.6,
-   "falls": "0/4",
-   "speed": 0.2894922718163646,
-   "touchdowns_per_s": 6.58125,
-   "stubs_per_s": 2.33125
+   "obstacles_passed": 0.5,
+   "pass_rate": 0.3333333333333333,
+   "falls": "1/4",
+   "speed": 0.15763661579394933,
+   "touchdowns_per_s": 6.602870813397129,
+   "stubs_per_s": 8.389154704944179
   },
   "rubble@1.0": {
-   "obstacles_passed": 0.25,
-   "pass_rate": 0.2,
-   "falls": "0/4",
-   "speed": 0.08674199595074877,
-   "touchdowns_per_s": 4.78125,
-   "stubs_per_s": 8.78125
+   "obstacles_passed": 0.5,
+   "pass_rate": 0.3333333333333333,
+   "falls": "1/4",
+   "speed": 0.17900194407646922,
+   "touchdowns_per_s": 5.48089378238342,
+   "stubs_per_s": 5.756152849740933
   },
   "hurdles@0.7": {
-   "obstacles_passed": 6.5,
-   "pass_rate": 0.9285714285714286,
+   "obstacles_passed": 6.25,
+   "pass_rate": 0.9615384615384616,
    "falls": "0/4",
-   "speed": 0.35695323413173724,
-   "touchdowns_per_s": 8.8,
-   "stubs_per_s": 3.83125
+   "speed": 0.3202842546374874,
+   "touchdowns_per_s": 8.93125,
+   "stubs_per_s": 3.0125
   },
   "hurdles@1.0": {
-   "obstacles_passed": 4.75,
-   "pass_rate": 0.9047619047619048,
-   "falls": "0/4",
-   "speed": 0.2771273282440804,
-   "touchdowns_per_s": 8.54375,
-   "stubs_per_s": 3.29375
+   "obstacles_passed": 3.5,
+   "pass_rate": 0.9333333333333333,
+   "falls": "2/4",
+   "speed": 0.2017638327689317,
+   "touchdowns_per_s": 8.382810291207239,
+   "stubs_per_s": 2.57986994628216
   },
   "ramp@0.7": {
-   "obstacles_passed": 2.0,
-   "pass_rate": 0.6666666666666666,
-   "falls": "0/4",
-   "speed": 0.45166816327708553,
-   "touchdowns_per_s": 8.0625,
-   "stubs_per_s": 1.23125
+   "obstacles_passed": 1.5,
+   "pass_rate": 0.6,
+   "falls": "2/4",
+   "speed": 0.4141984366901332,
+   "touchdowns_per_s": 7.6929378993937405,
+   "stubs_per_s": 0.31951499262657707
   },
   "ramp@1.0": {
-   "obstacles_passed": 2.0,
-   "pass_rate": 0.7272727272727273,
-   "falls": "0/4",
-   "speed": 0.38558384619762887,
-   "touchdowns_per_s": 8.08125,
-   "stubs_per_s": 0.2875
+   "obstacles_passed": 1.5,
+   "pass_rate": 0.6,
+   "falls": "2/4",
+   "speed": 0.3406907098227121,
+   "touchdowns_per_s": 7.616634371739454,
+   "stubs_per_s": 0.14160083469965717
   },
   "stairs@0.7": {
-   "obstacles_passed": 1.5,
-   "pass_rate": 0.6,
+   "obstacles_passed": 2.0,
+   "pass_rate": 0.6666666666666666,
    "falls": "1/4",
-   "speed": 0.33146067842911614,
-   "touchdowns_per_s": 7.470343058672651,
-   "stubs_per_s": 8.223789676178262
+   "speed": 0.4516754362999807,
+   "touchdowns_per_s": 8.650572578149179,
+   "stubs_per_s": 2.6307644692045806
   },
   "stairs@1.0": {
-   "obstacles_passed": 1.5,
-   "pass_rate": 0.6,
-   "falls": "1/4",
-   "speed": 0.26062185254982906,
-   "touchdowns_per_s": 7.494994994994995,
-   "stubs_per_s": 6.70045045045045
+   "obstacles_passed": 0.25,
+   "pass_rate": 0.2,
+   "falls": "4/4",
+   "speed": 0.28631489383152176,
+   "touchdowns_per_s": 8.208955223880597,
+   "stubs_per_s": 3.4514925373134324
   },
   "slalom@0.7": {
-   "obstacles_passed": 4.0,
-   "pass_rate": 0.8,
-   "falls": "4/4",
-   "speed": 0.38232063400116345,
-   "touchdowns_per_s": 9.103641456582633,
-   "stubs_per_s": 3.297682709447415
+   "obstacles_passed": 7.5,
+   "pass_rate": 0.8823529411764706,
+   "falls": "2/4",
+   "speed": 0.4457261960240668,
+   "touchdowns_per_s": 9.453570231310762,
+   "stubs_per_s": 0.8129399932953403
   },
   "slalom@1.0": {
-   "obstacles_passed": 3.0,
-   "pass_rate": 0.75,
-   "falls": "3/4",
-   "speed": 0.18739880112462587,
-   "touchdowns_per_s": 8.621529469069653,
-   "stubs_per_s": 2.3136872868972236
+   "obstacles_passed": 4.0,
+   "pass_rate": 0.8,
+   "falls": "2/4",
+   "speed": 0.27557802252548663,
+   "touchdowns_per_s": 8.796206696342171,
+   "stubs_per_s": 1.828914263595897
   }
  }
 }
