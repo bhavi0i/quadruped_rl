@@ -341,7 +341,7 @@ def build():
     txt(s, 0.75, 2.0, 6.3, 2.6, "Teaching a robot dog to walk, and to keep walking when a leg fails",
         size=38, color=CARD, bold=True, spacing=1.05)
     txt(s, 0.75, 4.75, 6.2, 1.0, ["Fault-tolerant quadruped locomotion with deep RL",
-                                  "Bhavisha and Siya  ·  December 7, 2026"], size=17, color=PEACH)
+                                  "Bhavisha and Shalika  ·  December 7, 2026"], size=17, color=PEACH)
     txt(s, 0.75, H - 0.75, 6.2, 0.35, "Photo: the adapted policy walking with its front-right leg limp",
         size=11, color=MUTED, italic=True)
 
