@@ -47,13 +47,15 @@ p.add_argument("--onset", type=float, default=0.0)
 p.add_argument("--input", default="true", choices=["true", "healthy", "estimator"])
 p.add_argument("--estimator", default=None)
 p.add_argument("--label", default=None)
+p.add_argument("--arena", default="course", choices=["course", "ring"])
+p.add_argument("--seconds", type=float, default=60.0)
 a = p.parse_args()
 
 cfg_f = os.path.join(os.path.dirname(a.policy), "config.json")
 cfg = json.load(open(cfg_f)) if os.path.exists(cfg_f) else {}
 expose = bool(cfg.get("expose_injury"))
 inj = parse_injury(a.injury)
-env = QuadrupedCourseEnv(arena="course", difficulty=a.difficulty, random_start=False, render_mode="rgb_array",
+env = QuadrupedCourseEnv(arena=a.arena, difficulty=a.difficulty, random_start=a.arena == "ring", render_mode="rgb_array",
                          friction_model="elliptic", max_steps=3000, course_seed=a.layout,
                          gait_period=cfg.get("gait_period") or 0.5, target_speed=cfg.get("target_speed") or 0.6,
                          foot_scan=bool(cfg.get("foot_scan")), expose_injury=expose,
@@ -72,7 +74,7 @@ if expose and a.input == "estimator":
 obs, _ = env.reset(seed=300 + a.layout)
 label = a.label or os.path.basename(os.path.dirname(a.policy))
 frames, injured = [], not a.onset
-for t in range(3000):
+for t in range(int(a.seconds / 0.02)):
     if a.onset and t == int(a.onset / 0.02):
         env._apply_injury(inj); injured = True
     o = obs.copy()
