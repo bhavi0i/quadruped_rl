@@ -7,6 +7,7 @@
 #   RMA teacher (one policy for every leg and strength, told the leg strengths; papers 9, 10, 11; injuries
 #   also start mid-walk, paper 3):
 #     INIT=runs/c16s1_281M_inj.zip INJURIES=random_leg_full EXTRA="--expose-injury --injury-onset 0.5" TAG=p2rma STEPS=361e6 sbatch --array=0-1 amarel/injury_ppo.slurm
+#   limp leg on the flat walking ring (ARENA=ring): see EXPERIMENT_LOG "P2-FT ring"
 #SBATCH -J injury_ppo
 #SBATCH -p main
 #SBATCH --requeue
@@ -32,7 +33,7 @@ PY=~/.conda/envs/rlq/bin/python
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
 cd obstacle_course
 echo "host=$(hostname) job=$SLURM_JOB_ID task=$I injury=$INJ seed=$SEED init=$INIT restart=${SLURM_RESTART_COUNT:-0}"
-$PY train.py --arena course --steps $STEPS --envs $ENVS --seed $SEED --injury "$INJ" \
+$PY train.py --arena ${ARENA:-course} --steps $STEPS --envs $ENVS --seed $SEED --injury "$INJ" \
     --out runs/course_${TAG}_${I} --init-from $INIT --torch-threads 2 --difficulty "$DIFF" \
     --max-steps 3000 --section-curriculum --reward-weights "$WEIGHTS" \
     --turn-practice 0.25 --spawn-offset 0.15 --section-weights '{"stairs": 3, "rubble": 3, "hurdles": 2}' \

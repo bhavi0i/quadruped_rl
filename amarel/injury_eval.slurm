@@ -15,4 +15,4 @@
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
 ~/.conda/envs/rlq/bin/python tools/injury_eval.py --model $MODEL ${INJURIES:+--injuries $INJURIES} \
     --difficulties ${DIFFS:-0.5 1.0} --layouts ${LAYOUTS:-12} --onset ${ONSET:-0} \
-    --injury-input ${INPUT:-true} ${EST:+--estimator $EST} --workers $((SLURM_CPUS_PER_TASK - 1)) --out $OUT
+    --arena ${ARENA:-course} --injury-input ${INPUT:-true} ${EST:+--estimator $EST} --workers $((SLURM_CPUS_PER_TASK - 1)) --out $OUT

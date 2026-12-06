@@ -36,7 +36,7 @@ def parse_injury(s):
 
 
 def run_cell(job):
-    model_path, inj_s, diff, layout, onset, mode, est_path = job
+    model_path, inj_s, diff, layout, onset, mode, est_path, arena = job
     import numpy as np
     import torch
     torch.set_num_threads(1)
@@ -51,7 +51,8 @@ def run_cell(job):
     stats = (model_path.replace("ckpt_", "ckpt_vecnormalize_").replace(".zip", ".pkl") if base.startswith("ckpt_")
              else model_path.replace(".zip", "_vecnormalize.pkl"))
     inj = parse_injury(inj_s)
-    env = QuadrupedCourseEnv(arena="course", difficulty=diff, random_start=False, max_steps=3000,
+    # [P3] arena "ring": 60 s on the flat walking ring, distance = metres along the track (no goal)
+    env = QuadrupedCourseEnv(arena=arena, difficulty=diff, random_start=arena == "ring", max_steps=3000,
                              friction_model="elliptic", course_seed=layout,
                              gait_period=cfg.get("gait_period") or 0.5, target_speed=cfg.get("target_speed") or 0.6,
                              foot_scan=bool(cfg.get("foot_scan")), expose_injury=expose,
@@ -85,9 +86,9 @@ def run_cell(job):
             est.record_action(env.last_action)
         if term or trunc:
             break
-    out = dict(injury=inj_s, difficulty=diff, layout=layout, goal=bool(info["reached_goal"]),
+    out = dict(injury=inj_s, difficulty=diff, layout=layout, goal=bool(info.get("reached_goal")),
                fell=bool(info["fell"]), distance=round(float(env.max_x), 2), time=round((t + 1) * 0.02, 1),
-               sections=int(info["sections_cleared"]))
+               sections=int(info.get("sections_cleared", 0)))
     if onset:
         out["after_onset_m"] = round(float(env.max_x) - (x_at_onset if x_at_onset is not None else env.max_x), 2)
     if est_trace:
@@ -105,10 +106,11 @@ def main():
     p.add_argument("--onset", type=float, default=0.0, help="injury starts this many seconds in (0 = from the start)")
     p.add_argument("--injury-input", default="true", choices=["true", "healthy", "estimator"])
     p.add_argument("--estimator", default=None)
+    p.add_argument("--arena", default="course", choices=["course", "ring"])
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--out", required=True)
     a = p.parse_args()
-    jobs = [(a.model, i, d, l, a.onset, a.injury_input, a.estimator)
+    jobs = [(a.model, i, d, l, a.onset, a.injury_input, a.estimator, a.arena)
             for i in a.injuries for d in a.difficulties for l in range(a.layouts)]
     with Pool(a.workers) as pool:
         rows = pool.map(run_cell, jobs, chunksize=1)
@@ -125,7 +127,7 @@ def main():
             print(f"{i:9s} d={d:<4}  goals {s['goals']:2d}/{len(r)}  falls {s['falls']:2d}  "
                   f"dist {s['mean_distance']:5.1f} m  sections {s['mean_sections']:.1f}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(dict(model=a.model, onset=a.onset, injury_input=a.injury_input, estimator=a.estimator,
+    json.dump(dict(model=a.model, arena=a.arena, onset=a.onset, injury_input=a.injury_input, estimator=a.estimator,
                    summary=summary, rows=rows), open(a.out, "w"), indent=1)
 
 

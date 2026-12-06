@@ -966,3 +966,31 @@ injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **
   - RMA student (estimates it)
   - RMA blind (always told "healthy")
   Measures: goals, falls and distance over 12 layouts, plus a mid-walk leg-failure test (onset 5 s).
+
+### P2 v1 result (Amarel evaluation jobs 64885317 / 64885318, 12 layouts)
+- **P2-FT, front-right leg 0.3** (281M → 341M):
+  - with the injury, at 1.0: **2/12 goals, 10.6 m** (no adaptation: 0/12, 2.0 m); at 0.5: 2/12, 14.2 m
+  - healthy: 0/12 at 1.0 (7 falls). The specialist forgets the healthy course; expected for
+    fine-tuning, and the reason for RMA.
+- **P2-FT, front-right leg limp** (281M → 341M): **FAILED**. It learned to stand still (speed
+  0.02 m/s, curriculum down to 0). All the gait terms asked the dead leg to trot and lift, and
+  the tilt penalties punished three-legged balance.
+- **P2-RMA teacher v1** (281M → 361M): **FAILED**.
+  - healthy 0/12 (C16: 9/12)
+  - FR 0 / 0.3 / 0.6 at 1.0: 0/12 each (2.6–6.8 m)
+  - 80 % injured episodes on the full course, with the C16 gait rewards, wiped out the healthy skill.
+- **Changes for v2 (P2-FT2 job 64882523, P2-RMA2 job 64882524):**
+  - **[NEW] injury-aware reward** (`--injury-aware-reward`):
+    - legs under 50 % strength are left out of every per-foot gait term (trot clock, foot lift,
+      swing shape, lift shortfall, foot placement, hip splay)
+    - tilt and body-height penalties ×0.3 while a leg is that weak
+    - why: a dog with a lame leg limps; it does not trot
+  - **[NEW] injury curriculum** (`--injury-schedule 0.7,281e6,25e6`): the fixed injury starts at
+    70 % strength and weakens linearly to its target over 25M steps. This is the same idea as the
+    obstacle curriculum: practise an easier version first.
+  - FT2: 281M → 351M; RMA2: injury-aware reward, 281M → 371M.
+- **P2-FT ring** (job 64888744, 2 seeds):
+  - limp front-right leg on the flat walking ring, injury-aware reward and curriculum, 281M → 331M
+  - fallback demo: three-legged walking without obstacles
+  - `injury_eval.py --arena ring`: 60 s on the ring, metres along the track. C16 healthy: 67 m;
+    C16 with the limp leg: 0.2 m, falls 2/2.
