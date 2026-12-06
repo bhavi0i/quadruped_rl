@@ -1030,3 +1030,23 @@ injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **
     - Then the estimator and the Phase 3 comparison on the ring: no adaptation / teacher /
       student / blind, plus a leg failing mid-walk.
   - **P2-FT3** (job 64907666): FT2 front-right 0.3 continued, 351M → 401M.
+- **Ring test, more injuries (2026-12-06 evening, jobs 64910243/4, 12 starts, 60 s):**
+  - C16 (no adaptation): FR 0.3 0.9 m, FL limp 0.3 m, RR limp 0.4 m, RL limp 0.3 m; 12/12 falls each.
+  - Limp-FR specialist (p2ring_0): **FR 0.3 47.1 m, 0 falls**; FL/RR/RL limp 0.2–0.3 m, 12/12 falls.
+    A specialist only helps the leg it was trained on.
+
+### S1: slower stride, healthy and limp-leg (2026-12-06 19:30). RUNNING
+
+- **Why:** user feedback: the steps are too quick; slow them down so the robot has more time
+  per step to place each foot. Group review #2 asked the same (C17).
+- **What changes:** only the gait clock and pace: `--gait-period 0.7 --target-speed 0.5`
+  (was 0.5 s, 0.6 m/s). No new inputs, no soft joints: C17/C18 changed those at the same time and
+  lost the full course (C18: 0–3/12 at 1.0), so this run changes the stride alone, fine-tuning
+  policies that already work.
+- **S1-healthy** (job 64910383, 2 seeds): from C16 seed 1 (281M) on the course, curriculum
+  restarted at 0.75 per section, 281M → 341M.
+- **S1-limp** (job 64910384, 2 seeds): from p2ring_0 (limp front-right leg, 331M) on the ring,
+  injury-aware reward, 331M → 371M.
+- **Test when done** (queued automatically): S1-healthy on the 12 course layouts at 0.5 / 0.75 /
+  1.0; S1-limp on the ring (FR limp, FR 0.3, healthy). Keep C16 and p2ring as the presentation
+  policies unless S1 matches them.
