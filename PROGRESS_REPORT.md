@@ -74,6 +74,147 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 55: 2026-12-05, a practice ring for every obstacle (D1). C18 walks more calmly but has lost the full-difficulty course
+
+**Group feedback:** the baseline walk across the course is still not smooth. The robot takes quick,
+tiny, seemingly random steps and stumbles over the obstacles. It should look at its surroundings,
+choose the right steps, sense obstacles and keep off the walls. Proposal: just as the walking ring
+taught walls, give every obstacle its own training ring outside the course so each one is learned
+separately.
+
+### 1. Results of C17 / C18 (finished 2026-11-22)
+
+Training, last progress row (falls = share of training episodes ending in a fall):
+
+| Run | Falls | Curriculum at the end | Trot match |
+|---|---|---|---|
+| C17a (longer stride + foot sensing) | 0.76 | ramp 0.6, stairs 0.75 | 0.62 |
+| C17b (+ robustness) | 0.59–0.71 | ramp 0.5–0.65, stairs 0.6 | 0.62 |
+| **C18** (+ soft, damped joints) | **0.28–0.42** | all sections 1.0 | 0.72–0.73 |
+
+Validation of C18 (Amarel job 64844667, 12 layouts per cell, crossings to the goal):
+
+| Checkpoint | 0.5 | 0.75 | 1.0 (full) |
+|---|---|---|---|
+| C18 seed 0, 350M | 4 / 12 | **7 / 12** | 0 / 12 |
+| **C18 seed 1, 350M (final)** | **7 / 12** | 1 / 12 | 0 / 12 |
+| C18 seed 2, 350M | 4 / 12 | 4 / 12 | **3 / 12** |
+| C18 seed 2, 340M | 6 / 12 | 5 / 12 | 1 / 12 |
+| *C16 seed 1, 281M (previous course policy, stiff joints)* | *9 / 12* | *10 / 12* | *9 / 12* |
+
+- **Good:**
+  - The soft joints and slower 0.7 s cycle took out most of the tapping: 7–9 touchdowns/s,
+    down from 12–15/s for C16.
+  - C18 is the only one of the three that kept its training falls down.
+- **Bad:**
+  - Full-difficulty crossings collapsed from 9/12 to 0–3/12.
+  - The robot had to relearn every obstacle with its new, softer body. On the course each
+    obstacle comes up only 1–3 times per minute of practice.
+
+### 2. Test: how does the course policy cope with obstacles it has not memorised?
+
+C18 seed 1 (final) in the new drill rings below, 4 episodes × 40 s per cell (`tools/drill_eval.py`;
+`progress/audits/drill_eval_c18s1_351M_baseline.json`):
+
+| Drill ring | Level 0.7: passed / falls / foot stubs per s | Level 1.0: passed / falls / foot stubs per s |
+|---|---|---|
+| rubble | 70 % / 0 of 4 / 1.6 | **20 %** / 1 of 4 / **10.1** (crawls at 0.11 m/s) |
+| hurdles | 92 % / 2 of 4 / 1.8 | 93 % / 0 of 4 / 2.4 |
+| ramp | 75 % / 1 of 4 / 0.6 | 73 % / 1 of 4 / 2.1 |
+| stairs | 64 % / 0 of 4 / 4.7 | 67 % / 1 of 4 / 3.8 |
+| slalom | 71 % / **4 of 4** / 3.1 | 60 % / 2 of 4 / 1.4 |
+
+- "Passed" is the share of obstacles reached that the robot got over or past.
+- Away from the course's fixed layout, it fails on 1 in 3 stair sets, most rubble fields and
+  many slalom barriers.
+- The slalom video shows it weaving past a few barriers, then clipping one and tipping over.
+- This supports the group's reading: the policy has memorised the course rather than learning
+  to read the obstacle in front of it.
+
+### 3. D1: a training ring for every obstacle (Amarel job 64845535, 3 seeds, from C18 seed 1 at 351M → 411M)
+
+**The whole world: the course (middle), the walking ring (top) and the five new drill rings**
+
+![world with drill rings](docs/media/d1_drills/overview.png)
+
+| Rubble ring | Hurdle ring | Ramp ring |
+|---|---|---|
+| ![](docs/media/d1_drills/drill_rubble.png) | ![](docs/media/d1_drills/drill_hurdles.png) | ![](docs/media/d1_drills/drill_ramp.png) |
+
+| Stairs ring | Slalom ring |
+|---|---|
+| ![](docs/media/d1_drills/drill_stairs.png) | ![](docs/media/d1_drills/drill_slalom.png) |
+
+**What each ring is:**
+- **Track:**
+  - The same 6 m track circle as the walking ring (38 m lap), with an inner wall added.
+  - The lane is 3 m wide like the course, and the robot can't skip obstacles by cutting across
+    the middle.
+- **One obstacle type per ring, repeated all the way round:**
+
+  | Ring | Obstacles per lap |
+  |---|---|
+  | rubble fields | 5–6 |
+  | hurdles | ~16 |
+  | ramps | 5 |
+  | stair sets (2–4 steps) | 7 |
+  | slalom barriers | ~20 |
+
+  On the course each type appears 1–3 times per episode.
+- **No memorising:**
+  - Every obstacle's size is random, between 0.6× and 1.15× the ring's curriculum level, using
+    the course's formulas.
+  - At level 1 the rings include hurdles, steps and slopes up to 15 % bigger than the hardest
+    course ones.
+  - Spacing is random, and each simulation builds a new layout every 4 episodes.
+  - The only way to time a step is to read the height scan and the foot sensors.
+- **Sensing for walls:**
+  - In the slalom ring the steering target just follows the lane. It does not weave round the
+    barriers as the course waypoints do.
+  - Getting past them is left to the wall-distance rays.
+- **Run-up starts:** the robot starts 0.5–1 m before a random obstacle, so every episode begins
+  with useful practice.
+
+**How it trains:**
+- **One policy, every obstacle:**
+  - The 30 parallel simulations are split: 8 on the full course, 22 in the drill rings (rubble 5,
+    stairs 5, slalom 4, hurdles 4, ramp 4).
+  - So the policy learns each obstacle separately and keeps practising the full course.
+- **Curriculum:**
+  - Each ring has its own level, starting at 0.7.
+  - Up 0.05 when ≥ 80 % of the last 200 obstacle attempts were passed, down 0.05 below 50 %.
+- **Reward:**
+  - Same as C18, plus +5 for each drill obstacle passed.
+  - On and around drill obstacles the flat-ground style terms are relaxed, as on the course
+    sections.
+- **Joints and gait:** C18's softer, damped joints and slower stride are kept.
+
+**First progress row (seed 2, 351.4M):**
+
+| Arena | Falls | Obstacles passed / episode |
+|---|---|---|
+| course | 46 % | — (goal 27 %) |
+| stairs ring | **65 %** | 1.7 |
+| slalom ring | **62 %** | 6.4 |
+| ramp ring | 42 % | 2.0 |
+| hurdle ring | 36 % | 9.0 |
+| rubble ring | 23 % | 1.8 |
+
+The slalom and hurdle rings already moved up a level (0.7 → 0.75).
+
+**Success test:**
+- every drill ring at level 1.0 with ≥ 90 % of obstacles passed and ≤ 1 fall in 4 episodes
+- rubble stubs < 3/s, stair stubs < 2/s, touchdowns ≤ 8/s
+- full-course validation back to ≥ 9/12 at full difficulty, with C18's calmer gait kept
+
+**Checks before launch:**
+- The course and walking ring behave bit-identically to the previous code, so earlier results
+  stay valid.
+- Each ring's surface profile was checked along the track.
+- A local 6-simulation training run started cleanly from C18.
+
+---
+
 ## Report 54: 2026-11-22, simulated hardware: the joints were too stiff. C18 softens them gradually
 
 **Group instruction:** change sensors or hardware specs if needed. The walk must look natural.

@@ -5,6 +5,8 @@ show_world.py - look at the training world in the MuJoCo viewer.
     python show_world.py --arena course        # Go1 at the start of the obstacle course
     mjpython show_world.py --sensors           # live: training spawns + what the robot senses
     mjpython show_world.py --sensors --arena course --difficulty 0.3
+    python show_world.py --arena drill_stairs  # [D1] one obstacle drill ring (drill_rubble/hurdles/ramp/stairs/slalom)
+    python show_world.py --drills              # [D1] course, walking ring and all five drill rings together
 
 --sensors replays training-style episodes (random spawns, including the 25 % "turn practice"
 spawns that face a random way, often into a wall) and draws what the policy observes:
@@ -53,15 +55,21 @@ def draw_sensors(viewer, env):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--arena", choices=["ring", "course"], default="ring")
+    p.add_argument("--arena", default="ring", help="ring, course or drill_<kind>")
+    p.add_argument("--drills", action="store_true", help="[D1] static view of the whole world with the drill rings")
     p.add_argument("--difficulty", type=float, default=1.0)
     p.add_argument("--robot", choices=["go1", "custom"], default="go1")
     p.add_argument("--sensors", action="store_true", help="live training spawns + sensor drawing")
     p.add_argument("--episode-sec", type=float, default=4.0, help="seconds per demo spawn")
     a = p.parse_args()
 
+    if a.drills:
+        import course
+        model = course.build_world_with_drills(a.difficulty)
+        mujoco.viewer.launch(model, mujoco.MjData(model))
+        return
     env = QuadrupedCourseEnv(difficulty=a.difficulty, arena=a.arena, robot=a.robot,
-                             random_start=a.sensors)
+                             random_start=a.sensors or a.arena.startswith("drill_"))
     env.reset(seed=0)
     if not a.sensors:
         mujoco.viewer.launch(env.model, env.data)

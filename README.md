@@ -32,6 +32,20 @@ python train.py --envs 8
 python play.py runs/ppo_quadruped/final.zip
 ```
 
+## Obstacle drill rings (D1)
+
+Beside the course there is a walled practice ring for each obstacle type: rubble, hurdles, ramp,
+stairs and slalom (`course.drill_xml`). Each one repeats its obstacle all the way round a 38 m lap,
+with random sizes and spacing, so the robot practises reading the terrain instead of memorising the
+course. `train.py --arena-mix` spreads the parallel simulations over the course and the rings, and
+each ring has its own curriculum level. See `EXPERIMENT_LOG.md` (D1) and `docs/media/d1_drills/`.
+
+```bash
+INIT=runs/course_c18_seed1/final.zip STEPS=411e6 TAG=d1 sbatch amarel/drill_ppo.slurm   # on Amarel
+cd obstacle_course && python ../tools/drill_eval.py runs/<run>/final.zip --levels 0.7 1.0  # score a policy per ring
+python show_world.py --arena drill_stairs                                                # look at one ring
+```
+
 ## Setup (local)
 
 ```bash

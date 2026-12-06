@@ -1,0 +1,85 @@
+{
+ "model": "runs/c18s1_final.zip",
+ "results": {
+  "rubble@0.7": {
+   "obstacles_passed": 1.75,
+   "pass_rate": 0.7,
+   "falls": "0/4",
+   "speed": 0.30480763972978236,
+   "touchdowns_per_s": 7.3625,
+   "stubs_per_s": 1.63125
+  },
+  "rubble@1.0": {
+   "obstacles_passed": 0.25,
+   "pass_rate": 0.2,
+   "falls": "1/4",
+   "speed": 0.10662427615509883,
+   "touchdowns_per_s": 5.508612284692883,
+   "stubs_per_s": 10.131621709457264
+  },
+  "hurdles@0.7": {
+   "obstacles_passed": 8.25,
+   "pass_rate": 0.9166666666666666,
+   "falls": "2/4",
+   "speed": 0.49190292066823194,
+   "touchdowns_per_s": 9.160148209139564,
+   "stubs_per_s": 1.818306573349801
+  },
+  "hurdles@1.0": {
+   "obstacles_passed": 6.5,
+   "pass_rate": 0.9285714285714286,
+   "falls": "0/4",
+   "speed": 0.3667449157451109,
+   "touchdowns_per_s": 9.01875,
+   "stubs_per_s": 2.39375
+  },
+  "ramp@0.7": {
+   "obstacles_passed": 2.25,
+   "pass_rate": 0.75,
+   "falls": "1/4",
+   "speed": 0.5170722402739081,
+   "touchdowns_per_s": 8.34545983701979,
+   "stubs_per_s": 0.640279394644936
+  },
+  "ramp@1.0": {
+   "obstacles_passed": 2.0,
+   "pass_rate": 0.7272727272727273,
+   "falls": "1/4",
+   "speed": 0.3939377955801094,
+   "touchdowns_per_s": 7.603833865814696,
+   "stubs_per_s": 2.1277955271565494
+  },
+  "stairs@0.7": {
+   "obstacles_passed": 1.75,
+   "pass_rate": 0.6363636363636364,
+   "falls": "0/4",
+   "speed": 0.33406912281134904,
+   "touchdowns_per_s": 7.38125,
+   "stubs_per_s": 4.65625
+  },
+  "stairs@1.0": {
+   "obstacles_passed": 1.5,
+   "pass_rate": 0.6666666666666666,
+   "falls": "1/4",
+   "speed": 0.30942114405007776,
+   "touchdowns_per_s": 6.990859754355899,
+   "stubs_per_s": 3.813196229648672
+  },
+  "slalom@0.7": {
+   "obstacles_passed": 2.5,
+   "pass_rate": 0.7142857142857143,
+   "falls": "4/4",
+   "speed": 0.22773054334439008,
+   "touchdowns_per_s": 8.261390887290167,
+   "stubs_per_s": 3.105515587529976
+  },
+  "slalom@1.0": {
+   "obstacles_passed": 1.5,
+   "pass_rate": 0.6,
+   "falls": "2/4",
+   "speed": 0.1164451781985182,
+   "touchdowns_per_s": 8.155650319829425,
+   "stubs_per_s": 1.4214641080312722
+  }
+ }
+}

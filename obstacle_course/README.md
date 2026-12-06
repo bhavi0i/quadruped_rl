@@ -29,6 +29,13 @@ mjpython show_world.py --sensors                                          # view
 mjpython play.py runs/ring_seed0/final.zip --arena ring                   # watch a policy
 ```
 
+**Update (D1, obstacle drill rings).** Five more walled rings beside the course, one per obstacle
+type (`arena="drill_rubble"`, `"drill_hurdles"`, `"drill_ramp"`, `"drill_stairs"`, `"drill_slalom"`).
+Each has the walking ring's 6 m track plus an inner wall (a 3 m lane like the course) and repeats
+its obstacle round the lap with random sizes (0.6–1.15 × the ring's level) and spacing.
+`train.py --arena-mix '{"course": 8, "drill_stairs": 5, ...}'` trains one policy on a mix of arenas,
+with a curriculum level per ring (`"drill_<kind>"` in the difficulty dict).
+
 The rest of this file describes the original version; the reward and observation tables
 are still accurate apart from the additions above.
 

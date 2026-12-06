@@ -748,6 +748,92 @@ independent runs, not 3. It was left running (no-restart rule).
 - **Evaluation:** tools use `pd_for(cfg, checkpoint)` to apply the matching gains.
 - **Success test:** the C17 tests, plus touchdowns ≤ 7/s and visibly smoother legs in the viewer.
 
+### C17 / C18 result (training finished 2026-11-22, reviewed 2026-12-05)
+- **Training (last progress row):**
+  - C17a s0: falls 0.76, ramp/stairs curriculum fell back to 0.6/0.75.
+  - C17b s0–s2: falls 0.59–0.71, ramp 0.5–0.65, stairs 0.6.
+  - C18 s0–s2: falls 0.28–0.42, every section back at 1.0, trot match 0.72–0.73.
+- **Validation of C18** (Amarel job 64844667, every 5th checkpoint from 335M, 12 layouts; `results/validate_c18.json` on Amarel):
+  - best at 0.5: seed 1 350M (final) **7/12**; best at 0.75: seed 0 350M 7/12
+  - full difficulty: **0–3/12** on every checkpoint (C16 seed 1 281M: 9/12)
+- **Cadence:** drill-ring test of C18 seed 1 final (below): 7–9 touchdowns/s (C16: 12–15/s).
+- **Conclusion:** the softer joints and slower cycle cut the tapping, as intended (PARTIAL
+  SUCCESS). Full-difficulty crossings collapsed, because the obstacles come up too rarely in a
+  course episode for the policy to relearn them with the new body. C17a/C17b
+  without the soft joints were worse (SUPERSEDED by C18).
+
+### D1: Obstacle drill rings (group request). RUNNING (Amarel job 64845535, from C18 seed 1 final at 351M → 411M)
+- **Why (group review 2026-12-05):**
+  - The robot crosses the course with quick, tiny, seemingly random steps and stumbles over
+    obstacles. It does not read the terrain, pick the right steps or avoid walls by sensing.
+  - Proposal: give every obstacle its own training ring outside the course, the way the walking
+    ring taught walls (E10: practise the exact situation).
+- **Diagnosis:**
+  - On the course each obstacle type appears 1–3 times per 60 s episode, always at the same place
+    and size (only the rubble layout varies).
+  - The policy can memorise "the course" instead of reacting to what its sensors show.
+  - Drill test of C18 s1 final, outside the course (4 episodes × 40 s, run-up spawns; `progress/audits/drill_eval_c18s1_351M_baseline.json`):
+
+    | drill ring | level 0.7: passed / falls / stubs/s | level 1.0: passed / falls / stubs/s |
+    |---|---|---|
+    | rubble | 70 % / 0 of 4 / 1.6 | **20 %** / 1 of 4 / **10.1** (speed 0.11 m/s) |
+    | hurdles | 92 % / 2 of 4 / 1.8 | 93 % / 0 of 4 / 2.4 |
+    | ramp | 75 % / 1 of 4 / 0.6 | 73 % / 1 of 4 / 2.1 |
+    | stairs | 64 % / 0 of 4 / 4.7 | 67 % / 1 of 4 / 3.8 |
+    | slalom | 71 % / **4 of 4** / 3.1 | 60 % / 2 of 4 / 1.4 |
+
+    ("passed" = share of obstacles reached that were crossed.) The course policy fails on
+    obstacles it has not memorised. Slalom: it weaves past 2–4 barriers, then clips one and tips.
+- **Drill rings** (`course.drill_xml`, `course.build_drill_model`; pictures in `docs/media/d1_drills/`):
+  - Same 6 m track circle as the walking ring (38 m lap, counter-clockwise) plus an inner wall, so
+    the lane is 3 m wide like the course and cannot be skipped by cutting across.
+  - One obstacle type per ring, placed beside the course:
+    - rubble: 3 m fields, 5–6 per lap
+    - hurdles: single bars 1–3 m apart, ~16 per lap
+    - ramp: up / plateau / down, 5 per lap
+    - stairs: 2–4 steps up and down, 7 per lap
+    - slalom: barriers from alternating walls 1.1–2 m apart, ~20 per lap
+  - Each obstacle's size is drawn from 0.6–1.15 × the ring's level (course formulas). At level 1
+    the drills include obstacles 15 % larger than the hardest course ones.
+  - Each env builds a new random layout every 4 episodes. Drill layouts are seeded per training
+    seed and env.
+  - Spawns: 0.5–1.0 m run-up before a random obstacle, facing along the lane. 10 % face up to
+    ±90° off the lane.
+  - Steering target: a point 0.25 rad ahead on the track circle (E9 setting). It does not weave
+    round slalom barriers, so the robot has to use its wall lidar to get past them.
+  - Only the drill world is compiled for a drill env (no course, no walking ring), which keeps
+    the ray casts fast: ~600 steps/s vs ~490 on the course.
+- **Training (`amarel/drill_ppo.slurm`, `train.py --arena-mix`):**
+  - The 30 parallel simulations are split: course 8, rubble 5, stairs 5, slalom 4, hurdles 4,
+    ramp 4.
+  - One policy learns every obstacle and keeps practising the full course.
+  - Each drill ring has its own curriculum level (`drill_<kind>`, start 0.7): +0.05 when ≥ 80 % of
+    the last 200 obstacle attempts were passed, −0.05 below 50 %.
+  - An attempt is an obstacle crossed, or the one the episode ended on or within 1 m of. Running
+    out of time on flat ground counts as neither.
+  - Course sections keep the C7 rule.
+  - New reward term: `obstacle_clear` +5 per drill obstacle passed (drill arenas only).
+  - On and within 0.8 m of a drill obstacle, the C16 obstacle relaxation of the flat-ground style
+    terms (×0.25) applies, as on the course sections.
+  - Everything else unchanged from C18 seed 1: kp 40 / kd 1, 0.7 s cycle at 0.5 m/s, foot scan,
+    randomization, C16 course rewards.
+  - `progress.json` rows gain `by_arena` (distance, falls, goals, sections or obstacles per arena).
+- **Checks before launch:**
+  - Course and walking-ring environments are bit-identical to the previous code (1,800 steps,
+    random actions, same seeds).
+  - Every ring was checked by its surface profile along the track and the obstacle-clear counter
+    by hand.
+  - A 6-env local training run started cleanly from C18 (gains kp 40 / kd 1 restored).
+- **New tools:**
+  - `tools/drill_eval.py`: per drill ring and level: obstacles passed, pass rate, falls, speed,
+    touchdowns/s, stubs/s; optional video.
+  - `tools/drill_pictures.py`: the docs pictures.
+  - `show_world.py --arena drill_<kind>` / `--drills`.
+- **Success test:**
+  - drill pass rate ≥ 90 % at level 1.0 on every ring, with falls ≤ 1 of 4
+  - rubble stubs < 3/s, stair stubs < 2/s, touchdowns ≤ 8/s
+  - course validation at 1.0 back to ≥ 9/12, with C18's softer, slower gait kept
+
 - **Group instruction:** start at the beginning of the course and learn to reach the end
   checkpoint.
 - **Baseline:** the ring policy at the course start (difficulty 0) moves 0.1 m and falls 3/3.

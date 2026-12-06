@@ -6,6 +6,8 @@ train.py - PPO training for the Go1 in two stages:
 
   1. ring:   learn to walk (natural trot, steering) by doing laps of the flat training ring
   2. course: continue from the ring policy on the obstacle course with a difficulty curriculum
+  3. [D1] drills: --arena-mix spreads the parallel envs over the course and the obstacle drill rings
+     (one walled ring per obstacle type, course.drill_xml), each drill with its own curriculum level
 
     python train.py --arena ring --steps 30e6 --envs 32 --out runs/ring_seed0
     python train.py --arena course --init-from runs/ring_seed0/final.zip --out runs/course_seed0
@@ -28,17 +30,36 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback, CheckpointCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv, VecNormalize, VecMonitor
 
+from course import DRILL_KINDS
 from quadruped_env import QuadrupedCourseEnv
+
+
+def arena_list(args):
+    """[D1] which arena each parallel env runs. --arena-mix '{"course": 6, "drill_stairs": 6, ...}'
+    (counts, scaled to --envs) or every env in --arena (E1-C18)."""
+    if not args.arena_mix:
+        return [args.arena] * args.envs
+    names = sorted(args.arena_mix)
+    w = np.array([args.arena_mix[n] for n in names], float)
+    counts = np.floor(w / w.sum() * args.envs).astype(int)
+    for i in np.argsort(-(w / w.sum() * args.envs - counts))[:args.envs - counts.sum()]:
+        counts[i] += 1                                         # largest remainders get the spare envs
+    return [n for n, c in zip(names, counts) for _ in range(c)]
 
 
 def make_env(rank, args, difficulty):
     def _init():
+        arena = arena_list(args)[rank]
+        drill = arena.startswith("drill_")
         env = QuadrupedCourseEnv(difficulty=difficulty, random_start=True, injury=args.injury,
-                                 course_seed=rank, robot=args.robot, arena=args.arena,
+                                 # [D1] drill layouts also depend on the training seed (course layouts: rank only)
+                                 course_seed=args.seed * 1000 + rank if drill else rank,
+                                 robot=args.robot, arena=arena,
                                  target_speed=args.target_speed, reward_weights=args.reward_weights,
                                  gait_period=args.gait_period, foot_scan=args.foot_scan,
                                  randomize=args.randomize,
-                                 turn_practice=args.turn_practice, ring_lookahead=args.ring_lookahead,
+                                 turn_practice=args.drill_turn_practice if drill else args.turn_practice,
+                                 ring_lookahead=args.ring_lookahead,
                                  wall_spawn=args.wall_spawn, max_steps=args.max_steps,
                                  spawn_offset=args.spawn_offset, swing_height=args.swing_height,
                                  friction_model=args.friction_model,
@@ -77,7 +98,7 @@ class ProgressCallback(BaseCallback):
     """Tracks walking quality, writes progress.json and (course only) raises difficulty."""
 
     def __init__(self, out, arena, start=0.0, step=0.1, threshold=3.0, window=200, verbose=1,
-                 section_curriculum=False):  # window = episodes per progress row
+                 section_curriculum=False, arenas=None):  # window = episodes per progress row
         super().__init__(verbose)
         self.out, self.arena = out, arena
         self.difficulty, self.step_size, self.threshold, self.window = start, step, threshold, window
@@ -89,6 +110,11 @@ class ProgressCallback(BaseCallback):
         if section_curriculum and not isinstance(self.difficulty, dict):
             from course import SECTIONS
             self.difficulty = {k: float(start) for k in SECTIONS}
+        # [D1] drill rings in the mix get their own curriculum level ("drill_<kind>", default 0.7)
+        self.arenas = sorted(set(arenas or [arena]))
+        for a in self.arenas:
+            if a.startswith("drill_") and isinstance(self.difficulty, dict):
+                self.difficulty.setdefault(a, 0.7)
         self.section_hist = {}
         self.reset_stats()
         self.history = []
@@ -99,6 +125,7 @@ class ProgressCallback(BaseCallback):
     def reset_stats(self):
         self.distances, self.goals, self.falls, self.sections, self.lengths = [], [], [], [], []
         self.trot, self.speed, self.body = [], [], []
+        self.by_arena = {}                   # [D1] arena -> list of (distance, fell, goal, sections)
 
     def _on_step(self):
         for done, info in zip(self.locals["dones"], self.locals["infos"]):
@@ -107,12 +134,15 @@ class ProgressCallback(BaseCallback):
             self.body.append(info["body_contacts"] > 0)
             if done and self.section_curriculum:
                 for name, ok in info.get("section_results", {}).items():
-                    self.section_hist.setdefault(name, []).append(ok)
+                    hist = self.section_hist.setdefault(name, [])
+                    hist.extend(ok) if isinstance(ok, list) else hist.append(ok)   # [D1] drills: a list
             if done:
                 self.distances.append(info["max_x"] - info["start_x"])
                 self.goals.append(info["reached_goal"])
                 self.falls.append(info["fell"])
                 self.sections.append(info["sections_cleared"])
+                self.by_arena.setdefault(info["arena"], []).append(
+                    (info["max_x"] - info["start_x"], info["fell"], info["reached_goal"], info["sections_cleared"]))
                 for k, v in info.get("episode_sums", {}).items():
                     self.logger.record_mean(f"reward_terms/{k}", float(v))
 
@@ -126,15 +156,27 @@ class ProgressCallback(BaseCallback):
             for k, v in row.items():
                 if k not in ("timesteps", "time"):
                     self.logger.record(f"progress/{k}", v)
+            if len(self.arenas) > 1:          # [D1] mixed training: the same numbers per arena
+                row["by_arena"] = {}
+                for a, eps in sorted(self.by_arena.items()):
+                    e = np.array(eps, float)
+                    row["by_arena"][a] = dict(episodes=len(eps), distance=float(e[:, 0].mean()),
+                                              fall_rate=float(e[:, 1].mean()), goal_rate=float(e[:, 2].mean()),
+                                              sections_or_obstacles=float(e[:, 3].mean()))
+                    for k, v in row["by_arena"][a].items():
+                        self.logger.record(f"arena_{a}/{k}", v)
             if self.section_curriculum:
                 changed = False
                 for name, hist in self.section_hist.items():
-                    if len(hist) >= 100:
-                        rate = float(np.mean(hist[-100:]))
+                    # [D1] drill rings: one attempt per obstacle, so many per episode and mostly easy
+                    #   ones; they step up at >= 80 % of the last 200 attempts and down below 50 %
+                    n, up, down = (200, 0.8, 0.5) if name.startswith("drill_") else (100, 0.6, 0.2)
+                    if len(hist) >= n:
+                        rate = float(np.mean(hist[-n:]))
                         old = self.difficulty[name]
-                        if rate >= 0.6 and old < 1.0:
+                        if rate >= up and old < 1.0:
                             self.difficulty[name] = round(min(1.0, old + 0.05), 2)
-                        elif rate < 0.2 and old > 0.0:
+                        elif rate < down and old > 0.0:
                             self.difficulty[name] = round(max(0.0, old - 0.05), 2)
                         if self.difficulty[name] != old:
                             changed = True
@@ -149,6 +191,9 @@ class ProgressCallback(BaseCallback):
                 diff = (self.difficulty if isinstance(self.difficulty, dict) else f"{self.difficulty:.1f}")
                 print(f"[{row['timesteps'] / 1e6:.1f}M] dist {row['distance']:.1f} m  falls {row['fall_rate']:.0%}  "
                       f"speed {row['speed']:.2f}  trot {row['trot_match']:.2f}  difficulty {diff}", flush=True)
+                for a, r in row.get("by_arena", {}).items():           # [D1]
+                    print(f"    {a:14s} eps {r['episodes']:4d}  dist {r['distance']:5.1f} m  falls {r['fall_rate']:4.0%}  "
+                          f"goal {r['goal_rate']:4.0%}  sections/obstacles {r['sections_or_obstacles']:.1f}", flush=True)
             self.history.append(row)
             if (self.arena == "course" and not self.section_curriculum and row["distance"] > self.threshold
                     and self.difficulty < 1.0):
@@ -168,7 +213,12 @@ def latest_checkpoint(out):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--arena", choices=["ring", "course"], default="ring")
+    p.add_argument("--arena", choices=["ring", "course"] + ["drill_" + k for k in DRILL_KINDS], default="ring",
+                   help="main arena (the run's evaluation tools follow it); drill_<kind> = obstacle drill ring [D1]")
+    p.add_argument("--arena-mix", type=json.loads, default=None,
+                   help='[D1] share of the parallel envs per arena, e.g. \'{"course": 6, "drill_stairs": 6}\'')
+    p.add_argument("--drill-turn-practice", type=float, default=0.1,
+                   help="[D1] share of drill-ring spawns facing up to +-90 deg off the lane")
     p.add_argument("--robot", choices=["go1", "custom"], default="go1")
     p.add_argument("--steps", type=float, default=30e6)
     p.add_argument("--envs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
@@ -287,7 +337,7 @@ def main():
 
     callbacks = [ProgressCallback(args.out, args.arena, start=difficulty,
                                   threshold=args.curriculum_threshold,
-                                  section_curriculum=args.section_curriculum),
+                                  section_curriculum=args.section_curriculum, arenas=arena_list(args)),
                  CheckpointCallback(save_freq=max(1, int(args.ckpt_freq) // args.envs), save_path=args.out,
                                     name_prefix="ckpt", save_vecnormalize=True)]
     if args.pd_schedule:                              # [C18] "start,length,kp0,kp1,kd0,kd1"

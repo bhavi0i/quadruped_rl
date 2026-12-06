@@ -170,6 +170,7 @@ DEFAULT_REWARD_WEIGHTS = dict(
                            #   max(0, lift - (swing_height + 2 cm))^2. FR lifted 13-15 cm in E11/E12
                            #   while the others lifted ~8 cm. E13 sets -1000 (~1.25/s at 15 cm).
     # ---- one-off events ----
+    obstacle_clear=5.0,    # [D1] bonus for each obstacle passed in a drill ring (drill arenas only)
     checkpoint=10.0,       # bonus when the robot clears each course section (course only)
     goal=100.0,            # reaching the goal pad
     fall=-50.0,            # terminal penalty for falling over
@@ -203,15 +204,26 @@ class QuadrupedCourseEnv(gym.Env):
         swing_height : target foot lift above the local terrain during swing (m)
         arena        : "course" = obstacle lane; "ring" = flat walled training ring (walk laps)
         """
-        assert arena in ("course", "ring")
+        # [D1] arena="drill_<kind>": a walled practice ring full of one obstacle type (course.drill_xml)
+        assert arena in ("course", "ring") or arena[6:] in course.DRILL_KINDS, arena
         self.arena = arena
+        self.drill = arena[6:] if arena.startswith("drill_") else None
+        self.on_track = arena == "ring" or self.drill is not None   # lap-style progress around a circle
+        if self.drill:
+            self.ring_center, self.track_radius = course.DRILL_CENTERS[self.drill], course.DRILL_TRACK_RADIUS
+        else:
+            self.ring_center, self.track_radius = course.RING_CENTER, course.RING_TRACK_RADIUS
+        self._layouts = 0                    # [D1] drill layouts built so far (a new one every few resets)
+        self.drill_relayout = 4
         self.turn_practice = turn_practice   # share of spawns facing a random way (E7: 0.25, E8: 0.4)
         # Ring steering target: a point this many radians ahead on the yellow circle.
         # [E7/E8] 0.6 rad -> the target sits ~17 deg inward of the travel direction, so "face the
         #   target" (heading reward) pulled the body to angle inward (part of the crab).
         # [E9] 0.25 rad -> ~7 deg.
         self.ring_lookahead = ring_lookahead
-        self.wall_spawn = wall_spawn         # [E10] extra share of ring spawns facing the wall (0 = off)
+        if self.drill:                       # [D1] E9 lesson: a nearer carrot avoids crabbing on curves
+            self.ring_lookahead = 0.25
+        self.wall_spawn = wall_spawn        # [E10] extra share of ring spawns facing the wall (0 = off)
         # [stage 2] episode length in steps (50 Hz). Ring: 1500 (30 s). Course: 3000 (60 s), because
         #   23.5 m at the natural 0.6 m/s takes ~40 s - a 30 s episode could never reach the goal.
         self.max_steps = max_steps
@@ -282,9 +294,21 @@ class QuadrupedCourseEnv(gym.Env):
         self._viewer = None
 
     # ---------------------------------------------------------------- model building
+    def drill_level(self, difficulty=None):
+        """[D1] the drill ring's curriculum level: difficulty["drill_<kind>"] (mixed training passes one
+        dict for every arena) or a plain number."""
+        d = self.difficulty if difficulty is None else difficulty
+        return float(d.get("drill_" + self.drill, 0.0) if isinstance(d, dict) else d)
+
     def _build(self, difficulty):
-        self.model = course.build_model(difficulty, seed=self.course_seed, robot=self.robot,
-                                        friction_model=getattr(self, "friction_model", "pyramidal"))
+        if self.drill:                       # [D1] a fresh random drill layout per build
+            self.model, self.drill_obstacles = course.build_drill_model(
+                self.drill, self.drill_level(difficulty), seed=self.course_seed * 100_003 + self._layouts,
+                friction_model=getattr(self, "friction_model", "pyramidal"))
+            self._layouts += 1
+        else:
+            self.model = course.build_model(difficulty, seed=self.course_seed, robot=self.robot,
+                                            friction_model=getattr(self, "friction_model", "pyramidal"))
         self.data = mujoco.MjData(self.model)
         m, c = self.model, self.cfg
         self.default_q = c["default_q"].astype(float)
@@ -418,16 +442,44 @@ class QuadrupedCourseEnv(gym.Env):
         return pos[2] - out            # height of torso above each terrain point
 
     def _ring_angle(self, xy):
-        return np.arctan2(xy[1] - course.RING_CENTER[1], xy[0] - course.RING_CENTER[0])
+        return np.arctan2(xy[1] - self.ring_center[1], xy[0] - self.ring_center[0])
 
     def _update_progress_coord(self, xy):
-        """Distance travelled along the route: x on the course, arc length on the ring track."""
+        """Distance travelled along the route: x on the course, arc length on a ring / drill track."""
         if self.arena == "course":
             return float(xy[0])
         a = self._ring_angle(xy)
         self.ring_theta += (a - self.ring_last_a + np.pi) % (2 * np.pi) - np.pi   # unwrap
         self.ring_last_a = a
-        return float(self.ring_theta * course.RING_TRACK_RADIUS)
+        return float(self.ring_theta * self.track_radius)
+
+    def _drill_arc(self, progress):
+        """[D1] absolute arc position on the drill track (m, CCW from angle 0, not wrapped)."""
+        return self.drill_s0 + progress
+
+    def _drill_cleared(self):
+        """[D1] obstacles passed so far this episode (obstacle ends crossed since the spawn)."""
+        a, b = self._drill_arc(self.start_x), self._drill_arc(self.max_x)
+        lap = course.DRILL_LAP
+        return sum(1 for _, e in self.drill_obstacles for m in range(-1, 4) if a < e + m * lap <= b)
+
+    def _drill_zone(self, s_abs, margin=0.8):
+        """[D1] True when this arc position is on an obstacle or within `margin` m of one."""
+        x = s_abs % course.DRILL_LAP
+        return any(s0 - margin <= x <= s1 + margin or s0 - margin <= x + course.DRILL_LAP <= s1 + margin
+                   for s0, s1 in self.drill_obstacles)
+
+    def _drill_results(self, fell):
+        """[D1] per-obstacle attempts this episode for the drill curriculum: True for each one passed,
+        plus one False if the episode ended on an obstacle or within 1 m of the next one (fell or
+        stuck there). Time running out on flat ground between obstacles counts as neither."""
+        out = [True] * self._drill_cleared()
+        x = self._drill_arc(self.max_x) % course.DRILL_LAP
+        lap = course.DRILL_LAP
+        blocked = any(s0 - 1.0 <= x <= s1 or s0 - 1.0 <= x + lap <= s1 for s0, s1 in self.drill_obstacles)
+        if blocked or (fell and self._drill_zone(self._drill_arc(self.max_x))):
+            out.append(False)
+        return out
 
     def _feet_stumble(self):
         """[C11] number of feet pushing mostly sideways/forward into an obstacle face."""
@@ -477,9 +529,11 @@ class QuadrupedCourseEnv(gym.Env):
         return out
 
     def _next_waypoint(self, xy):
-        if self.arena == "ring":            # carrot 0.6 rad ahead on the track circle (CCW)
+        if self.on_track:                   # carrot 0.6 rad ahead on the track circle (CCW)
+            # [D1] drill rings: the carrot only says "follow the lane"; it does not weave round slalom
+            #   barriers, so getting past them is left to the wall lidar
             a = self._ring_angle(xy) + self.ring_lookahead
-            return np.array(course.RING_CENTER) + course.RING_TRACK_RADIUS * np.array([np.cos(a), np.sin(a)])
+            return np.array(self.ring_center) + self.track_radius * np.array([np.cos(a), np.sin(a)])
         while self.wp_idx < len(WAYPOINTS) - 1 and xy[0] > WAYPOINTS[self.wp_idx][0] - 0.1:
             self.wp_idx += 1
         return WAYPOINTS[self.wp_idx]
@@ -490,9 +544,12 @@ class QuadrupedCourseEnv(gym.Env):
     # ---------------------------------------------------------------- gym API
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
+        self._resets = getattr(self, "_resets", 0) + 1
         if getattr(self, "_pending_difficulty", None) is not None:
             self.difficulty, self._pending_difficulty = self._pending_difficulty, None
             self._build(self.difficulty)
+        elif self.drill and self._resets % self.drill_relayout == 0:
+            self._build(self.difficulty)               # [D1] new random drill layout every few episodes
         mujoco.mj_resetData(self.model, self.data)
         self._apply_injury()
         if self.randomize:
@@ -538,6 +595,22 @@ class QuadrupedCourseEnv(gym.Env):
                 qpos[1] = course.RING_CENTER[1] + r * np.sin(a)
                 yaw = a + self.np_random.uniform(-np.pi / 3, np.pi / 3)   # a = facing the wall
             self.ring_theta, self.ring_last_a = 0.0, a
+        if self.drill:
+            # [D1] run-up spawn before a random obstacle: torso 0.5-1.0 m before it (or halfway from the
+            #   previous one when they are closer), facing along the lane (CCW) +-0.3 rad. Turn
+            #   practice spawns face up to +-1.6 rad off the lane, often toward a wall or barrier.
+            obs = self.drill_obstacles
+            k = int(self.np_random.integers(len(obs)))
+            prev_end = obs[k - 1][1] - (course.DRILL_LAP if k == 0 else 0.0)
+            s_sp = max(obs[k][0] - self.np_random.uniform(0.5, 1.0), (prev_end + obs[k][0]) / 2)
+            a = s_sp / self.track_radius
+            r = self.track_radius + self.np_random.uniform(-0.3, 0.3)
+            qpos[0] = self.ring_center[0] + r * np.cos(a)
+            qpos[1] = self.ring_center[1] + r * np.sin(a)
+            yaw = a + np.pi / 2 + (self.np_random.uniform(-1.6, 1.6) if turn_practice
+                                   else self.np_random.uniform(-0.3, 0.3))
+            self.ring_theta, self.ring_last_a = 0.0, a
+            self.drill_s0 = s_sp
         qpos[3:7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
         # [C9, opt-in] start some course episodes partway up the ramp, up to and over the crest, so
         #   cresting gets direct practice (C8: rubble ~7 s, hurdles ~15 s, then 40-100 s or stuck at
@@ -599,6 +672,8 @@ class QuadrupedCourseEnv(gym.Env):
             info["episode_sums"] = self.episode_sums
             if self.arena == "course":
                 info["section_results"] = self._section_results()
+            elif self.drill:                          # [D1] list of attempts, see _drill_results
+                info["section_results"] = {"drill_" + self.drill: self._drill_results(fell)}
         if self.render_mode == "human":
             self.render()
         return self._get_obs(), float(reward), terminated, truncated, info
@@ -795,8 +870,11 @@ class QuadrupedCourseEnv(gym.Env):
             "checkpoint": 0.0, "goal": 0.0, "fall": 0.0,
         }
         terms["backward"] = max(0.0, -v_fwd)         # [C16] (weight 0 unless set)
-        if self.obstacle_style != 1.0 and self.arena == "course" and \
-                course.SECTION_STARTS["rubble"] <= pos[0] < course.SECTION_STARTS["slalom"]:
+        # [D1] in drill rings the obstacle-section relaxation applies on and around each obstacle
+        on_obstacle = ((self.arena == "course" and
+                        course.SECTION_STARTS["rubble"] <= pos[0] < course.SECTION_STARTS["slalom"])
+                       or (self.drill is not None and self._drill_zone(self._drill_arc(s))))
+        if self.obstacle_style != 1.0 and on_obstacle:
             for k in ("trot", "swing_shape", "swing_overshoot", "foot_placement", "hip_abduction",
                       "base_height", "lin_vel_z", "ang_vel_xy"):
                 terms[k] *= self.obstacle_style
@@ -816,6 +894,13 @@ class QuadrupedCourseEnv(gym.Env):
                     bonus += w["checkpoint"]
                     self.episode_sums["checkpoint"] += w["checkpoint"]
             reached = bool(pos[0] > course.GOAL_X - 0.3 and abs(pos[1]) < 0.8)
+        elif self.drill:                             # [D1] bonus per obstacle passed, no goal
+            cleared = self._drill_cleared()
+            if cleared > self.laps:
+                bonus += w["obstacle_clear"] * (cleared - self.laps)
+                self.episode_sums["obstacle_clear"] += w["obstacle_clear"] * (cleared - self.laps)
+            self.laps = cleared
+            reached = False
         else:
             # [FAILED v1 ring] +10 bonus per completed lap. A 38 m lap takes ~63 s at the 0.6 m/s
             # target but episodes are 30 s, so only sprinting ever earned it -> taught bounding.
