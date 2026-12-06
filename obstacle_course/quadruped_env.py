@@ -17,6 +17,13 @@ Injuries (for the damage-adaptation part of the project) weaken or disable motor
     injury={"FL_calf": 0.3}   one Go1 joint at 30 % strength (custom robot: "FL_knee" etc.)
     injury="random_leg"       a random leg at 0-50 % strength every episode
     injury="random"           a random single joint at 0-50 % strength every episode
+    injury="random_leg_full"  [P2] 20 % healthy, else a random leg at 0-80 % strength (adaptation training)
+    injury_onset=p            [P2] with probability p the injury starts mid-episode (1-10 s in), as in
+                              reset-free damage recovery (paper 3); the robot is healthy before that
+    expose_injury=True        [P2] append the 4 leg strengths (1 = healthy) to the observation: the
+                              privileged "teacher" input of RMA (paper 9) / UP-OSI (paper 10) /
+                              hardware-conditioned policies (paper 11). At test time an estimator
+                              (tools/injury_estimator.py) can supply it instead of the simulator.
 """
 import os
 import numpy as np
@@ -200,6 +207,7 @@ class QuadrupedCourseEnv(gym.Env):
                  spawn_offset=0.8, friction_model="pyramidal", terrain_relative=False,
                  ramp_spawn=0.0, section_weights=None, terrain_aware_swing=False,
                  motion_gate=0.0, foot_graze_radius=0.0, obstacle_style=1.0, foot_scan=False,
+                 expose_injury=False, injury_onset=0.0,
                  randomize=False):
         """
         difficulty   : 0..1, scales obstacle size (use for a curriculum)
@@ -284,6 +292,9 @@ class QuadrupedCourseEnv(gym.Env):
         self.target_speed = target_speed
         self.w = dict(DEFAULT_REWARD_WEIGHTS, **(reward_weights or {}))
         self.injury = injury
+        self.expose_injury, self.injury_onset = expose_injury, injury_onset   # [P2]
+        self._onset_step, self._pending_injury, self._dr_k = None, None, 1.0
+        self.leg_strength = np.ones(4)
         self.render_mode = render_mode
         self.course_seed = course_seed
         self.robot = robot
@@ -295,6 +306,8 @@ class QuadrupedCourseEnv(gym.Env):
         n_obs = 3 + 3 + 3 + 1 + 12 + 12 + 12 + 2 + 1 + 2 + len(LIDAR_ANGLES) + 1 + len(SCAN_X) * len(SCAN_Y)
         if getattr(self, "foot_scan", False):
             n_obs += 4 * len(FOOT_SCAN_DX)                 # [C17]
+        if self.expose_injury:
+            n_obs += 4                                     # [P2] leg strengths
         self.observation_space = spaces.Box(-np.inf, np.inf, shape=(n_obs,), dtype=np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, shape=(12,), dtype=np.float32)
         self._renderer = None
@@ -403,23 +416,37 @@ class QuadrupedCourseEnv(gym.Env):
             self._base_torso_mass = float(m.body_mass[self.torso_id])
         m.geom_friction[:, 0] = self._base_friction * r.uniform(0.7, 1.3)
         m.body_mass[self.torso_id] = self._base_torso_mass + r.uniform(-0.5, 1.5)
-        k = r.uniform(0.9, 1.1)
+        k = self._dr_k = r.uniform(0.9, 1.1)
         m.actuator_gainprm[:, 0] *= k
         m.actuator_biasprm[:, 1] *= k
         m.actuator_forcerange[:] *= k
         self._next_push = int(r.uniform(150, 300))
 
-    def _apply_injury(self):
-        m = self.model
-        m.actuator_gainprm[:, 0] = self.base_kp
-        m.actuator_biasprm[:, :3] = self.base_bias
-        m.actuator_forcerange[:] = self.base_force
+    def _sample_injury(self):
         inj = self.injury
         if inj == "random":
             inj = {str(self.np_random.choice(self.cfg["injury_names"])): float(self.np_random.uniform(0, 0.5))}
         elif inj == "random_leg":
             inj = {str(self.np_random.choice(LEG_NAMES)): float(self.np_random.uniform(0, 0.5))}
-        self.active_injury = inj or {}
+        elif inj == "random_leg_full":               # [P2]
+            inj = ({} if self.np_random.random() < 0.2 else
+                   {str(self.np_random.choice(LEG_NAMES)): float(self.np_random.uniform(0, 0.8))})
+        return dict(inj or {})
+
+    def _apply_injury(self, inj=None):
+        """[P2] inj = resolved injury dict ({} = healthy); None = sample one from self.injury, and with
+        probability injury_onset start healthy and switch the injury on 1-10 s into the episode."""
+        m = self.model
+        m.actuator_gainprm[:, 0] = self.base_kp
+        m.actuator_biasprm[:, :3] = self.base_bias
+        m.actuator_forcerange[:] = self.base_force
+        if inj is None:
+            inj = self._sample_injury()
+            self._onset_step = None
+            if inj and self.injury_onset and self.np_random.random() < self.injury_onset:
+                self._pending_injury, inj = inj, {}
+                self._onset_step = int(self.np_random.uniform(1.0, 10.0) / (FRAME_SKIP * self.model.opt.timestep))
+        self.active_injury = inj
         self.leg_strength = np.ones(4)
         for key, strength in self.active_injury.items():
             hit = [i for i, n in enumerate(self.cfg["injury_names"]) if n == key or n.startswith(key + "_")]
@@ -664,6 +691,13 @@ class QuadrupedCourseEnv(gym.Env):
             self._next_push = self.steps + int(self.np_random.uniform(150, 300))
         mujoco.mj_step(self.model, self.data, nstep=FRAME_SKIP)
         self.steps += 1
+        if self._onset_step is not None and self.steps == self._onset_step:   # [P2] the leg fails now
+            self._apply_injury(self._pending_injury)
+            if self.randomize:                       # keep this episode's motor-strength randomization
+                m = self.model
+                m.actuator_gainprm[:, 0] *= self._dr_k
+                m.actuator_biasprm[:, 1] *= self._dr_k
+                m.actuator_forcerange[:] *= self._dr_k
 
         reward, terms, fell, reached, gait = self._compute_reward(action)
         self.last_action = action
@@ -716,7 +750,8 @@ class QuadrupedCourseEnv(gym.Env):
             [np.sin(ph), np.cos(ph)],
             self._lidar(pos, yaw) / LIDAR_RANGE, [float(self.wall_hits > 0)],
             np.clip(scan.ravel() - self.cfg["base_height"], -1.0, 1.0),
-        ] + ([self._foot_scan(yaw)] if self.foot_scan else []))
+        ] + ([self._foot_scan(yaw)] if self.foot_scan else [])
+          + ([self.leg_strength.copy()] if self.expose_injury else []))
         return obs.astype(np.float32)
 
     # ---------------------------------------------------------------- reward

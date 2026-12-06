@@ -904,3 +904,65 @@ independent runs, not 3. It was left running (no-restart rule).
   - stairs ring ≥ 80 % at level 1.0
   - Amarel course validation: ≥ 9/12 at 1.0, without losing rubble and slalom
 - **Script:** `amarel/d2_ppo.slurm`.
+
+---
+
+## Phase 1 (last item) and Phase 2: injuries
+
+Deadline note (2026-12-06): the presentation is on Monday 2026-12-07, so Phase 2 covers two
+injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **limp (0 %)**.
+- The front legs carry more weight and are the hardest case in the baseline below.
+- The limp front-right leg is the outline's opening example (slide 2: the Go1 collapses in ~1.3 s).
+- Healthy policy for all of Phase 2: **C16 seed 1 at 281M**, the best full-course policy (9/12 at
+  1.0, outline slide 13). D1/D2 continue separately to improve the gait.
+
+### P1: Injured-leg baseline (no adaptation). DONE (Amarel job 64862450)
+- **Tool:** `tools/injury_eval.py`, `amarel/injury_eval.slurm`. Each leg at 0 / 0.3 / 0.6 strength;
+  12 course layouts × difficulty 0.5 and 1.0; the injury is present from the start.
+- **Injury model** (`quadruped_env._apply_injury`): that leg's 3 motors get strength × P gain,
+  strength × force limit and max(strength, 0.2) × damping.
+- **Result:** `progress/phase2/injury_baseline_c16s1_281M.json`. Full difficulty (1.0), goals out of
+  12 (falls, mean distance):
+
+  | Leg | 0 (limp) | 0.3 | 0.6 |
+  |---|---|---|---|
+  | healthy | 9 (1 fall, 20.1 m) | | |
+  | front-right | 0 (12, 1.1 m) | 0 (12, 2.0 m) | 4 (6, 13.8 m) |
+  | front-left | 0 (12, 1.1 m) | 0 (11, 2.5 m) | 2 (5, 12.0 m) |
+  | rear-right | 0 (12, 1.4 m) | 0 (9, 8.1 m) | 6 (2, 14.7 m) |
+  | rear-left | 0 (12, 0.9 m) | 0 (8, 7.8 m) | 4 (3, 11.8 m) |
+
+  - A limp leg: the robot falls within about 1 m every time.
+  - At 0.3 strength it collapses within 2–8 m. Front legs are worse (2 m) than rear legs (8 m).
+  - At 0.6 it still finishes 2–6 of 12, so a 40 % strength loss is survivable without adaptation.
+
+### P2: Adaptation, two methods from the research list. RUNNING (Amarel jobs 64862451, 64862452)
+- **P2-FT, fine-tuning** (the outline's "fine-tune on the injured robot"):
+  - one specialist policy per injury, started from C16 s1 281M
+  - task 0: front-right leg 0.3; task 1: front-right leg 0.0
+  - same rewards and course settings as C16; section curriculum restarts at 0.5
+  - 281M → 341M
+- **P2-RMA, teacher** (RMA paper 9; UP-OSI paper 10; hardware-conditioned policies paper 11):
+  - one policy for every leg and strength
+  - observation + the 4 leg strengths (C16 expanded 116 → 120 with zero weights, `tools/expand_obs.py --expose-injury`, so it starts as C16)
+  - injuries `random_leg_full`: 20 % healthy, else a random leg at 0–80 % strength
+  - 50 % of injuries start mid-walk, 1–10 s into the episode (`--injury-onset 0.5`). This is
+    reset-free damage recovery (paper 3) and the outline's title: keep walking when a leg fails.
+  - 2 seeds, 281M → 361M
+- **P2-RMA, student / online injury estimator** (`tools/injury_estimator.py`):
+  - an MLP on the last 0.5 s (25 steps) of proprioception and actions → the 4 leg strengths
+  - as UP-OSI (paper 10), it regresses the physical parameters directly, not a latent as in RMA,
+    so the estimate is readable and can be shown live
+  - **[NEW] input feature, joint tracking error:** measured angle − commanded target, per joint. A
+    weak motor misses its target under load. This is the self-model-mismatch idea (papers 2 and 15)
+    turned into a feature.
+  - trained with DAgger (RMA): round 2 runs the teacher on the estimator's own estimates
+  - validation uses held-out whole episodes
+  - pipeline test (16 episodes, untrained teacher): finds the injured leg 67–83 % of the time
+- **Phase 3 plan:** for FR 0.3 and FR 0, compare
+  - no adaptation (C16)
+  - fine-tuned specialist
+  - RMA teacher (told the injury)
+  - RMA student (estimates it)
+  - RMA blind (always told "healthy")
+  Measures: goals, falls and distance over 12 layouts, plus a mid-walk leg-failure test (onset 5 s).

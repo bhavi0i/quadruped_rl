@@ -51,7 +51,9 @@ def make_env(rank, args, difficulty):
     def _init():
         arena = arena_list(args)[rank]
         drill = arena.startswith("drill_")
-        env = QuadrupedCourseEnv(difficulty=difficulty, random_start=True, injury=args.injury,
+        injury = json.loads(args.injury) if args.injury and args.injury.startswith("{") else args.injury
+        env = QuadrupedCourseEnv(difficulty=difficulty, random_start=True, injury=injury,
+                                 expose_injury=args.expose_injury, injury_onset=args.injury_onset,
                                  # [D1] drill layouts also depend on the training seed (course layouts: rank only)
                                  course_seed=args.seed * 1000 + rank if drill else rank,
                                  robot=args.robot, arena=arena,
@@ -239,7 +241,12 @@ def main():
                    help='[C18] "start_step,length,kp0,kp1,kd0,kd1": soften the joint PD gains gradually')
     p.add_argument("--gait-period", type=float, default=0.5,
                    help="[C17] trot cycle length (s). 0.5 = E1-C16; longer = slower cadence, longer strides")
-    p.add_argument("--injury", default=None, help='"random_leg", "random", or none')
+    p.add_argument("--injury", default=None,
+                   help='"random_leg", "random", "random_leg_full", a JSON dict like \'{"FR": 0.3}\', or none')
+    p.add_argument("--injury-onset", type=float, default=0.0,
+                   help="[P2] probability that the injury starts mid-episode (1-10 s in)")
+    p.add_argument("--expose-injury", action="store_true",
+                   help="[P2] append the 4 leg strengths to the observation (RMA teacher)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default="runs/ring_seed0")
     p.add_argument("--init-from", default=None, help="start from this model (e.g. the ring policy)")

@@ -1,6 +1,6 @@
 """expand_obs.py - [C17, 2026-11-22] continue a trained policy with a larger observation (network surgery).
 
-    cd obstacle_course && python ../tools/expand_obs.py <old.zip> <new.zip> [--foot-scan]
+    cd obstacle_course && python ../tools/expand_obs.py <old.zip> <new.zip> [--foot-scan] [--expose-injury]
 
 The old policy's weights are copied unchanged; the first layer of the actor and of the critic get
 zero-weight columns for the new inputs, so the expanded policy acts exactly like the old one at the
@@ -17,7 +17,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 from quadruped_env import QuadrupedCourseEnv
 
 old, new = sys.argv[1], sys.argv[2]
-kw = dict(foot_scan="--foot-scan" in sys.argv)
+kw = dict(foot_scan="--foot-scan" in sys.argv, expose_injury="--expose-injury" in sys.argv)  # [P2] +4 leg strengths
 env = QuadrupedCourseEnv(arena="course", friction_model="elliptic", **kw)
 n_new = env.observation_space.shape[0]
 venv = DummyVecEnv([lambda: env])

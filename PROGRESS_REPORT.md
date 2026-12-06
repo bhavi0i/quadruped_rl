@@ -74,6 +74,41 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 59: 2026-12-06, injured-leg baseline done (any leg at 30 % or limp: 0 of 12 crossings); Phase 2 adaptation training started
+
+### 1. Phase 1 injured-leg test (the outline's slide 16), on the healthy course policy C16 s1 281M
+
+Goals reached out of 12 layouts at full difficulty, from Amarel (falls, mean distance in brackets):
+
+| Injury | Limp (0) | 30 % strength | 60 % strength |
+|---|---|---|---|
+| none (healthy) | **9 / 12** (1 fall, 20.1 m) | | |
+| front-right leg | 0 (12 falls, 1.1 m) | 0 (12, 2.0 m) | 4 (6, 13.8 m) |
+| front-left leg | 0 (12, 1.1 m) | 0 (11, 2.5 m) | 2 (5, 12.0 m) |
+| rear-right leg | 0 (12, 1.4 m) | 0 (9, 8.1 m) | 6 (2, 14.7 m) |
+| rear-left leg | 0 (12, 0.9 m) | 0 (8, 7.8 m) | 4 (3, 11.8 m) |
+
+- A policy trained on a healthy body has no answer to a limp or badly weakened leg. It falls
+  within 1–8 m every time. Front legs are worse than rear legs.
+- At 60 % it still finishes 2–6 of 12, so mild weakness is survivable; severe damage is not.
+
+### 2. Phase 2: which injuries and which methods
+
+Two injuries (deadline Monday): **front-right leg at 30 %** and **front-right leg limp**. Both
+currently give 0 / 12.
+
+| Method | Idea (paper) | Status |
+|---|---|---|
+| No adaptation | healthy C16 policy | done (table above) |
+| Fine-tuning | continue training on the injured robot, one policy per injury | training, 281M → 341M |
+| RMA teacher | one policy for every leg and strength, told the 4 leg strengths (RMA 9, UP-OSI 10, hardware-conditioned 11); half the injuries start mid-walk (reset-free recovery, 3) | training, 2 seeds, 281M → 361M |
+| RMA student | an online estimator of the 4 leg strengths from the last 0.5 s of motion, with a new joint tracking-error input (self-model mismatch, 2 and 15), trained by DAgger | code ready and tested; trained after the teacher |
+
+Next: the Phase 3 comparison on both injuries (12 layouts each, plus a "leg fails at 5 s" test),
+and videos of healthy vs injured vs adapted.
+
+---
+
 ## Report 58: 2026-12-06, D2 launched: a lift penalty for every leg near edges, half the simulations back on the course
 
 What changed from D1 (details in EXPERIMENT_LOG.md, "D2"):
