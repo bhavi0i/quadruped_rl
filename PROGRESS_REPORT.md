@@ -74,6 +74,27 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 58: 2026-12-06, D2 launched: a lift penalty for every leg near edges, half the simulations back on the course
+
+What changed from D1 (details in EXPERIMENT_LOG.md, "D2"):
+
+| | D1 | D2 |
+|---|---|---|
+| start | C18 s1 final, 351M | D1 seed 1 at 355M (best course result in D1) |
+| simulations on the course | 8 of 30 | **15 of 30** |
+| rings | 5 / 5 / 4 / 4 / 4 (rubble / stairs / slalom / hurdles / ramp) | rubble 5, **stairs 6**, ramp 2, hurdles 1, slalom 1 |
+| ring step-up rule | 80 % of 200 attempts | **70 %** (step down below 40 %) |
+| rear-foot lift | nothing per leg (`foot_clearance` averages all feet) | **`lift_shortfall` -2**: each swinging foot pays for being under 8 cm at mid-swing, 3× in front of an edge |
+
+- The new term is measured against the ground 12 cm ahead of the foot, so near a stair it asks
+  for 8 cm above the next step, not the current one.
+- Fixed a bug: starting from a `ckpt_*.zip` silently dropped its normalization stats.
+- Amarel job 64857502: 3 seeds, 355M → 435M (about 4.5 h).
+
+Next review: at about 380M, then the final review and an Amarel validation at 435M.
+
+---
+
 ## Report 57: 2026-12-06, D1 finished (411M): rubble and slalom rings better, stairs worse, and the course got worse (Amarel: 0/12 at full difficulty)
 
 Section 0 is the Amarel validation (the official success rates). Sections 1–3 are local Mac

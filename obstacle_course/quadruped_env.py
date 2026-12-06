@@ -169,6 +169,13 @@ DEFAULT_REWARD_WEIGHTS = dict(
     swing_overshoot=0.0,   # [E13, opt-in] quadratic penalty that keeps growing: sum over feet of
                            #   max(0, lift - (swing_height + 2 cm))^2. FR lifted 13-15 cm in E11/E12
                            #   while the others lifted ~8 cm. E13 sets -1000 (~1.25/s at 15 cm).
+    lift_shortfall=0.0,    # [D2, opt-in] per-leg penalty for a swinging foot that is too low at mid-swing
+                           #   (swing progress 0.25-0.75): sum over feet of k * (max(0, swing_height - lift)
+                           #   / swing_height)^2, k = 3 when the ground 5-20 cm ahead of that foot rises
+                           #   > 3 cm above the ground under it (an edge), else 1. Summed per foot, not
+                           #   averaged, so front feet lifting high cannot cover for low rear feet.
+                           #   D1 (report 57): front feet 12-17 cm, rear feet 5-6 cm, below a 9 cm riser;
+                           #   foot_clearance (averaged, capped at 1) barely noticed. D2 sets -5.
     # ---- one-off events ----
     obstacle_clear=5.0,    # [D1] bonus for each obstacle passed in a drill ring (drill arenas only)
     checkpoint=10.0,       # bonus when the robot clears each course section (course only)
@@ -792,6 +799,17 @@ class QuadrupedCourseEnv(gym.Env):
         z_ref = self.swing_height * np.sin(np.pi * swing_prog)
         shape = float(np.sum(np.exp(-((lift - z_ref) ** 2) / 0.03 ** 2) * swing) / max(swing.sum(), 1))
         overshoot = float(np.sum(np.clip(lift - (self.swing_height + 0.02), 0, None) ** 2))
+        shortfall = 0.0
+        if self.w.get("lift_shortfall", 0.0):
+            # [D2] per-leg mid-swing lift shortfall, 3x in front of an edge
+            c2, s2 = np.cos(yaw), np.sin(yaw)
+            under = np.array([self._ground_height(*feet_pos[i, :2]) for i in range(4)])
+            ahead_max = np.array([max(self._ground_height(feet_pos[i, 0] + c2 * dx, feet_pos[i, 1] + s2 * dx)
+                                      for dx in FOOT_SCAN_DX) for i in range(4)])
+            k = np.where(ahead_max - under > 0.03, 3.0, 1.0)
+            mid = swing & (swing_prog > 0.25) & (swing_prog < 0.75)
+            short = np.clip(self.swing_height - lift, 0, None) / self.swing_height
+            shortfall = float(np.sum(k * short ** 2 * mid))
         stumble = self._feet_stumble() if self.w.get("feet_stumble", 0.0) else 0.0
         # [E11] stance feet under the hips (as in the standing pose), and no hip splay
         rel = self._feet_rel_hips(d) - self.nominal_foot_rel
@@ -863,6 +881,7 @@ class QuadrupedCourseEnv(gym.Env):
             "hip_abduction": splay,
             "swing_shape": shape,
             "swing_overshoot": overshoot,
+            "lift_shortfall": shortfall,
             "feet_stumble": stumble,
             "track_following": (float(np.exp(-(np.linalg.norm(pos[:2] - np.array(course.RING_CENTER))
                                                - course.RING_TRACK_RADIUS) ** 2 / 0.25))

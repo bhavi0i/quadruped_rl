@@ -874,3 +874,33 @@ independent runs, not 3. It was left running (no-restart rule).
   stairs and hurdles; the gait period may need to vary.
 - Phase 2: injured-leg evaluation on the course. Distance reached, finish rate and falls per
   injured leg.
+
+### D2: Per-leg lift near edges + course kept in practice. RUNNING (Amarel job 64857502, from D1 seed 1 at 355M → 435M)
+- **Why (report 57):**
+  - D1's rings improved rubble and slalom, but the course got worse (0/12 at full difficulty) and
+    stairs got worse.
+  - The rear feet lift only 5–6 cm (front 12–17 cm), which is below a 9 cm riser.
+  - `foot_clearance` averages over the swinging feet and caps at 1, so high front feet cover
+    for low rear feet.
+- **Changes:**
+  - New reward term `lift_shortfall` (weight -2):
+    - applies at mid-swing (swing progress 0.25–0.75)
+    - per foot, adds (max(0, 8 cm − lift) / 8 cm)², summed over the four feet
+    - ×3 when the ground 5–20 cm ahead of that foot rises more than 3 cm (an edge)
+    - lift is measured against the step ahead (`--terrain-aware-swing`)
+    - size on the D1 policy at weight -5: −3.7/s on the course, −6.2/s on stairs, so D2 uses -2
+  - Simulation mix:
+    - course 15 of 30 (D1: 8)
+    - rings: stairs 6, rubble 5, ramp 2, hurdles 1, slalom 1
+  - Drill curriculum (`--drill-promote 200,0.7,0.4`): step up at 70 % of 200 attempts, step down
+    below 40 %. In D1 (80 % / 50 %), rubble, stairs and ramp never moved.
+  - Start levels are where D1 ended: stairs ring 0.65, rubble 0.7, ramp 0.75, course stairs 0.85.
+  - Starting point: D1 seed 1 at 355M, the best D1 course checkpoint (10 / 8 of 12 at 0.5 / 0.75).
+- **Fix:** `--init-from ckpt_*.zip` used to look for the wrong normalization-stats file and
+  silently started fresh stats. It now uses `ckpt_vecnormalize_*.pkl` and warns if that file is
+  missing. D1 started from a `final.zip`, so it was not affected.
+- **Success test:**
+  - rear-foot lift ≥ 8 cm
+  - stairs ring ≥ 80 % at level 1.0
+  - Amarel course validation: ≥ 9/12 at 1.0, without losing rubble and slalom
+- **Script:** `amarel/d2_ppo.slurm`.

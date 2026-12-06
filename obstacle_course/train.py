@@ -98,8 +98,9 @@ class ProgressCallback(BaseCallback):
     """Tracks walking quality, writes progress.json and (course only) raises difficulty."""
 
     def __init__(self, out, arena, start=0.0, step=0.1, threshold=3.0, window=200, verbose=1,
-                 section_curriculum=False, arenas=None):  # window = episodes per progress row
+                 section_curriculum=False, arenas=None, drill_rule=(200, 0.8, 0.5)):  # window = episodes per row
         super().__init__(verbose)
+        self.drill_rule = drill_rule                  # [D2] (attempts, step-up rate, step-down rate)
         self.out, self.arena = out, arena
         self.difficulty, self.step_size, self.threshold, self.window = start, step, threshold, window
         # [C7] per-section curriculum: each obstacle has its own difficulty, +0.05 when it is cleared
@@ -170,7 +171,10 @@ class ProgressCallback(BaseCallback):
                 for name, hist in self.section_hist.items():
                     # [D1] drill rings: one attempt per obstacle, so many per episode and mostly easy
                     #   ones; they step up at >= 80 % of the last 200 attempts and down below 50 %
-                    n, up, down = (200, 0.8, 0.5) if name.startswith("drill_") else (100, 0.6, 0.2)
+                    # n, up, down = (200, 0.8, 0.5) if name.startswith("drill_") else (100, 0.6, 0.2)
+                    # [REPLACED D2] D1's rubble / stairs / ramp rings never reached 80 % and stayed at
+                    #   0.65-0.75 for 60M steps (report 57); the drill rule is now --drill-promote
+                    n, up, down = self.drill_rule if name.startswith("drill_") else (100, 0.6, 0.2)
                     if len(hist) >= n:
                         rate = float(np.mean(hist[-n:]))
                         old = self.difficulty[name]
@@ -217,6 +221,8 @@ def main():
                    help="main arena (the run's evaluation tools follow it); drill_<kind> = obstacle drill ring [D1]")
     p.add_argument("--arena-mix", type=json.loads, default=None,
                    help='[D1] share of the parallel envs per arena, e.g. \'{"course": 6, "drill_stairs": 6}\'')
+    p.add_argument("--drill-promote", default="200,0.8,0.5",
+                   help="[D2] drill-ring curriculum: attempts,step-up rate,step-down rate (D1: 200,0.8,0.5)")
     p.add_argument("--drill-turn-practice", type=float, default=0.1,
                    help="[D1] share of drill-ring spawns facing up to +-90 deg off the lane")
     p.add_argument("--robot", choices=["go1", "custom"], default="go1")
@@ -299,8 +305,16 @@ def main():
     policy_kwargs = dict(net_arch=dict(pi=[256, 256, 128], vf=[256, 256, 128]), log_std_init=-0.5)
     src = ckpt or args.init_from
     if src:
-        stats = (src.replace("ckpt_", "ckpt_vecnormalize_").replace(".zip", ".pkl") if ckpt
+        # stats = (src.replace("ckpt_", "ckpt_vecnormalize_").replace(".zip", ".pkl") if ckpt
+        #          else src.replace(".zip", "_vecnormalize.pkl"))
+        # [REPLACED D2] --init-from a ckpt_*.zip looked for ckpt_..._vecnormalize.pkl, which never
+        #   exists, and silently started with fresh normalization stats. Now any ckpt_ file uses the
+        #   ckpt_vecnormalize_ name, and a missing stats file is reported.
+        is_ckpt = os.path.basename(src).startswith("ckpt_")
+        stats = (src.replace("ckpt_", "ckpt_vecnormalize_").replace(".zip", ".pkl") if is_ckpt
                  else src.replace(".zip", "_vecnormalize.pkl"))
+        if not os.path.exists(stats):
+            print(f"WARNING: no normalization stats at {stats}; starting fresh ones", flush=True)
         venv = VecNormalize.load(stats, venv) if os.path.exists(stats) else \
             VecNormalize(venv, norm_obs=True, norm_reward=True, clip_obs=10.0, gamma=0.99)
         venv.training = True
@@ -337,7 +351,9 @@ def main():
 
     callbacks = [ProgressCallback(args.out, args.arena, start=difficulty,
                                   threshold=args.curriculum_threshold,
-                                  section_curriculum=args.section_curriculum, arenas=arena_list(args)),
+                                  section_curriculum=args.section_curriculum, arenas=arena_list(args),
+                                  drill_rule=tuple(float(x) if i else int(float(x))
+                                                   for i, x in enumerate(args.drill_promote.split(",")))),
                  CheckpointCallback(save_freq=max(1, int(args.ckpt_freq) // args.envs), save_path=args.out,
                                     name_prefix="ckpt", save_vecnormalize=True)]
     if args.pd_schedule:                              # [C18] "start,length,kp0,kp1,kd0,kd1"
