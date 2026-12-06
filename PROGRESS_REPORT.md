@@ -74,6 +74,40 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 61: 2026-12-06, the robot walks on three legs: limp front-right leg, 0.2 m → 43 m per minute with no falls
+
+### 1. Results (Amarel, 12 runs per cell)
+
+| Policy | Healthy | Front-right 30 % | Front-right limp |
+|---|---|---|---|
+| **Ring, 60 s** (metres walked, falls) | | | |
+| No adaptation (C16) | 68.6 m, 0 | 0.9 m, 12 | 0.2 m, 12 |
+| **Fine-tuned on the limp leg (ring)** | 44.8 m, 0 (seed 0) | — | **42.8 m, 0 / 43.5 m, 0** |
+| **Course, goals at 0.5 / 1.0** | | | |
+| No adaptation (C16) | 9 / 9 | 0 / 0 | 0 / 0 |
+| Fine-tuned v2 on the weak leg | 1 / 0 | **5 / 1** | — |
+| Fine-tuned v2 on the limp leg | 0 / 0 | 0 / 0 | 0 / 0 (5.3 m / 3.7 m, was 1.1 m) |
+| RMA teacher v2 (all injuries) | 0 / 0 | 0 / 0 | 0 / 0 |
+
+- **Headline:** on flat ground the adapted robot walks almost as far on three legs as the healthy
+  robot on four (43 m vs 69 m per minute), with no falls. The unadapted robot falls at once.
+  Videos: `docs/media/phase2/ring_limp_FR_adapted.mp4` vs `ring_limp_FR_noadapt.mp4`.
+- The weak leg on the course: 5 of 12 crossings at half difficulty, from 0.
+- Still open: the limp leg on the obstacle course, and one policy for all injuries (RMA) on the
+  course.
+
+### 2. Running now
+
+- **Limp leg on the course:** start from the three-legged ring walker; one third of the
+  simulations stay on the ring; obstacles grow from flat.
+- **RMA on the ring:** one policy for every leg and strength, with injuries that start mid-walk,
+  then the online injury estimator. The first estimators, trained on the course teachers, find
+  the injured leg 79–80 % of the time and read a healthy robot as healthy 88 % of the time, on
+  held-out episodes.
+- **Weak leg on the course:** fine-tuning continued for 50M more steps.
+
+---
+
 ## Report 60: 2026-12-06, D2 failed on the course; C16 stays the final healthy policy; first Phase 2 results
 
 ### 1. D2 (Amarel validation, 12 layouts, every 10M steps from 365M)

@@ -1002,3 +1002,31 @@ injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **
   - fallback demo: three-legged walking without obstacles
   - `injury_eval.py --arena ring`: 60 s on the ring, metres along the track. C16 healthy: 67 m;
     C16 with the limp leg: 0.2 m, falls 2/2.
+
+### P2 v2 result (Amarel, 12 layouts / 12 ring spawns; `progress/phase2/*.json`)
+- **P2-FT ring, limp front-right leg** (job 64888744): **WORKS**.
+  - 60 s on the ring: **42.8 m and 43.5 m, 0 falls in 12** (seeds 0 / 1)
+  - C16 with the same injury: 0.2 m, 12/12 falls. C16 healthy: 68.6 m.
+  - The robot carries the dead leg and hops on the working front leg, like a three-legged dog.
+- **P2-FT2, front-right 0.3** (course, injury-aware reward + curriculum):
+  - **5/12 goals at 0.5 (18.3 m)**, 1/12 at 1.0 (7.7 m)
+  - FT v1 had 2/12 at 0.5 and 2/12 at 1.0; no adaptation has 0/12 at both
+- **P2-FT2, limp front-right leg on the course:** no goals, but no longer frozen (3.7–5.3 m vs
+  1.1 m; 1–3 falls in 12).
+- **P2-RMA teacher v2 on the course** (injury-aware): **FAILED**.
+  - healthy 0/12, about 6 m (it walks slowly and stalls; few falls)
+  - every injury: 0/12
+  - One policy for all injuries on the full obstacle course is too much for 90M steps here.
+- **New runs (2026-12-06 16:00):**
+  - **P2-course-limp** (job 64907664, 2 seeds): from the ring three-legged walker (p2ring_0,
+    331M) to the course, limp front-right leg
+    - 20 course + 10 ring envs (`--arena-mix`), so it keeps practising the walk
+    - course sections start at difficulty 0 and climb by the section curriculum
+    - 331M → 391M
+  - **P2-ring-RMA** (job 64907665, 2 seeds): the RMA teacher on the flat ring
+    - random leg 0–80 % or healthy, 50 % mid-walk onset, injury-aware reward, leg strengths
+      in the observation
+    - 281M → 341M
+    - Then the estimator and the Phase 3 comparison on the ring: no adaptation / teacher /
+      student / blind, plus a leg failing mid-walk.
+  - **P2-FT3** (job 64907666): FT2 front-right 0.3 continued, 351M → 401M.
