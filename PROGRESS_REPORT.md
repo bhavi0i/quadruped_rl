@@ -74,6 +74,47 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 60: 2026-12-06, D2 failed on the course; C16 stays the final healthy policy; first Phase 2 results
+
+### 1. D2 (Amarel validation, 12 layouts, every 10M steps from 365M)
+
+- Full difficulty: **0 / 12 on every checkpoint**. At 0.5: 0–7 / 12, no trend.
+- Every run after C16 (C17, C18, D1, D2) changed the gait and lost the full course
+  (C16: 9 / 12; later runs: 0–3 / 12).
+- Decision: **C16 seed 1 at 281M is the final Phase 1 policy.** Healthy-gait work is paused, and
+  Amarel now runs Phase 2 until the deadline.
+
+### 2. Phase 2, first attempt (Amarel, 12 layouts)
+
+| Policy | Healthy, 1.0 | Front-right 30 %, 1.0 | Front-right limp, 1.0 |
+|---|---|---|---|
+| No adaptation (C16) | 9 / 12, 20.1 m | 0 / 12, 2.0 m | 0 / 12, 1.1 m |
+| Fine-tuned on front-right 30 % | 0 / 12, 6.7 m | **2 / 12, 10.6 m** | — |
+| Fine-tuned on limp front-right | — | — | learned to stand still (failed) |
+| RMA teacher v1 (all injuries) | 0 / 12, 7.2 m | 0 / 12, 2.6 m | 0 / 12, 1.0 m |
+
+- Fine-tuning helps the injury it trained on: 5× the distance and the first finishes with a weak
+  leg. But it forgets the healthy course.
+- The limp leg and the all-injury teacher failed. The C16 rewards ask every leg, the dead one
+  included, to trot and lift 8 cm, and punish the tilt a three-legged walk needs. Standing still
+  scored better than limping.
+
+### 3. Second attempt (running)
+
+- **Injury-aware reward [NEW]:** legs below 50 % strength are left out of the gait terms; tilt and
+  height penalties are eased while injured.
+- **Injury curriculum [NEW]:** the leg starts at 70 % strength and weakens to the target over 25M
+  steps.
+- Runs:
+  - fine-tune v2 (front-right 30 % and limp)
+  - RMA teacher v2 (2 seeds)
+  - limp front-right leg on the flat walking ring (2 seeds), as a fallback demo of a
+    three-legged walk
+- Afterwards, automatically: injury tests of every v2 policy, and the online injury estimator
+  trained on each RMA v2 teacher.
+
+---
+
 ## Report 59: 2026-12-06, injured-leg baseline done (any leg at 30 % or limp: 0 of 12 crossings); Phase 2 adaptation training started
 
 ### 1. Phase 1 injured-leg test (the outline's slide 16), on the healthy course policy C16 s1 281M

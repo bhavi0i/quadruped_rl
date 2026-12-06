@@ -875,7 +875,7 @@ independent runs, not 3. It was left running (no-restart rule).
 - Phase 2: injured-leg evaluation on the course. Distance reached, finish rate and falls per
   injured leg.
 
-### D2: Per-leg lift near edges + course kept in practice. RUNNING (Amarel job 64857502, from D1 seed 1 at 355M → 435M)
+### D2: Per-leg lift near edges + course kept in practice. FAILED on the course (Amarel job 64857502, from D1 seed 1 at 355M → 435M; validation job 64887150)
 - **Why (report 57):**
   - D1's rings improved rubble and slalom, but the course got worse (0/12 at full difficulty) and
     stairs got worse.
@@ -904,6 +904,14 @@ independent runs, not 3. It was left running (no-restart rule).
   - stairs ring ≥ 80 % at level 1.0
   - Amarel course validation: ≥ 9/12 at 1.0, without losing rubble and slalom
 - **Script:** `amarel/d2_ppo.slurm`.
+- **Amarel validation** (every 10M from 365M, 12 layouts; `progress/audits/validate_d2_amarel.json`):
+  - difficulty 1.0: **0/12** on every checkpoint of every seed
+  - 0.75: 0–6/12; 0.5: 0–7/12, noisy, no trend
+  - the start point (D1 s1 355M) had 10 / 8 / 0
+- **Decision:** the gait-polishing line that started from C16 (C17 → C18 → D1 → D2) has not
+  matched C16 on the course: C16 9/12 at 1.0, every later run 0–3/12. **C16 seed 1 at 281M stays
+  the final Phase 1 policy** and the base for all of Phase 2. Healthy-gait runs are paused, so
+  Amarel time goes to Phase 2 before the deadline.
 
 ---
 
