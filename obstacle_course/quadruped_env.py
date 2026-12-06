@@ -207,7 +207,7 @@ class QuadrupedCourseEnv(gym.Env):
                  spawn_offset=0.8, friction_model="pyramidal", terrain_relative=False,
                  ramp_spawn=0.0, section_weights=None, terrain_aware_swing=False,
                  motion_gate=0.0, foot_graze_radius=0.0, obstacle_style=1.0, foot_scan=False,
-                 expose_injury=False, injury_onset=0.0,
+                 expose_injury=False, injury_onset=0.0, injury_aware_reward=False,
                  randomize=False):
         """
         difficulty   : 0..1, scales obstacle size (use for a curriculum)
@@ -294,6 +294,13 @@ class QuadrupedCourseEnv(gym.Env):
         self.injury = injury
         self.expose_injury, self.injury_onset = expose_injury, injury_onset   # [P2]
         self._onset_step, self._pending_injury, self._dr_k = None, None, 1.0
+        # [P2] injury-aware reward: a dog with a limp or weak leg does not trot. P2-FT on a limp front-right
+        #   leg (C16 rewards) learned to stand still (speed 0.02 m/s): every gait term asked the dead leg to
+        #   follow the trot clock and lift 8 cm, and the level-body penalties punished the tilt a three-legged
+        #   walk needs. With this on, legs below 50 % strength are left out of the per-foot gait terms (trot,
+        #   foot lift, swing shape/overshoot, lift shortfall, foot placement, hip splay), and the tilt and
+        #   body-height penalties are scaled by 0.3 while any leg is below 50 %.
+        self.injury_aware_reward = injury_aware_reward
         self.leg_strength = np.ones(4)
         self.render_mode = render_mode
         self.course_seed = course_seed
@@ -378,6 +385,10 @@ class QuadrupedCourseEnv(gym.Env):
                 return True
             b = self.model.body_parentid[b]
         return False
+
+    def set_injury(self, injury):
+        """[P2] injury curriculum (train.py --injury-schedule): used from the next reset."""
+        self.injury = injury
 
     def set_difficulty(self, difficulty):
         """Called by the curriculum callback; rebuilds the course at the next reset."""
@@ -813,7 +824,8 @@ class QuadrupedCourseEnv(gym.Env):
         # --- trot: first half of each foot's cycle on the ground, second half in the air
         foot_phase = (self._phase() + self.trot_offset) % 1.0
         want_down = foot_phase < 0.5
-        trot_match = float(np.mean(foot_contact == want_down))
+        ok = (self.leg_strength >= 0.5) if self.injury_aware_reward else np.ones(4, bool)   # [P2] working legs
+        trot_match = float(np.mean((foot_contact == want_down)[ok])) if ok.any() else 0.0
         feet_pos = d.geom_xpos[self.foot_geoms]
         lift = np.array([feet_pos[i, 2] - self.cfg["foot_radius"] - self._ground_height(*feet_pos[i, :2])
                          for i in range(4)])
@@ -827,13 +839,13 @@ class QuadrupedCourseEnv(gym.Env):
                               for i in range(4)])
             lift_ahead = feet_pos[:, 2] - self.cfg["foot_radius"] - ahead
             lift = np.where(~foot_contact, np.minimum(lift, lift_ahead), lift)
-        swing = ~want_down
+        swing = ~want_down & ok                       # [P2] ok = all True unless injury_aware_reward
         clearance = float(np.sum(np.clip(lift / self.swing_height, 0, 1) * swing) / max(swing.sum(), 1))
         # [E11] same lift curve for every swinging foot (uniform steps across the four legs)
         swing_prog = np.clip((foot_phase - 0.5) / 0.5, 0, 1)
         z_ref = self.swing_height * np.sin(np.pi * swing_prog)
         shape = float(np.sum(np.exp(-((lift - z_ref) ** 2) / 0.03 ** 2) * swing) / max(swing.sum(), 1))
-        overshoot = float(np.sum(np.clip(lift - (self.swing_height + 0.02), 0, None) ** 2))
+        overshoot = float(np.sum(np.clip(lift - (self.swing_height + 0.02), 0, None) ** 2 * ok))
         shortfall = 0.0
         if self.w.get("lift_shortfall", 0.0):
             # [D2] per-leg mid-swing lift shortfall, 3x in front of an edge
@@ -848,8 +860,8 @@ class QuadrupedCourseEnv(gym.Env):
         stumble = self._feet_stumble() if self.w.get("feet_stumble", 0.0) else 0.0
         # [E11] stance feet under the hips (as in the standing pose), and no hip splay
         rel = self._feet_rel_hips(d) - self.nominal_foot_rel
-        placement = float(np.sum(np.sum(rel ** 2, axis=1) * foot_contact))
-        splay = float(np.sum((q[self.abd_idx] - self.default_q[self.abd_idx]) ** 2))
+        placement = float(np.sum(np.sum(rel ** 2, axis=1) * foot_contact * ok))
+        splay = float(np.sum((q[self.abd_idx] - self.default_q[self.abd_idx]) ** 2 * ok))
 
         # --- foot slip: horizontal foot speed while in contact
         slip = 0.0
@@ -924,6 +936,9 @@ class QuadrupedCourseEnv(gym.Env):
             "checkpoint": 0.0, "goal": 0.0, "fall": 0.0,
         }
         terms["backward"] = max(0.0, -v_fwd)         # [C16] (weight 0 unless set)
+        if self.injury_aware_reward and not ok.all():  # [P2] a limping body tilts and sits lower
+            terms["orientation"] *= 0.3
+            terms["base_height"] *= 0.3
         # [D1] in drill rings the obstacle-section relaxation applies on and around each obstacle
         on_obstacle = ((self.arena == "course" and
                         course.SECTION_STARTS["rubble"] <= pos[0] < course.SECTION_STARTS["slalom"])

@@ -54,6 +54,7 @@ def make_env(rank, args, difficulty):
         injury = json.loads(args.injury) if args.injury and args.injury.startswith("{") else args.injury
         env = QuadrupedCourseEnv(difficulty=difficulty, random_start=True, injury=injury,
                                  expose_injury=args.expose_injury, injury_onset=args.injury_onset,
+                                 injury_aware_reward=args.injury_aware_reward,
                                  # [D1] drill layouts also depend on the training seed (course layouts: rank only)
                                  course_seed=args.seed * 1000 + rank if drill else rank,
                                  robot=args.robot, arena=arena,
@@ -74,6 +75,28 @@ def make_env(rank, args, difficulty):
         env.reset(seed=args.seed * 1000 + rank)
         return env
     return _init
+
+
+class InjuryScheduleCallback(BaseCallback):
+    """[P2] injury curriculum: a fixed injury {"leg": target} starts milder and reaches its target strength
+    over `length` steps from `start` (absolute counts, survives resumes): strength = target + (s0 - target)
+    * (1 - progress). Applied at each env's next reset."""
+    def __init__(self, injury, s0, start, length):
+        super().__init__()
+        self.injury, self.s0, self.start, self.length = injury, s0, start, length
+        self.last = None
+
+    def _on_rollout_start(self):
+        f = float(np.clip((self.num_timesteps - self.start) / max(self.length, 1), 0, 1))
+        inj = {k: round(v + (max(self.s0, v) - v) * (1 - f), 3) for k, v in self.injury.items()}
+        if inj != self.last:
+            self.training_env.env_method("set_injury", inj)
+            if self.last is None or f in (0.0, 1.0) or int(20 * f) != int(20 * self._f):
+                print(f"injury curriculum: {inj}  ({100 * f:.0f} %)", flush=True)
+            self.last, self._f = inj, f
+
+    def _on_step(self):
+        return True
 
 
 class PDScheduleCallback(BaseCallback):
@@ -245,6 +268,10 @@ def main():
                    help='"random_leg", "random", "random_leg_full", a JSON dict like \'{"FR": 0.3}\', or none')
     p.add_argument("--injury-onset", type=float, default=0.0,
                    help="[P2] probability that the injury starts mid-episode (1-10 s in)")
+    p.add_argument("--injury-aware-reward", action="store_true",
+                   help="[P2] gait terms only for legs >= 50 %% strength; tilt/height penalties x0.3 while injured")
+    p.add_argument("--injury-schedule", default=None,
+                   help='[P2] injury curriculum for a fixed --injury dict: "s0,start,length" (strength s0 -> target)')
     p.add_argument("--expose-injury", action="store_true",
                    help="[P2] append the 4 leg strengths to the observation (RMA teacher)")
     p.add_argument("--seed", type=int, default=0)
@@ -363,6 +390,9 @@ def main():
                                                    for i, x in enumerate(args.drill_promote.split(",")))),
                  CheckpointCallback(save_freq=max(1, int(args.ckpt_freq) // args.envs), save_path=args.out,
                                     name_prefix="ckpt", save_vecnormalize=True)]
+    if args.injury_schedule:                          # [P2] "s0,start,length"
+        s0, i_start, i_len = [float(x) for x in args.injury_schedule.split(",")]
+        callbacks.append(InjuryScheduleCallback(json.loads(args.injury), s0, i_start, i_len))
     if args.pd_schedule:                              # [C18] "start,length,kp0,kp1,kd0,kd1"
         callbacks.append(PDScheduleCallback(*[float(x) for x in args.pd_schedule.split(",")]))
     # [FAILED, never run] done = model.num_timesteps if ckpt else 0  and  reset_num_timesteps=not ckpt
