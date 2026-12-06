@@ -74,12 +74,32 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
-## Report 57: 2026-12-06, D1 finished (411M): rubble and slalom rings better than before D1, stairs still the weak spot; course benchmark not improved
+## Report 57: 2026-12-06, D1 finished (411M): rubble and slalom rings better, stairs worse, and the course got worse (Amarel: 0/12 at full difficulty)
 
-All numbers are local Mac evaluations: deterministic policy, 4 episodes per drill cell, 6 course
-layouts. They show direction only; success rates come from Amarel (report 52 rule). The Amarel
-validation of D1 (job 64849317, checkpoints from 355M on, difficulties 0.5 / 0.75 / 1.0, 12
-layouts) is running and will be reported next.
+Section 0 is the Amarel validation (the official success rates). Sections 1–3 are local Mac
+evaluations: deterministic policy, 4 episodes per drill cell, 6 course layouts; they show
+direction only (report 52 rule).
+
+### 0. Amarel validation: the course got worse during D1 (job 64849317)
+
+Goals reached out of 12 layouts, every 10M steps from 355M (`progress/audits/validate_d1_amarel.json`):
+
+| Checkpoint | Seed 0: 0.5 / 0.75 / 1.0 | Seed 1: 0.5 / 0.75 / 1.0 | Seed 2: 0.5 / 0.75 / 1.0 |
+|---|---|---|---|
+| 355M | 5 / 5 / 0 | **10 / 8 / 0** | 5 / 3 / 2 |
+| 365M | **9** / 3 / 0 | 5 / 4 / 0 | 4 / 0 / 2 |
+| 375M | **9** / 4 / 0 | 4 / 3 / 0 | 7 / 3 / 0 |
+| 385M | 6 / 2 / 0 | 3 / 2 / 0 | 5 / 1 / 0 |
+| 395M | 7 / 2 / 0 | 3 / 1 / 0 | 4 / 2 / 0 |
+| 405M | 7 / 1 / 0 | 2 / 0 / 0 | 6 / 0 / 0 |
+
+- Reference (report 55): C18 s1 0–3/12 at 1.0, best at 0.5 was 7/12; C16 9/12 at 1.0.
+- At full difficulty D1 reaches the goal on 0 of 12 layouts from 375M on.
+- At 0.75 every seed declines over the run (seed 1: 8 → 0). At 0.5 seed 0 holds 6–9, seed 1
+  falls from 10 to 2.
+- So the drill-ring practice did not carry over to the course; it diluted course training
+  (only 8 of 30 envs drive the course) and the course got worse. The best D1 checkpoint
+  (seed 1 355M, 10/12 at 0.5, 8/12 at 0.75) is only 4M steps into D1.
 
 ### 1. Drill rings at full size (level 1.0): share of obstacles passed (falls in 4 episodes)
 
@@ -129,9 +149,13 @@ Final training levels (Amarel log, 411M):
   steering: rubble and slalom improved on every seed.
 - They do not fix stairs. The rear legs do not lift high enough for a 9 cm riser, and practising
   more stairs at 0.7 did not teach them to. More stairs practice alone is unlikely to be enough.
+- On the course the run did harm: Amarel validation declines over D1 at 0.75 and 1.0 on every
+  seed. Ring skills do not transfer to the course by themselves, and fewer course envs cost
+  course skill.
 - Next run (proposal, D2): a per-leg swing-lift term measured against the terrain the foot scan
   sees ahead, so the rear feet are rewarded for clearing an edge, plus a larger share of stairs
-  and rubble rings and a gentler promotion rule (e.g. 70 %) so those rings can progress.
+  and rubble rings and a gentler promotion rule (e.g. 70 %) so those rings can progress. Keep at least half the
+  envs on the course, and start from C16 or D1 seed 1 355M rather than D1's final checkpoint.
 
 Media: `docs/media/review_410M_20261206_0159/` (contact sheets for all seeds; course and walking
 videos for seed 0). Drill numbers: `progress/ppo_course_d1_seed{0,1,2}/drill_eval.json`.

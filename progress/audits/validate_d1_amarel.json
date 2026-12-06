@@ -1,0 +1,1432 @@
+{
+ "difficulty": 0.5,
+ "layouts": 12,
+ "results": [
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.5,
+   "goals": 10,
+   "layouts": 12,
+   "mean_distance": 20.13,
+   "distances": [
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    4.4,
+    5.1,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    56.4,
+    51.6,
+    43.2,
+    54.3,
+    47.2,
+    44.9,
+    45.3,
+    46.4,
+    44.6,
+    48.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.5,
+   "goals": 9,
+   "layouts": 12,
+   "mean_distance": 21.71,
+   "distances": [
+    23.2,
+    23.2,
+    13.3,
+    23.2,
+    23.2,
+    16.7,
+    23.2,
+    21.7,
+    23.2,
+    23.2,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    45.2,
+    45.8,
+    43.1,
+    53.5,
+    49.9,
+    41.6,
+    45.1,
+    45.8,
+    43.8
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.5,
+   "goals": 9,
+   "layouts": 12,
+   "mean_distance": 20.72,
+   "distances": [
+    23.2,
+    23.2,
+    23.2,
+    4.5,
+    23.2,
+    19.6,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    15.7,
+    23.2
+   ],
+   "goal_times": [
+    47.7,
+    42.8,
+    43.7,
+    45.0,
+    48.9,
+    46.1,
+    57.8,
+    47.3,
+    43.1
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.75,
+   "goals": 8,
+   "layouts": 12,
+   "mean_distance": 19.3,
+   "distances": [
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    19.0,
+    23.2,
+    5.0,
+    3.4,
+    23.2,
+    23.2,
+    18.6,
+    23.2
+   ],
+   "goal_times": [
+    59.6,
+    55.1,
+    56.6,
+    58.6,
+    45.6,
+    56.2,
+    58.3,
+    52.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.5,
+   "goals": 7,
+   "layouts": 12,
+   "mean_distance": 19.6,
+   "distances": [
+    23.2,
+    16.8,
+    23.2,
+    20.1,
+    23.2,
+    4.3,
+    23.2,
+    23.2,
+    14.7,
+    23.2,
+    23.2,
+    16.8
+   ],
+   "goal_times": [
+    57.0,
+    46.8,
+    49.2,
+    47.9,
+    45.1,
+    45.9,
+    53.3
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.5,
+   "goals": 7,
+   "layouts": 12,
+   "mean_distance": 16.95,
+   "distances": [
+    17.1,
+    5.3,
+    3.3,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    11.5,
+    23.2,
+    23.2,
+    3.7,
+    23.2
+   ],
+   "goal_times": [
+    52.2,
+    48.2,
+    52.9,
+    54.5,
+    55.0,
+    54.6,
+    46.9
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.5,
+   "goals": 7,
+   "layouts": 12,
+   "mean_distance": 16.8,
+   "distances": [
+    4.9,
+    23.2,
+    12.5,
+    13.5,
+    4.8,
+    23.2,
+    3.5,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    54.6,
+    51.6,
+    45.9,
+    49.3,
+    53.5,
+    51.2,
+    48.3
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.5,
+   "goals": 6,
+   "layouts": 12,
+   "mean_distance": 19.84,
+   "distances": [
+    23.2,
+    18.8,
+    23.2,
+    23.2,
+    16.9,
+    10.7,
+    19.6,
+    23.2,
+    13.4,
+    23.2,
+    19.3,
+    23.2
+   ],
+   "goal_times": [
+    52.3,
+    44.5,
+    47.0,
+    44.7,
+    52.6,
+    49.4
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.5,
+   "goals": 6,
+   "layouts": 12,
+   "mean_distance": 17.63,
+   "distances": [
+    23.2,
+    4.9,
+    23.2,
+    23.2,
+    17.1,
+    11.1,
+    8.6,
+    13.7,
+    16.9,
+    23.2,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    58.9,
+    55.5,
+    50.0,
+    50.0,
+    46.8,
+    46.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.5,
+   "goals": 5,
+   "layouts": 12,
+   "mean_distance": 18.07,
+   "distances": [
+    23.2,
+    23.2,
+    16.6,
+    12.8,
+    16.8,
+    12.5,
+    23.2,
+    23.2,
+    12.8,
+    16.7,
+    12.6,
+    23.2
+   ],
+   "goal_times": [
+    49.0,
+    54.1,
+    50.2,
+    52.6,
+    47.5
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.75,
+   "goals": 5,
+   "layouts": 12,
+   "mean_distance": 16.91,
+   "distances": [
+    23.2,
+    3.3,
+    23.2,
+    17.0,
+    13.0,
+    13.3,
+    8.2,
+    23.2,
+    15.1,
+    16.9,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    48.8,
+    51.6,
+    58.2,
+    52.4,
+    59.1
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.5,
+   "goals": 5,
+   "layouts": 12,
+   "mean_distance": 16.18,
+   "distances": [
+    3.3,
+    6.8,
+    23.2,
+    23.2,
+    13.3,
+    23.2,
+    4.3,
+    16.9,
+    16.9,
+    16.6,
+    23.2,
+    23.2
+   ],
+   "goal_times": [
+    43.1,
+    49.9,
+    54.0,
+    42.2,
+    42.2
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.5,
+   "goals": 5,
+   "layouts": 12,
+   "mean_distance": 16.09,
+   "distances": [
+    3.2,
+    23.2,
+    23.2,
+    19.9,
+    23.2,
+    9.2,
+    16.6,
+    2.6,
+    23.2,
+    21.9,
+    3.5,
+    23.2
+   ],
+   "goal_times": [
+    48.7,
+    47.6,
+    51.0,
+    47.2,
+    52.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.5,
+   "goals": 5,
+   "layouts": 12,
+   "mean_distance": 15.59,
+   "distances": [
+    23.2,
+    5.3,
+    16.9,
+    23.2,
+    23.2,
+    12.3,
+    23.2,
+    4.0,
+    23.2,
+    14.7,
+    3.1,
+    14.7
+   ],
+   "goal_times": [
+    42.4,
+    51.5,
+    45.9,
+    56.9,
+    49.9
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.5,
+   "goals": 4,
+   "layouts": 12,
+   "mean_distance": 17.88,
+   "distances": [
+    16.9,
+    20.1,
+    23.2,
+    15.2,
+    16.9,
+    23.2,
+    2.5,
+    23.2,
+    20.6,
+    13.0,
+    16.6,
+    23.2
+   ],
+   "goal_times": [
+    43.8,
+    40.2,
+    53.0,
+    44.5
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.5,
+   "goals": 4,
+   "layouts": 12,
+   "mean_distance": 17.07,
+   "distances": [
+    2.5,
+    17.2,
+    23.2,
+    18.3,
+    23.2,
+    21.5,
+    14.9,
+    9.2,
+    23.2,
+    19.4,
+    23.2,
+    9.0
+   ],
+   "goal_times": [
+    50.9,
+    48.1,
+    51.9,
+    43.3
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.75,
+   "goals": 4,
+   "layouts": 12,
+   "mean_distance": 16.87,
+   "distances": [
+    3.9,
+    10.0,
+    23.2,
+    23.2,
+    23.2,
+    4.3,
+    20.9,
+    19.2,
+    19.5,
+    23.2,
+    16.9,
+    14.9
+   ],
+   "goal_times": [
+    56.7,
+    53.3,
+    59.4,
+    58.3
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.5,
+   "goals": 4,
+   "layouts": 12,
+   "mean_distance": 15.89,
+   "distances": [
+    5.0,
+    8.1,
+    23.2,
+    23.2,
+    23.2,
+    23.2,
+    12.5,
+    16.8,
+    14.9,
+    10.6,
+    13.1,
+    16.9
+   ],
+   "goal_times": [
+    49.4,
+    53.8,
+    59.5,
+    45.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.75,
+   "goals": 4,
+   "layouts": 12,
+   "mean_distance": 14.4,
+   "distances": [
+    15.0,
+    16.9,
+    8.8,
+    4.6,
+    23.2,
+    23.2,
+    5.3,
+    23.2,
+    4.4,
+    23.2,
+    21.6,
+    3.4
+   ],
+   "goal_times": [
+    51.9,
+    56.8,
+    58.4,
+    55.4
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.75,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 17.14,
+   "distances": [
+    7.8,
+    14.8,
+    20.7,
+    23.2,
+    15.8,
+    22.5,
+    23.2,
+    3.0,
+    12.4,
+    20.0,
+    23.2,
+    19.0
+   ],
+   "goal_times": [
+    52.9,
+    52.6,
+    51.5
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.75,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 16.47,
+   "distances": [
+    20.3,
+    23.2,
+    15.4,
+    9.8,
+    23.2,
+    12.5,
+    15.8,
+    11.0,
+    15.3,
+    23.2,
+    8.7,
+    19.1
+   ],
+   "goal_times": [
+    59.9,
+    52.1,
+    49.9
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.5,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 15.2,
+   "distances": [
+    4.6,
+    4.3,
+    23.2,
+    23.2,
+    20.9,
+    14.6,
+    4.4,
+    16.8,
+    23.2,
+    16.6,
+    17.0,
+    13.6
+   ],
+   "goal_times": [
+    49.7,
+    57.2,
+    48.8
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 0.75,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 14.86,
+   "distances": [
+    23.2,
+    3.4,
+    17.1,
+    4.6,
+    23.2,
+    4.1,
+    23.1,
+    8.9,
+    23.2,
+    11.9,
+    14.7,
+    20.8
+   ],
+   "goal_times": [
+    51.0,
+    51.9,
+    58.8
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 0.75,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 14.84,
+   "distances": [
+    23.2,
+    4.5,
+    23.2,
+    7.7,
+    22.9,
+    16.7,
+    23.2,
+    15.8,
+    17.0,
+    16.7,
+    2.8,
+    4.3
+   ],
+   "goal_times": [
+    54.1,
+    48.4,
+    53.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.5,
+   "goals": 3,
+   "layouts": 12,
+   "mean_distance": 13.89,
+   "distances": [
+    4.5,
+    3.0,
+    7.7,
+    23.2,
+    23.2,
+    23.2,
+    17.0,
+    17.1,
+    11.2,
+    16.7,
+    3.0,
+    16.7
+   ],
+   "goal_times": [
+    51.6,
+    49.6,
+    51.8
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.75,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 14.3,
+   "distances": [
+    5.3,
+    3.5,
+    11.0,
+    23.2,
+    17.1,
+    4.5,
+    11.9,
+    23.2,
+    20.1,
+    20.6,
+    16.7,
+    14.5
+   ],
+   "goal_times": [
+    56.6,
+    50.0
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.5,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 14.02,
+   "distances": [
+    4.4,
+    11.4,
+    16.7,
+    23.2,
+    16.6,
+    12.9,
+    15.6,
+    23.2,
+    16.7,
+    14.7,
+    4.6,
+    8.2
+   ],
+   "goal_times": [
+    50.8,
+    55.8
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.75,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 13.11,
+   "distances": [
+    3.2,
+    23.2,
+    16.1,
+    14.2,
+    16.7,
+    18.4,
+    16.6,
+    3.9,
+    3.7,
+    23.2,
+    3.0,
+    15.2
+   ],
+   "goal_times": [
+    57.1,
+    51.1
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.75,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 12.81,
+   "distances": [
+    11.4,
+    3.6,
+    4.3,
+    14.4,
+    23.2,
+    20.4,
+    23.2,
+    13.5,
+    5.1,
+    16.9,
+    3.0,
+    14.6
+   ],
+   "goal_times": [
+    53.0,
+    55.6
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.75,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 11.68,
+   "distances": [
+    13.2,
+    4.0,
+    7.9,
+    12.0,
+    23.2,
+    4.3,
+    15.3,
+    23.2,
+    5.2,
+    16.6,
+    11.3,
+    3.9
+   ],
+   "goal_times": [
+    49.0,
+    59.5
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 1.0,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 11.67,
+   "distances": [
+    12.0,
+    3.1,
+    13.1,
+    4.7,
+    8.8,
+    13.5,
+    7.9,
+    23.2,
+    23.2,
+    6.9,
+    8.8,
+    14.9
+   ],
+   "goal_times": [
+    51.4,
+    53.0
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 1.0,
+   "goals": 2,
+   "layouts": 12,
+   "mean_distance": 11.3,
+   "distances": [
+    2.9,
+    14.9,
+    23.2,
+    5.1,
+    16.8,
+    6.9,
+    6.9,
+    8.9,
+    8.9,
+    14.9,
+    3.0,
+    23.2
+   ],
+   "goal_times": [
+    51.5,
+    57.4
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.75,
+   "goals": 1,
+   "layouts": 12,
+   "mean_distance": 13.95,
+   "distances": [
+    23.2,
+    3.4,
+    6.9,
+    14.8,
+    4.4,
+    14.9,
+    20.5,
+    8.7,
+    19.2,
+    22.3,
+    13.6,
+    15.6
+   ],
+   "goal_times": [
+    55.4
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 0.75,
+   "goals": 1,
+   "layouts": 12,
+   "mean_distance": 13.78,
+   "distances": [
+    14.6,
+    7.8,
+    6.8,
+    16.6,
+    9.1,
+    10.6,
+    23.2,
+    23.2,
+    12.5,
+    15.0,
+    10.9,
+    15.0
+   ],
+   "goal_times": [
+    59.7
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 0.75,
+   "goals": 1,
+   "layouts": 12,
+   "mean_distance": 12.35,
+   "distances": [
+    8.8,
+    4.3,
+    16.7,
+    16.7,
+    19.4,
+    23.2,
+    4.6,
+    20.8,
+    11.4,
+    8.9,
+    4.3,
+    9.0
+   ],
+   "goal_times": [
+    58.5
+   ]
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.75,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 12.81,
+   "distances": [
+    15.6,
+    19.7,
+    4.4,
+    9.7,
+    14.9,
+    21.1,
+    9.9,
+    14.9,
+    14.9,
+    8.9,
+    10.8,
+    8.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 0.75,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 10.2,
+   "distances": [
+    6.8,
+    12.5,
+    13.0,
+    4.7,
+    6.7,
+    12.3,
+    14.9,
+    15.9,
+    8.8,
+    8.8,
+    3.1,
+    14.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 10.15,
+   "distances": [
+    4.6,
+    3.4,
+    14.1,
+    16.2,
+    11.4,
+    15.5,
+    9.1,
+    9.2,
+    13.2,
+    8.9,
+    3.1,
+    13.1
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 10.09,
+   "distances": [
+    7.9,
+    7.9,
+    8.9,
+    7.9,
+    14.9,
+    11.7,
+    7.9,
+    7.9,
+    11.2,
+    8.8,
+    11.4,
+    14.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 9.6,
+   "distances": [
+    6.9,
+    3.4,
+    7.8,
+    7.8,
+    7.8,
+    14.9,
+    22.2,
+    7.8,
+    14.9,
+    7.8,
+    6.9,
+    6.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 9.57,
+   "distances": [
+    6.9,
+    8.9,
+    12.7,
+    7.9,
+    7.8,
+    7.8,
+    14.9,
+    8.8,
+    7.9,
+    8.8,
+    14.7,
+    7.8
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 9.39,
+   "distances": [
+    5.6,
+    7.7,
+    13.1,
+    6.9,
+    8.8,
+    11.6,
+    11.1,
+    12.9,
+    7.6,
+    7.9,
+    4.7,
+    14.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 9.12,
+   "distances": [
+    10.7,
+    3.3,
+    18.9,
+    7.6,
+    6.3,
+    8.8,
+    7.9,
+    7.9,
+    5.4,
+    14.9,
+    11.0,
+    6.6
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 0.75,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 8.94,
+   "distances": [
+    3.3,
+    3.5,
+    4.3,
+    10.7,
+    14.6,
+    9.9,
+    14.9,
+    15.0,
+    8.7,
+    4.3,
+    9.5,
+    8.7
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_375005640_steps.zip",
+   "steps": 375005640,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 8.88,
+   "distances": [
+    7.8,
+    14.8,
+    7.9,
+    6.9,
+    9.9,
+    7.9,
+    6.8,
+    3.4,
+    7.5,
+    7.9,
+    6.6,
+    19.2
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_355005840_steps.zip",
+   "steps": 355005840,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 8.81,
+   "distances": [
+    3.3,
+    8.8,
+    5.5,
+    14.9,
+    15.4,
+    7.9,
+    8.9,
+    8.9,
+    8.9,
+    15.0,
+    3.8,
+    4.6
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 8.66,
+   "distances": [
+    20.0,
+    3.5,
+    2.9,
+    17.6,
+    6.9,
+    6.9,
+    4.9,
+    8.8,
+    6.9,
+    8.9,
+    4.6,
+    11.9
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed0/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 8.21,
+   "distances": [
+    8.8,
+    2.9,
+    3.0,
+    11.0,
+    14.9,
+    8.9,
+    2.9,
+    8.8,
+    8.8,
+    13.9,
+    6.9,
+    7.6
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_365005740_steps.zip",
+   "steps": 365005740,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 7.69,
+   "distances": [
+    3.1,
+    3.6,
+    8.9,
+    4.3,
+    7.9,
+    8.9,
+    7.8,
+    14.9,
+    14.9,
+    7.9,
+    3.3,
+    7.0
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_385005540_steps.zip",
+   "steps": 385005540,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 7.37,
+   "distances": [
+    3.0,
+    6.9,
+    6.9,
+    7.6,
+    7.8,
+    14.9,
+    7.8,
+    6.7,
+    7.9,
+    4.4,
+    7.9,
+    6.8
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 7.34,
+   "distances": [
+    6.9,
+    3.5,
+    3.5,
+    8.8,
+    8.9,
+    10.2,
+    7.9,
+    6.9,
+    6.6,
+    7.9,
+    4.7,
+    12.4
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 7.24,
+   "distances": [
+    8.9,
+    3.5,
+    13.8,
+    8.9,
+    6.9,
+    7.9,
+    3.4,
+    8.9,
+    8.8,
+    3.9,
+    6.8,
+    5.4
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed2/ckpt_395005440_steps.zip",
+   "steps": 395005440,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 7.15,
+   "distances": [
+    7.9,
+    3.6,
+    6.9,
+    14.9,
+    7.8,
+    8.6,
+    4.3,
+    8.9,
+    7.8,
+    7.6,
+    4.7,
+    2.8
+   ],
+   "goal_times": []
+  },
+  {
+   "checkpoint": "/cache/home/bpa29/rl_quadruped/obstacle_course/runs/course_d1_seed1/ckpt_405005340_steps.zip",
+   "steps": 405005340,
+   "difficulty": 1.0,
+   "goals": 0,
+   "layouts": 12,
+   "mean_distance": 6.39,
+   "distances": [
+    3.3,
+    3.4,
+    6.9,
+    6.9,
+    7.9,
+    7.9,
+    6.9,
+    6.9,
+    7.9,
+    6.9,
+    4.0,
+    7.9
+   ],
+   "goal_times": []
+  }
+ ]
+}

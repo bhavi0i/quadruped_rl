@@ -762,7 +762,7 @@ independent runs, not 3. It was left running (no-restart rule).
   course episode for the policy to relearn them with the new body. C17a/C17b
   without the soft joints were worse (SUPERSEDED by C18).
 
-### D1: Obstacle drill rings (group request). DONE at 411M (Amarel job 64845535, from C18 seed 1 final at 351M); validation job 64849317 running
+### D1: Obstacle drill rings (group request). DONE at 411M (Amarel job 64845535, from C18 seed 1 final at 351M). FAILED on the course (validation job 64849317)
 - **Why (group review 2026-12-05):**
   - The robot crosses the course with quick, tiny, seemingly random steps and stumbles over
     obstacles. It does not read the terrain, pick the right steps or avoid walls by sensing.
@@ -841,6 +841,12 @@ independent runs, not 3. It was left running (no-restart rule).
   - course benchmark at 0.5: 2 / 2 / 1 of 6 goals (375M: 1 / 2 / 4)
   - rear feet still lift 5–6 cm
   - verdict: rings help rubble and slalom; stairs need a rear-foot lift signal, not just more practice
+- **Amarel validation** (job 64849317, every 10M from 355M, 12 layouts; `progress/audits/validate_d1_amarel.json`):
+  - difficulty 1.0: 0/12 for all seeds from 375M (C18 0–3/12, C16 9/12)
+  - 0.75 declines on every seed (seed 1: 8 → 0); 0.5: seed 0 6–9, seed 1 10 → 2, seed 2 4–7
+  - best: seed 1 355M (10 / 8 / 0 of 12 at 0.5 / 0.75 / 1.0)
+  - conclusion: ring practice does not transfer to the course on its own, and moving 22 of 30
+    envs off the course costs course skill
 - **Success test:**
   - drill pass rate ≥ 90 % at level 1.0 on every ring, with falls ≤ 1 of 4
   - rubble stubs < 3/s, stair stubs < 2/s, touchdowns ≤ 8/s
