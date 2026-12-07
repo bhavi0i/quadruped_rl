@@ -17,3 +17,7 @@ runs/_review_state.json
 progress/ppo_*/eval/*.mp4
 progress/ppo_*/eval/*.gif
 runs/_active_prefixes.json
+
+# speaker notes stay local (user: only slides, code and clips on GitHub); temp Google Slides split parts
+presentation/final_v1/speaker_notes.py
+presentation/final_v1/_kntest/

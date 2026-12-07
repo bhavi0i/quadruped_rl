@@ -846,11 +846,15 @@ def build():
 
     assert len(prs.slides._sldIdLst) == n
     # [NEW] comprehensive bullet speaker notes (speaker_notes.py) replace the one-paragraph notes
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from speaker_notes import NOTES
-    for i, sl in enumerate(prs.slides, start=1):
-        if i in NOTES:
-            sl.notes_slide.notes_text_frame.text = NOTES[i]
+    # [REPLACED, 2026-12-07] user: "take out speaker notes, only have slides, code, and clips":
+    #   sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    #   from speaker_notes import NOTES
+    #   for i, sl in enumerate(prs.slides, start=1):
+    #       if i in NOTES:
+    #           sl.notes_slide.notes_text_frame.text = NOTES[i]
+    # [NEW] the deck ships with empty notes (speaker_notes.py stays local, not in git)
+    for sl in prs.slides:
+        sl.notes_slide.notes_text_frame.text = ""
     lst = prs.slides._sldIdLst
     ids = list(lst)
     for e in ids:

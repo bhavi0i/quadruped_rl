@@ -1204,6 +1204,8 @@ bulleted speaker notes covering the algorithm choice (SAC → PPO) and every fix
   to 11, right after the three-legged walk); page numbers follow `ORDER`. Paper numbers on the
   slides replaced by author names. Title slide uses a side-view render (`frames/title_hero.png`).
 - `speaker_notes.py` [NEW]: bulleted notes for all 18 slides, author citations, reference list.
+  [REPLACED] user: "take out speaker notes, only have slides, code, and clips": the notes file
+  is kept locally only (git-ignored) and the deck in the repo has empty notes.
 - `tools/record_injury.py`: `--keep-going` (film past a fall) and `--no-hold` (no frozen last
   frame); falls re-filmed at 6 s. `tools/pick_clean_demo.py`: stall/back-up/tilt/shin scores.
 - Limp leg on the course (slide 15): `clean_course_limp_9s.mp4`, p2climp seed 1, layout 1, d 0.0.
