@@ -1162,9 +1162,9 @@ instead. Amarel was idle about 03:00-08:50.
   imageio-ffmpeg) to an animated GIF that loops forever and places it as a picture: it plays by
   itself in PowerPoint, Keynote and Google Slides, with no click. The old mp4 embedding is kept
   commented ([REPLACED]).
-- 360 px wide, 8 fps, 96-colour palette, cropped to each box's shape; the fall clips (~1.5 s) hold
+- 320 px wide, 8 fps, 96-colour palette, cropped to each box's shape; the fall clips (~1.5 s) hold
   their last frame 1.5 s before repeating. Full clip length kept (10 to 40 s).
-- 10 GIFs on slides 2, 5 (×3), 6, 7, 10, 15, 17 (×2); all `loop=0`. PPTX 32.6 MB (41 MB at
+- 10 GIFs on slides 2, 5 (×3), 6, 7, 10, 15, 17 (×2); all `loop=0`. PPTX 26.1 MiB, under the 30 MiB phone/web attachment limit (32.6 MB at 360 px, 41 MB at
   400 px / 10 fps). Both deck checks pass.
 
 ### Presentation: more slides play video (2026-12-07, user request "include videos in presentation")

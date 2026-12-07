@@ -220,12 +220,12 @@ def pic(slide, path, x, y, w, h, trim_top=0):
 #         im.save(out)
 #     return slide.shapes.add_movie(video, Inches(x), Inches(y), Inches(w), Inches(h),
 #                                   poster_frame_image=out, mime_type="video/mp4")
-GIF_W, GIF_FPS = 360, 8           # [NEW] GIF size and frame rate (keeps the deck small enough to email)
+GIF_W, GIF_FPS = 320, 8           # [NEW] GIF size and frame rate (keeps the deck small enough to email)
 
 
 def movie(slide, video, poster, x, y, w, h):
     """[NEW] the video as an animated GIF that loops forever (plays in PowerPoint, Keynote, Google Slides
-    with no click). Cropped to the box, 360 px wide, 8 fps. Clips under 3 s (the falls) hold their last
+    with no click). Cropped to the box, 320 px wide, 8 fps. Clips under 3 s (the falls) hold their last
     frame 1.5 s before repeating. `poster` is unused: the PDF shows the GIF's first frame."""
     import subprocess
     import imageio_ffmpeg
