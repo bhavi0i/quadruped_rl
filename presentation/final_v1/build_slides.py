@@ -86,6 +86,9 @@ RMA_T = [J("p2ringrma_0_true"), J("p2ringrma_1_true")]
 RMA_B = [J("p2ringrma_0_blind"), J("p2ringrma_1_blind")]
 RMA_E = [J("p2ringrma_0_est"), J("p2ringrma_1_est")]
 RMA_ON = [J("p2ringrma_0_onset"), J("p2ringrma_1_onset")]
+SLOWL = [J("slowlimp_0_eval"), J("slowlimp_1_eval")]       # [NEW] S1: slow stride (0.7 s), limp FR, ring
+SLOWH = [J("slow_0_eval"), J("slow_1_eval")]               # [NEW] S1: slow stride, healthy, course (60M steps)
+SLOW2 = [J("slow2_0_eval"), J("slow2_1_eval")]             # [NEW] S2: same, 120M more steps
 
 
 def g(s, key, field="goals"):
@@ -674,6 +677,32 @@ def build():
     bullets(s, M + 4.45, TOP + 3.75, W - 2 * M - 4.75, 1.3, [
         "Ring walker trained on course and ring together: a few metres, still 0/12 crossings"],
         size=15, marker=TEAL)
+
+    # 14b slower stride (user request, S1/S2) ------------------------------------------------------------
+    slow_h = SLOW2 if any(SLOW2) else SLOWH
+    slow_tag = "after 180M steps" if any(SLOW2) else "after 60M steps; longer run training"
+    h05 = max((g(x, "healthy@0.5") or 0) for x in slow_h if x) if any(slow_h) else None
+    h10 = max((g(x, "healthy@1.0") or 0) for x in slow_h if x) if any(slow_h) else None
+    s = base(prs, "Slower steps: more time to choose each foothold",
+             "We slowed the gait: one step cycle now takes 0.7 s instead of 0.5 s, and the target speed "
+             "drops from 0.6 to 0.5 m/s, so each foot has about 40% more time in the air to be placed. Only "
+             "the stride changed; both policies were fine-tuned from the working ones. On three legs the "
+             "slow gait still never falls. On the obstacle course the healthy robot has to relearn its "
+             "timing over every obstacle, so it needs more training to match the fast gait.", nxt())
+    stat(s, M, TOP, 3.9, 2.45, f"{best(SLOWL, 'FR:0.0@0.0') or 0:.0f} m · 0 falls" if any(SLOWL) else "pending",
+         f"limp front-right leg, slow stride, 60 s ring (fast stride: {best(RING, 'FR:0.0@0.0'):.0f} m)",
+         color=TEAL, big_size=36)
+    stat(s, M, TOP + 2.7, 3.9, 2.45, "pending" if h05 is None else f"{h05}/12 · {h10}/12",
+         f"healthy, slow stride, course crossings at half / full difficulty ({slow_tag}); fast stride: "
+         f"{g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12", color=ORANGE, big_size=36)
+    rect(s, M + 4.15, TOP, W - 2 * M - 4.15, 5.15)
+    movie(s, os.path.join(MEDIA, "phase2", "ring_limp_FR_slowstride.mp4"),
+          os.path.join(FRAMES, "ring_limp_FR_slowstride_50.png"), M + 4.3, TOP + 0.15, 5.2, 3.9)
+    txt(s, M + 9.75, TOP + 0.3, W - 2 * M - 9.95, 4.6, [
+        [("Stride", {"bold": True, "color": INK})], "0.5 s → 0.7 s",
+        [("Target speed", {"bold": True, "color": INK})], "0.6 → 0.5 m/s",
+        [("Video", {"bold": True, "color": INK})], "slow stride, front-right leg limp, 30 s, no fall"],
+        size=14, after=5)
 
     # 15 what did not work ---------------------------------------------------------------------------------
     s = base(prs, "What did not work, and what it taught us",
