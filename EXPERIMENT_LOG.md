@@ -1136,10 +1136,25 @@ instead. Amarel was idle about 03:00-08:50.
 - Better than the 0.7 s stride (S1: 4 / 0) but below C16 (9 / 9). The fast gait stays the course
   policy; deck slide 15 shows 0.6 s and 0.7 s next to it.
 
-### M2: halfway stride, longer. RUNNING (Amarel job 64927031, 2 seeds)
+### M2: halfway stride, longer. FAILED: stands still (Amarel job 64927031, 2 seeds)
 
 - From M1 seed 1 (341M), same settings (0.6 s, 0.55 m/s, sections at 0.75), 341M → 401M.
 - Watch for the S2 failure (standing still): test on 12 layouts when done.
+
+**Result (course, healthy, 12 layouts, 60 s):**
+
+| Seed | Goals 0.5 / 0.75 / 1.0 | Mean distance | Falls (of 36) |
+|---|---|---|---|
+| M1 s1 (start point) | 5 / 4 / 4 | — | — |
+| M2 s0 | 0 / 0 / 0 | 4.3 / 5.6 / 5.0 m | 13 |
+| M2 s1 | 0 / 0 / 0 | 4.2 / 4.8 / 5.1 m | 1 |
+
+- Same collapse as S2: more training at a slow stride ends in a policy that shuffles a few metres
+  and waits out the 60 s (most runs end at 60 s without falling). Probably the stand-still optimum:
+  no fall penalty and the survival reward outweigh the slow progress reward once the robot is
+  slower than the fast gait's tuning assumed.
+- Decision: M1 s1 stays the 0.6 s result on slide 15; C16 stays the course policy. Slide 15 notes
+  now say the longer run collapsed too.
 
 ### Presentation videos: cleanest run per demo (2026-12-07, user request)
 

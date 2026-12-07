@@ -74,6 +74,19 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 65: 2026-12-07, training the halfway stride longer collapsed into standing still (0/36)
+
+| Stride (healthy, course) | Goals at 0.5 / 0.75 / 1.0 |
+|---|---|
+| 0.5 s, C16 (presentation policy) | 9/12 at 0.5 and at 1.0 |
+| 0.6 s, M1 seed 1 | 5 / 4 / 4 |
+| **0.6 s, M2 (60M more steps), both seeds** | **0 / 0 / 0, about 4–5 m, mostly no falls** |
+
+- Same failure as S2 at 0.7 s: a longer slow-stride run learns to stand nearly still.
+- Nothing changes on the slides except slide 15's notes; both deck checks pass.
+
+---
+
 ## Report 64: 2026-12-07, halfway stride (0.6 s) keeps part of the course: 5/12 at half, 4/12 at full difficulty
 
 | Stride (healthy, course) | Goals at 0.5 | Goals at 1.0 |

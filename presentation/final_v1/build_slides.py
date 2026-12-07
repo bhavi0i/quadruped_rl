@@ -696,7 +696,9 @@ def build():
              "falls. On the obstacle course the healthy robot has to relearn its timing over every obstacle: "
              "after 60M steps it crossed 4 of 12 at half difficulty, and a longer run collapsed into standing "
              "still. A halfway stride of 0.6 s keeps more of the course (5 of 12 at half, 4 of 12 at full "
-             "difficulty), but the fast gait (9 of 12) stays our course policy.", nxt())
+             "difficulty); training it longer collapsed the same way, so the fast gait (9 of 12) stays our "
+             "course policy.", nxt())
+    # [REPLACED] notes ended "...difficulty), but the fast gait (9 of 12) stays our course policy." (before M2)
     if sb:
         stat(s, M, TOP, 3.9, 2.45, f"{sb['FR:0.0@0.0']['mean_distance']:.0f} m · {sb['healthy@0.0']['mean_distance']:.0f} m",
              "one slow policy, 60 s ring: limp front-right leg · healthy; 0 falls in 36 runs",
