@@ -1192,3 +1192,23 @@ contacts per second, mean body tilt, action jitter. Re-recorded with `record_inj
 | Limp leg, adapted (1, 10, 17) | p2ring_0 | 48 starts, 2 seeds | start 11: 21.8 m in 30 s, tilt 5.2° |
 | No adaptation (17) | C16 | same start 11 as the adapted video | falls at 0.4 s |
 | One slow policy, limp leg (15) | slowboth_0 | 48 starts, 2 seeds | start 0: 17.4 m, tilt 7.0° (s1: 8.3°) |
+
+### Final presentation (2026-12-07, presented from Google Slides)
+
+User requests: looping GIFs ("make the videos repeating gifs"), clips at least 5 s with no pauses,
+bulleted speaker notes covering the algorithm choice (SAC → PPO) and every fix after a failure,
+"cite authors not papers", and slides "in order of how we conducted our work".
+
+- `build_slides.py`: every video is a looping GIF (320 px, 8 fps); `ORDER` re-orders the slides
+  chronologically (the "collapse with a limp leg" slide moves from 2 to 6, the side-by-side demo
+  to 11, right after the three-legged walk); page numbers follow `ORDER`. Paper numbers on the
+  slides replaced by author names. Title slide uses a side-view render (`frames/title_hero.png`).
+- `speaker_notes.py` [NEW]: bulleted notes for all 18 slides, author citations, reference list.
+- `tools/record_injury.py`: `--keep-going` (film past a fall) and `--no-hold` (no frozen last
+  frame); falls re-filmed at 6 s. `tools/pick_clean_demo.py`: stall/back-up/tilt/shin scores.
+- Limp leg on the course (slide 15): `clean_course_limp_9s.mp4`, p2climp seed 1, layout 1, d 0.0.
+  On Amarel this run crossed in 31.2 s (the only limp crossing of 36); replayed on the Mac it
+  walks the first ~5 m of rubble, then stalls (6.6 m in 34 s), so the slide shows the first 9 s
+  and the notes say so.
+- Keynote rejects the python-pptx file, so the deck was imported into Google Slides in parts
+  (Drive's 10 MB upload limit). Both deck checks pass on the 18-slide PPTX.

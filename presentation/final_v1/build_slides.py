@@ -235,7 +235,9 @@ def movie(slide, video, poster, x, y, w, h):
     if not os.path.exists(out):
         ff = imageio_ffmpeg.get_ffmpeg_exe()
         dur = imageio_ffmpeg.count_frames_and_secs(video)[1]
-        hold = ",tpad=stop_mode=clone:stop_duration=1.5" if dur < 3 else ""
+        # [REPLACED] hold = ",tpad=stop_mode=clone:stop_duration=1.5" if dur < 3 else ""
+        #   (user: no pauses; fall clips are now filmed for 6 s instead, record_injury.py --keep-going)
+        hold = ""
         gh = int(round(GIF_W / tgt / 2)) * 2      # crop to the box's shape, wider or narrower than 4:3
         vf = (f"fps={GIF_FPS},scale={GIF_W}:{gh}:force_original_aspect_ratio=increase:flags=lanczos,"
               f"crop={GIF_W}:{gh}"
@@ -261,6 +263,12 @@ def stat(slide, x, y, w, h, big, label, color=ORANGE, big_size=40):
     txt(slide, x + 0.25, y + 0.2 + big_size / 52, w - 0.5, h - 0.4 - big_size / 52, label, size=13.5, color=BODY)
 
 
+# [NEW, 2026-12-07] user: "make sure the presentation is in order of how we conducted our work".
+# Slides are built in the old order (numbers below) and re-ordered before saving; page numbers follow ORDER.
+ORDER = [1, 3, 4, 5, 6, 2, 7, 8, 9, 10, 17, 11, 12, 13, 14, 15, 16, 18]
+POS = {old: new for new, old in enumerate(ORDER, start=1)}
+
+
 def base(prs, title, notes, n, dark=False):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid()
@@ -268,7 +276,7 @@ def base(prs, title, notes, n, dark=False):
     if title:
         txt(s, M, 0.42, W - 2 * M, 0.95, title, size=30, color=INK, bold=True, anchor=MSO_ANCHOR.TOP)
     if n and not dark:
-        txt(s, W - 1.0, H - 0.42, 0.5, 0.25, str(n), size=11, color=MUTED, align=PP_ALIGN.RIGHT)
+        txt(s, W - 1.0, H - 0.42, 0.5, 0.25, str(POS.get(n, n)), size=11, color=MUTED, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = notes
     return s
 
@@ -365,7 +373,8 @@ def build():
              "We trained a Unitree Go1 in simulation to walk and cross an obstacle course, broke one of "
              "its legs, measured how badly it fails, and trained it to keep walking on three legs.",
              nxt(), dark=True)
-    pic(s, os.path.join(FRAMES, "clean_ring_limp_adapted_50.png"), 7.35, 0, W - 7.35, H, trim_top=80)
+    # [REPLACED] video frame clean_ring_limp_adapted_50.png (caption burned in) -- [NEW] high-res render, no caption
+    pic(s, os.path.join(FRAMES, "title_hero.png"), 7.35, 0, W - 7.35, H)
     txt(s, 0.75, 1.55, 6.3, 0.35, "FINAL PRESENTATION", size=12.5, color=ORANGE, bold=True)
     txt(s, 0.75, 2.0, 6.3, 2.6, "Teaching a robot dog to walk, and to keep walking when a leg fails",
         size=38, color=CARD, bold=True, spacing=1.05)
@@ -542,12 +551,12 @@ def build():
              "injury-aware reward, a strength curriculum, and the joint-tracking-error feature for the "
              "estimator, which is the self-modeling papers' prediction-error idea.", nxt())
     cards = [("FROM THE PAPERS", ORANGE, "Fine-tuned specialist", "Continue PPO from the healthy policy on the injured body."),
-             ("PAPERS 9, 10, 11", ORANGE, "Policy told the injury", "RMA teacher: the 4 leg strengths are part of the input."),
-             ("PAPERS 9, 10", ORANGE, "Online injury estimator", "RMA student / UP-OSI: infer the strengths from 0.5 s of motion."),
-             ("PAPER 3", ORANGE, "Leg fails mid-walk", "Half the training injuries start 1–10 s into the run."),
+             ("KUMAR; YU; CHEN", ORANGE, "Policy told the injury", "RMA teacher: the 4 leg strengths are part of the input."),
+             ("KUMAR; YU", ORANGE, "Online injury estimator", "RMA student / UP-OSI: infer the strengths from 0.5 s of motion."),
+             ("CHATZILYGEROUDIS", ORANGE, "Leg fails mid-walk", "Half the training injuries start 1–10 s into the run."),
              ("NEW", TEAL, "Injury-aware reward", "Stop rewarding the hurt leg for stepping like a healthy one."),
              ("NEW", TEAL, "Strength curriculum", "Start at 70% strength, anneal to the target injury."),
-             ("NEW (PAPERS 2, 15)", TEAL, "Tracking-error feature", "Commanded vs measured joint angle: a weak motor "
+             ("NEW (BONGARD; KWIATKOWSKI)", TEAL, "Tracking-error feature", "Commanded vs measured joint angle: a weak motor "
                                                                    "lags its target.")]
     cw = (W - 2 * M - 3 * 0.22) / 4
     for i, (t, col, head, body) in enumerate(cards):
@@ -699,8 +708,12 @@ def build():
              "ring training.", nxt())
     stat(s, M, TOP, 3.9, 2.45, f"{g(BASE, 'FR:0.0@0.5', 'mean_distance'):.1f} → {best_climp:.1f} m",
          "mean distance on the course at half difficulty, front-right leg limp", color=ORANGE, big_size=36)
-    stat(s, M, TOP + 2.7, 3.9, 2.45, f"{max(g(x, 'FR:0.0@0.5') or 0 for x in CLIMP)}/12",
-         "crossings with the limp leg at half difficulty", color=ORANGE, big_size=40)
+    # [REPLACED] stat(s, M, TOP + 2.7, 3.9, 2.45, f"{max(...CLIMP)}/12", "crossings with the limp leg at half difficulty")
+    # [NEW] user: "do we not have the limped robot on the obstacle course??" -> 9 s clip of p2climp seed 1
+    rect(s, M, TOP + 2.7, 3.9, 2.45)
+    movie(s, os.path.join(MEDIA, "phase2", "clean_course_limp_9s.mp4"), None, M + 0.15, TOP + 2.8, 3.6, 2.0)
+    txt(s, M + 0.15, TOP + 4.8, 3.6, 0.3, "Limp front-right leg on the rubble (9 s clip)", size=11,
+        color=MUTED, italic=True)
     rect(s, M + 4.15, TOP, W - 2 * M - 4.15, 5.15)
     txt(s, M + 4.45, TOP + 0.3, W - 2 * M - 4.75, 0.4, "Why it is hard", size=18, color=INK, bold=True)
     bullets(s, M + 4.45, TOP + 0.9, W - 2 * M - 4.75, 2.2, [
@@ -711,7 +724,8 @@ def build():
     # [NEW] that run finished (p2climp): report it
     txt(s, M + 4.45, TOP + 3.2, W - 2 * M - 4.75, 0.4, "Latest try", size=18, color=INK, bold=True)
     bullets(s, M + 4.45, TOP + 3.75, W - 2 * M - 4.75, 1.3, [
-        "Ring walker trained on course and ring together: a few metres, still 0/12 crossings"],
+        "Ring walker trained on course and ring together: 4–9 m; 1 crossing in 36 runs (smallest obstacles)",
+        "Clip: it walks the first rubble on three legs, then stalls"],
         size=15, marker=TEAL)
 
     # 14b slower stride (user request, S1/S2/S3) ---------------------------------------------------------
@@ -818,7 +832,7 @@ def build():
         ("LIMITS", ORANGE, ["Simulation only (MuJoCo Go1)", "One injured leg at a time",
                             "Limp leg not yet over the course"]),
         ("NEXT", INK, ["Limp leg on the course from the ring walker", "One policy for every leg, driven by the "
-                                                                     "estimator", "Sim-to-real: dynamics randomization (paper 12)"])]
+                                                                     "estimator", "Sim-to-real: dynamics randomization (Peng et al.)"])]
     for i, (head, col, items) in enumerate(cols3):
         x = M + i * (cw + 0.25)
         rect(s, x, TOP, cw, 3.45)
@@ -831,6 +845,18 @@ def build():
            "with it", {"color": CARD, "bold": True})]], size=22, anchor=MSO_ANCHOR.MIDDLE)
 
     assert len(prs.slides._sldIdLst) == n
+    # [NEW] comprehensive bullet speaker notes (speaker_notes.py) replace the one-paragraph notes
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from speaker_notes import NOTES
+    for i, sl in enumerate(prs.slides, start=1):
+        if i in NOTES:
+            sl.notes_slide.notes_text_frame.text = NOTES[i]
+    lst = prs.slides._sldIdLst
+    ids = list(lst)
+    for e in ids:
+        lst.remove(e)
+    for old in ORDER:
+        lst.append(ids[old - 1])
     prs.save(OUT)
     print(json.dumps({"ok": True, "output": OUT, "slides": n,
                       "pending": [k for k, v in {"p2ft3_0": FT3, "p2climp_0": CLIMP[0], "p2climp_1": CLIMP[1],

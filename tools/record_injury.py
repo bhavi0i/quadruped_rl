@@ -49,6 +49,9 @@ p.add_argument("--estimator", default=None)
 p.add_argument("--label", default=None)
 p.add_argument("--arena", default="course", choices=["course", "ring"])
 p.add_argument("--seconds", type=float, default=60.0)
+p.add_argument("--keep-going", action="store_true",
+               help="[NEW] keep filming after a fall until --seconds (presentation clips at least 5 s long)")
+p.add_argument("--no-hold", action="store_true", help="[NEW] no frozen last frame at the end (clips loop as GIFs)")
 a = p.parse_args()
 
 cfg_f = os.path.join(os.path.dirname(a.policy), "config.json")
@@ -89,11 +92,11 @@ for t in range(int(a.seconds / 0.02)):
         if est is not None:
             lines.append("estimated leg strength FR FL RR RL: " + " ".join(f"{v:.2f}" for v in o[-4:]))
         frames.append(caption(env.render(), lines))
-    if term or trunc:
+    if (term or trunc) and not (a.keep_going and info["fell"] and not trunc):
         break
 print(f"{label} {a.injury} layout {a.layout} d={a.difficulty}: goal={info['reached_goal']} fell={info['fell']} "
       f"t={t * 0.02:.1f}s x={env.max_x:.2f}")
-for _ in range(25):
-    frames.append(frames[-1])                       # hold the last frame 1 s
+for _ in range(0 if a.no_hold else 25):
+    frames.append(frames[-1])                       # hold the last frame 1 s ([NEW] skipped with --no-hold)
 iio.imwrite(a.out + ".mp4", np.stack(frames), fps=25)
 iio.imwrite(a.out + ".gif", np.stack([f[::2, ::2] for f in frames[::4]]), duration=80, loop=0)
