@@ -18,6 +18,7 @@ Injuries (for the damage-adaptation part of the project) weaken or disable motor
     injury="random_leg"       a random leg at 0-50 % strength every episode
     injury="random"           a random single joint at 0-50 % strength every episode
     injury="random_leg_full"  [P2] 20 % healthy, else a random leg at 0-80 % strength (adaptation training)
+    injury="FR_or_healthy"    [S3] 60 % front-right leg limp, 40 % healthy
     injury_onset=p            [P2] with probability p the injury starts mid-episode (1-10 s in), as in
                               reset-free damage recovery (paper 3); the robot is healthy before that
     expose_injury=True        [P2] append the 4 leg strengths (1 = healthy) to the observation: the
@@ -442,6 +443,9 @@ class QuadrupedCourseEnv(gym.Env):
         elif inj == "random_leg_full":               # [P2]
             inj = ({} if self.np_random.random() < 0.2 else
                    {str(self.np_random.choice(LEG_NAMES)): float(self.np_random.uniform(0, 0.8))})
+        elif inj == "FR_or_healthy":                 # [NEW, S3] limp front-right 60 % of episodes, else healthy:
+            #   S1-limp forgot its four-legged walk (all 12 healthy runs fell); keep both gaits in practice
+            inj = {"FR": 0.0} if self.np_random.random() < 0.6 else {}
         return dict(inj or {})
 
     def _apply_injury(self, inj=None):

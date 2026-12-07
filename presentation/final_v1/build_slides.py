@@ -89,6 +89,7 @@ RMA_ON = [J("p2ringrma_0_onset"), J("p2ringrma_1_onset")]
 SLOWL = [J("slowlimp_0_eval"), J("slowlimp_1_eval")]       # [NEW] S1: slow stride (0.7 s), limp FR, ring
 SLOWH = [J("slow_0_eval"), J("slow_1_eval")]               # [NEW] S1: slow stride, healthy, course (60M steps)
 SLOW2 = [J("slow2_0_eval"), J("slow2_1_eval")]             # [NEW] S2: same, 120M more steps
+SLOWB = [J("slowboth_0_eval"), J("slowboth_1_eval")]       # [NEW] S3: slow stride, limp FR + healthy, ring
 
 
 def g(s, key, field="goals"):
@@ -703,6 +704,14 @@ def build():
         [("Target speed", {"bold": True, "color": INK})], "0.6 → 0.5 m/s",
         [("Video", {"bold": True, "color": INK})], "slow stride, front-right leg limp, 30 s, no fall"],
         size=14, after=5)
+    # [NEW] S3: one slow-stride policy for limp and healthy (shown only once its result exists)
+    if any(SLOWB):
+        sb = max((x for x in SLOWB if x), key=lambda x: min(x.get("FR:0.0@0.0", {}).get("mean_distance", 0),
+                                                         x.get("healthy@0.0", {}).get("mean_distance", 0)))
+        txt(s, M + 4.3, TOP + 4.2, 5.2, 0.85, [[("One slow policy for both: ", {"bold": True, "color": INK}),
+            (f"limp {sb['FR:0.0@0.0']['mean_distance']:.0f} m ({sb['FR:0.0@0.0']['falls']} fell), healthy "
+             f"{sb['healthy@0.0']['mean_distance']:.0f} m ({sb['healthy@0.0']['falls']} fell) in 60 s", {})]],
+            size=13)
 
     # 15 what did not work ---------------------------------------------------------------------------------
     s = base(prs, "What did not work, and what it taught us",

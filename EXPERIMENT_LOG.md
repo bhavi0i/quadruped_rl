@@ -1091,3 +1091,12 @@ Ring: 60 s, 12 spawns, metres walked / falls. Course: 12 layouts, goals / falls.
   sections at 0.75), 341M → 461M.
 - **Test:** 12 layouts at 0.5 / 0.75 / 1.0. Swap it into the presentation only if it reaches
   C16's 9/12.
+
+### S3: slow stride, limp leg AND healthy in one policy. QUEUED (Amarel job 64914825, 2 seeds)
+
+- **Why:** S1-limp walks 36 m/min on three legs but falls on four (all 12 healthy runs): it forgot
+  the four-legged gait. A demo policy should do both.
+- **What:** new injury mode `injury="FR_or_healthy"` (quadruped_env.py, [NEW, S3]): 60 % of
+  episodes front-right leg limp, 40 % healthy. From S1-limp seed 1 (371M, the better FR-30 % seed),
+  ring, injury-aware reward, `--gait-period 0.7 --target-speed 0.5`, 371M → 421M.
+- **Test when done** (watcher): ring, healthy / FR limp / FR 30 %, 12 starts.
