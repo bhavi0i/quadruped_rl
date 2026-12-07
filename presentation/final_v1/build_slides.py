@@ -90,6 +90,7 @@ SLOWL = [J("slowlimp_0_eval"), J("slowlimp_1_eval")]       # [NEW] S1: slow stri
 SLOWH = [J("slow_0_eval"), J("slow_1_eval")]               # [NEW] S1: slow stride, healthy, course (60M steps)
 SLOW2 = [J("slow2_0_eval"), J("slow2_1_eval")]             # [NEW] S2: same, 120M more steps
 SLOWB = [J("slowboth_0_eval"), J("slowboth_1_eval")]       # [NEW] S3: slow stride, limp FR + healthy, ring
+MID = [J("mid_0_eval"), J("mid_1_eval")]                    # [NEW] M1: halfway stride (0.6 s), healthy, course
 
 
 def g(s, key, field="goals"):
@@ -693,7 +694,8 @@ def build():
              "policy trained on both cases walks healthy, with a limp leg and with a weak leg, and never "
              "falls. On the obstacle course the healthy robot has to relearn its timing over every obstacle: "
              "after 60M steps it crossed 4 of 12 at half difficulty, and a longer run collapsed into standing "
-             "still, so the fast gait stays our course policy.", nxt())
+             "still. A halfway stride of 0.6 s keeps more of the course (5 of 12 at half, 4 of 12 at full "
+             "difficulty), but the fast gait (9 of 12) stays our course policy.", nxt())
     if sb:
         stat(s, M, TOP, 3.9, 2.45, f"{sb['FR:0.0@0.0']['mean_distance']:.0f} m · {sb['healthy@0.0']['mean_distance']:.0f} m",
              "one slow policy, 60 s ring: limp front-right leg · healthy; 0 falls in 36 runs",
@@ -702,9 +704,17 @@ def build():
         stat(s, M, TOP, 3.9, 2.45, f"{best(SLOWL, 'FR:0.0@0.0') or 0:.0f} m · 0 falls",
              f"limp front-right leg, slow stride, 60 s ring (fast stride: {best(RING, 'FR:0.0@0.0'):.0f} m)",
              color=TEAL, big_size=36)
-    stat(s, M, TOP + 2.7, 3.9, 2.45, "pending" if h05 is None else f"{h05}/12 · {h10}/12",
-         f"healthy, slow stride, course crossings at half / full difficulty; fast stride: "
-         f"{g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12", color=ORANGE, big_size=36)
+    # [REPLACED] one stat for the 0.7 s stride only; [NEW] best of 0.7 s (S1) and halfway 0.6 s (M1)
+    m05 = max((g(x, "healthy@0.5") or 0) for x in MID if x) if any(MID) else None
+    m10 = max((g(x, "healthy@1.0") or 0) for x in MID if x) if any(MID) else None
+    if m05 is not None:
+        stat(s, M, TOP + 2.7, 3.9, 2.45, f"{m05}/12 · {m10}/12",
+             f"course crossings at half / full difficulty, 0.6 s stride (0.7 s: {h05}/12 · {h10}/12; "
+             f"fast 0.5 s: {g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12)", color=ORANGE, big_size=36)
+    else:
+        stat(s, M, TOP + 2.7, 3.9, 2.45, "pending" if h05 is None else f"{h05}/12 · {h10}/12",
+             f"healthy, slow stride, course crossings at half / full difficulty; fast stride: "
+             f"{g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12", color=ORANGE, big_size=36)
     rect(s, M + 4.15, TOP, W - 2 * M - 4.15, 5.15)
     vid = "ring_slowboth_limp" if sb else "ring_limp_FR_slowstride"
     movie(s, os.path.join(MEDIA, "phase2", vid + ".mp4"),

@@ -74,6 +74,21 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 64: 2026-12-07, halfway stride (0.6 s) keeps part of the course: 5/12 at half, 4/12 at full difficulty
+
+| Stride (healthy, course) | Goals at 0.5 | Goals at 1.0 |
+|---|---|---|
+| 0.5 s, C16 (presentation policy) | 9/12 | 9/12 |
+| **0.6 s, M1 seed 1** | **5/12** | **4/12** |
+| 0.7 s, S1 seed 0 | 4/12 | 0/12 |
+| 0.7 s, S2 (longer) | 0/12 (stands still) | 0/12 |
+
+- Slower steps cost course crossings, less so at 0.6 s. On the ring, one 0.7 s policy walks
+  healthy and with a limp leg with no falls (Report 63).
+- Deck slide 15 updated; both deck checks pass. Running now: M2, the 0.6 s stride for 60M more steps.
+
+---
+
 ## Report 63: 2026-12-07, one slow-stride policy walks healthy, limp and weak with no falls
 
 ### 1. Results (ring, 60 s, 12 starts; course, 12 layouts)

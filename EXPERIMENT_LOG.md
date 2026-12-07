@@ -1120,8 +1120,23 @@ instead. Amarel was idle about 03:00-08:50.
   One policy, no injury input, slow stride, walks every case. Videos:
   `docs/media/phase2/ring_slowboth_limp.mp4`, `ring_slowboth_healthy.mp4` (s1, 30 s, ~18 m, no fall).
 
-### M1: intermediate stride on the course. RUNNING (Amarel job 64923367, 2 seeds)
+### M1: intermediate stride on the course. DONE: partial (Amarel job 64923367, 2 seeds)
 
 - **Why:** the 0.7 s stride lost the course (S1 4/12, S2 stood still). Try halfway: 0.6 s, 0.55 m/s.
 - **What:** from C16 seed 1 (281M), course, sections at 0.75, `--gait-period 0.6 --target-speed 0.55`,
   281M → 341M. Test: 12 layouts at 0.5 / 0.75 / 1.0.
+
+### M1 result (Amarel tests 64927005/06; `progress/phase2/mid_*_eval.json`)
+
+| Seed | 0.5 | 0.75 | 1.0 |
+|---|---|---|---|
+| s0 | 4/12 (11.0 m, 1 fell) | 3/12 | 0/12 (6 fell) |
+| s1 | 5/12 (13.0 m, 0 fell) | 4/12 | 4/12 (12.6 m) |
+
+- Better than the 0.7 s stride (S1: 4 / 0) but below C16 (9 / 9). The fast gait stays the course
+  policy; deck slide 15 shows 0.6 s and 0.7 s next to it.
+
+### M2: halfway stride, longer. RUNNING (Amarel job 64927031, 2 seeds)
+
+- From M1 seed 1 (341M), same settings (0.6 s, 0.55 m/s, sections at 0.75), 341M → 401M.
+- Watch for the S2 failure (standing still): test on 12 layouts when done.
