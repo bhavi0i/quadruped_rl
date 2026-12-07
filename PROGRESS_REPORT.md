@@ -74,6 +74,28 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 63: 2026-12-07, one slow-stride policy walks healthy, limp and weak with no falls
+
+### 1. Results (ring, 60 s, 12 starts; course, 12 layouts)
+
+| Policy | Healthy | FR limp | FR 30 % |
+|---|---|---|---|
+| **S3: one slow policy (0.7 s stride), trained limp + healthy** | **34.4 m, 0** | **35.7 m, 0** | **37.0 m, 0** |
+| S1: slow stride, limp only | 2–3 m, 12 | 36.1 m, 0 | 35.8 m, 2 |
+| Limp-FR specialist (fast stride) | 44.8 m, 0 | 42.8 m, 0 | 47.0 m, 0 |
+
+- **Slower steps on the ring: done.** One policy at the slower stride walks with or without the
+  limp leg and never falls (0 of 72 runs over 2 seeds). Videos: `docs/media/phase2/ring_slowboth_*.mp4`.
+- **Slower steps on the course: not yet.** 120M more steps (S2) made the robot stand still (0/12).
+  The fast-stride C16 (9/12) stays the course policy. A halfway stride (0.6 s) is training (M1).
+- Deck slide 15 now shows S3 and its video; both deck checks pass (18 slides).
+
+### 2. Running now
+
+- **M1:** healthy course policy at a 0.6 s stride, 2 seeds, 281M → 341M.
+
+---
+
 ## Report 62: 2026-12-06, slower stride works for the limp leg (36 m/min, no falls); one policy for every leg (RMA) does not
 
 ### 1. Results (Amarel, 12 runs per cell)

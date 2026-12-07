@@ -679,39 +679,44 @@ def build():
         "Ring walker trained on course and ring together: a few metres, still 0/12 crossings"],
         size=15, marker=TEAL)
 
-    # 14b slower stride (user request, S1/S2) ------------------------------------------------------------
-    slow_h = SLOW2 if any(SLOW2) else SLOWH
-    slow_tag = "after 180M steps" if any(SLOW2) else "after 60M steps; longer run training"
-    h05 = max((g(x, "healthy@0.5") or 0) for x in slow_h if x) if any(slow_h) else None
-    h10 = max((g(x, "healthy@1.0") or 0) for x in slow_h if x) if any(slow_h) else None
+    # 14b slower stride (user request, S1/S2/S3) ---------------------------------------------------------
+    # [REPLACED] slow_h = SLOW2 if any(SLOW2) else SLOWH -- S2 (120M more steps) collapsed into standing
+    #   still (1.5-2 m, 0/12 at every difficulty), so the best slow course result stays S1
+    h05 = max((g(x, "healthy@0.5") or 0) for x in SLOWH if x) if any(SLOWH) else None
+    h10 = max((g(x, "healthy@1.0") or 0) for x in SLOWH if x) if any(SLOWH) else None
+    sb = (max((x for x in SLOWB if x), key=lambda x: min(x["FR:0.0@0.0"]["mean_distance"],
+                                                         x["healthy@0.0"]["mean_distance"])) if any(SLOWB) else None)
     s = base(prs, "Slower steps: more time to choose each foothold",
              "We slowed the gait: one step cycle now takes 0.7 s instead of 0.5 s, and the target speed "
              "drops from 0.6 to 0.5 m/s, so each foot has about 40% more time in the air to be placed. Only "
-             "the stride changed; both policies were fine-tuned from the working ones. On three legs the "
-             "slow gait still never falls. On the obstacle course the healthy robot has to relearn its "
-             "timing over every obstacle, so it needs more training to match the fast gait.", nxt())
-    stat(s, M, TOP, 3.9, 2.45, f"{best(SLOWL, 'FR:0.0@0.0') or 0:.0f} m · 0 falls" if any(SLOWL) else "pending",
-         f"limp front-right leg, slow stride, 60 s ring (fast stride: {best(RING, 'FR:0.0@0.0'):.0f} m)",
-         color=TEAL, big_size=36)
+             "the stride changed; the policies were fine-tuned from the working ones. On the ring, one slow "
+             "policy trained on both cases walks healthy, with a limp leg and with a weak leg, and never "
+             "falls. On the obstacle course the healthy robot has to relearn its timing over every obstacle: "
+             "after 60M steps it crossed 4 of 12 at half difficulty, and a longer run collapsed into standing "
+             "still, so the fast gait stays our course policy.", nxt())
+    if sb:
+        stat(s, M, TOP, 3.9, 2.45, f"{sb['FR:0.0@0.0']['mean_distance']:.0f} m · {sb['healthy@0.0']['mean_distance']:.0f} m",
+             "one slow policy, 60 s ring: limp front-right leg · healthy; 0 falls in 36 runs",
+             color=TEAL, big_size=36)
+    else:
+        stat(s, M, TOP, 3.9, 2.45, f"{best(SLOWL, 'FR:0.0@0.0') or 0:.0f} m · 0 falls",
+             f"limp front-right leg, slow stride, 60 s ring (fast stride: {best(RING, 'FR:0.0@0.0'):.0f} m)",
+             color=TEAL, big_size=36)
     stat(s, M, TOP + 2.7, 3.9, 2.45, "pending" if h05 is None else f"{h05}/12 · {h10}/12",
-         f"healthy, slow stride, course crossings at half / full difficulty ({slow_tag}); fast stride: "
+         f"healthy, slow stride, course crossings at half / full difficulty; fast stride: "
          f"{g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12", color=ORANGE, big_size=36)
     rect(s, M + 4.15, TOP, W - 2 * M - 4.15, 5.15)
-    movie(s, os.path.join(MEDIA, "phase2", "ring_limp_FR_slowstride.mp4"),
-          os.path.join(FRAMES, "ring_limp_FR_slowstride_50.png"), M + 4.3, TOP + 0.15, 5.2, 3.9)
+    vid = "ring_slowboth_limp" if sb else "ring_limp_FR_slowstride"
+    movie(s, os.path.join(MEDIA, "phase2", vid + ".mp4"),
+          os.path.join(FRAMES, vid + "_50.png"), M + 4.3, TOP + 0.15, 5.2, 3.9)
     txt(s, M + 9.75, TOP + 0.3, W - 2 * M - 9.95, 4.6, [
         [("Stride", {"bold": True, "color": INK})], "0.5 s → 0.7 s",
         [("Target speed", {"bold": True, "color": INK})], "0.6 → 0.5 m/s",
         [("Video", {"bold": True, "color": INK})], "slow stride, front-right leg limp, 30 s, no fall"],
         size=14, after=5)
-    # [NEW] S3: one slow-stride policy for limp and healthy (shown only once its result exists)
-    if any(SLOWB):
-        sb = max((x for x in SLOWB if x), key=lambda x: min(x.get("FR:0.0@0.0", {}).get("mean_distance", 0),
-                                                         x.get("healthy@0.0", {}).get("mean_distance", 0)))
-        txt(s, M + 4.3, TOP + 4.2, 5.2, 0.85, [[("One slow policy for both: ", {"bold": True, "color": INK}),
-            (f"limp {sb['FR:0.0@0.0']['mean_distance']:.0f} m ({sb['FR:0.0@0.0']['falls']} fell), healthy "
-             f"{sb['healthy@0.0']['mean_distance']:.0f} m ({sb['healthy@0.0']['falls']} fell) in 60 s", {})]],
-            size=13)
+    if sb:
+        txt(s, M + 4.3, TOP + 4.2, 5.2, 0.85, [[("Same policy, weak leg (30%): ", {"bold": True, "color": INK}),
+            (f"{sb['FR:0.3@0.0']['mean_distance']:.0f} m, {sb['FR:0.3@0.0']['falls']} fell", {})]], size=13)
 
     # 15 what did not work ---------------------------------------------------------------------------------
     s = base(prs, "What did not work, and what it taught us",

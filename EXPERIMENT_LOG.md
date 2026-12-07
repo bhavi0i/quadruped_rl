@@ -1083,7 +1083,7 @@ Ring: 60 s, 12 spawns, metres walked / falls. Course: 12 layouts, goals / falls.
 - **S1-healthy (slow stride, course):** goals at 0.5 / 0.75 / 1.0: s0 4 / 3 / 0, s1 3 / 1 / 0
   (C16: 9 / – / 9). 60M steps were not enough to relearn the course at the slower stride.
 
-### S2: slow stride, healthy, longer fine-tune. RUNNING (Amarel job 64912846, 2 seeds)
+### S2: slow stride, healthy, longer fine-tune. FAILED: stands still (Amarel job 64912846, 2 seeds)
 
 - **Why:** S1-healthy lost most crossings after 60M steps; the limp-leg version shows the slower
   stride itself is learnable. Give the healthy course policy more time.
@@ -1092,7 +1092,7 @@ Ring: 60 s, 12 spawns, metres walked / falls. Course: 12 layouts, goals / falls.
 - **Test:** 12 layouts at 0.5 / 0.75 / 1.0. Swap it into the presentation only if it reaches
   C16's 9/12.
 
-### S3: slow stride, limp leg AND healthy in one policy. QUEUED (Amarel job 64914825, 2 seeds)
+### S3: slow stride, limp leg AND healthy in one policy. DONE: works (Amarel job 64914825, 2 seeds)
 
 - **Why:** S1-limp walks 36 m/min on three legs but falls on four (all 12 healthy runs): it forgot
   the four-legged gait. A demo policy should do both.
@@ -1100,3 +1100,28 @@ Ring: 60 s, 12 spawns, metres walked / falls. Course: 12 layouts, goals / falls.
   episodes front-right leg limp, 40 % healthy. From S1-limp seed 1 (371M, the better FR-30 % seed),
   ring, injury-aware reward, `--gait-period 0.7 --target-speed 0.5`, 371M → 421M.
 - **Test when done** (watcher): ring, healthy / FR limp / FR 30 %, 12 starts.
+
+### S2 / S3 result (Amarel tests 64923363-66, 2026-12-07; `progress/phase2/slow2_*`, `slowboth_*`)
+
+Tests were late: the watcher looped on `squeue -j` once the finished jobs aged out of Slurm
+("Invalid job id" = nonzero exit, read as an SSH failure). Fixed by waiting for the result files
+instead. Amarel was idle about 03:00-08:50.
+
+- **S2 (healthy, slow stride, 341M → 461M): FAILED.** 0/12 at 0.5 / 0.75 / 1.0, 1.5 m (s0) and
+  2.0 m (s1), 0 falls: it stands still. Training reward stayed near -95 to -104 the whole run, a
+  stand-still local optimum. Best slow course result stays S1 (4/12 at half difficulty, 0/12 at full).
+- **S3 (one slow policy, limp FR + healthy, ring): WORKS.** 60 s ring, 12 starts, 0 falls in every cell:
+
+| Seed | Healthy | FR limp | FR 30 % |
+|---|---|---|---|
+| s0 | 33.4 m | 34.5 m | 34.6 m |
+| s1 | 34.4 m | 35.7 m | 37.0 m |
+
+  One policy, no injury input, slow stride, walks every case. Videos:
+  `docs/media/phase2/ring_slowboth_limp.mp4`, `ring_slowboth_healthy.mp4` (s1, 30 s, ~18 m, no fall).
+
+### M1: intermediate stride on the course. RUNNING (Amarel job 64923367, 2 seeds)
+
+- **Why:** the 0.7 s stride lost the course (S1 4/12, S2 stood still). Try halfway: 0.6 s, 0.55 m/s.
+- **What:** from C16 seed 1 (281M), course, sections at 0.75, `--gait-period 0.6 --target-speed 0.55`,
+  281M → 341M. Test: 12 layouts at 0.5 / 0.75 / 1.0.
