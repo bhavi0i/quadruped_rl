@@ -1156,6 +1156,18 @@ instead. Amarel was idle about 03:00-08:50.
 - Decision: M1 s1 stays the 0.6 s result on slide 15; C16 stays the course policy. Slide 15 notes
   now say the longer run collapsed too.
 
+### Presentation: more slides play video (2026-12-07, user request "include videos in presentation")
+
+Still pictures replaced by embedded, playable videos (poster frame shows in the PDF):
+
+| Slide | Was | Now (video) |
+|---|---|---|
+| 2 (the problem) | still of the limp-leg fall | `phase2/clean_ring_limp_noadapt.mp4` (same clip as the demo slide) |
+| 5 (Phase 1 story) | 3 stills of the course | E6 sprint hack (`e6_ring_v1_sprinting/walk.mp4`), E12 trot and E12 wall turn (`review_65M_20261117_0046/ring_e12_seed0/`) |
+| 7 (baseline grid) | still of C16 falling | `phase2/c16_noadapt_FR_0.mp4` |
+
+Video now on slides 2, 5, 6, 7, 10, 15 and 17 (10 clips, 8 files). PPTX 13.8 MB; both deck checks pass.
+
 ### Presentation videos: cleanest run per demo (2026-12-07, user request)
 
 `tools/pick_clean_demo.py` replays each policy's deterministic runs without rendering and keeps

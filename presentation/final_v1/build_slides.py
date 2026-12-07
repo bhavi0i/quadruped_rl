@@ -362,9 +362,11 @@ def build():
          f"walked in a minute on flat ground with the front-right leg limp (healthy: "
          f"{g(C16R, 'healthy@0.0', 'mean_distance'):.1f} m)", big_size=40)
     rect(s, 4.45, TOP, 4.55, 5.15)
-    pic(s, os.path.join(FRAMES, "ring_limp_FR_noadapt_90.png"), 4.6, TOP + 0.15, 4.25, 3.6, trim_top=60)
-    txt(s, 4.65, TOP + 3.9, 4.25, 1.1, "Healthy-trained policy, front-right leg limp: on the ground "
-        "0.4 s after the start", size=13, color=MUTED, italic=True)
+    # [REPLACED] still picture ring_limp_FR_noadapt_90.png -- [NEW] the video (user: "include videos")
+    movie(s, os.path.join(MEDIA, "phase2", "clean_ring_limp_noadapt.mp4"),
+          os.path.join(FRAMES, "clean_ring_limp_noadapt_10.png"), 4.6, TOP + 0.15, 4.25, 3.19)
+    txt(s, 4.65, TOP + 3.5, 4.25, 1.1, "Healthy-trained policy, front-right leg limp: on the ground "
+        "0.4 s after the start (video)", size=13, color=MUTED, italic=True)
     bullets(s, 9.3, TOP + 0.1, 3.45, 5.0, [
         "Real robots get damaged: worn motors, broken joints, weak legs",
         "An RL policy assumes the body it trained on",
@@ -437,18 +439,23 @@ def build():
     cw = (W - 2 * M - 4 * 0.2) / 5
     for i, (st, col, code, head, body) in enumerate(steps):
         x = M + i * (cw + 0.2)
-        rect(s, x, TOP, cw, 2.7)
+        rect(s, x, TOP, cw, 2.45)                # [REPLACED] height 2.7 (room for the video row)
         txt(s, x + 0.25, TOP + 0.25, cw - 0.4, 0.3, st, size=11, color=col, bold=True)
         txt(s, x + 0.25, TOP + 0.55, cw - 0.4, 0.55, code, size=24, color=col, bold=True)
         txt(s, x + 0.25, TOP + 1.15, cw - 0.4, 0.4, head, size=15, color=INK, bold=True)
-        txt(s, x + 0.25, TOP + 1.55, cw - 0.4, 1.1, body, size=13, color=BODY)
-    for i, (f, cap) in enumerate([(os.path.join(MEDIA, "world", "course_rubble_hurdles.png"), "Rubble and hurdles"),
-                                  (os.path.join(MEDIA, "world", "course_ramp_stairs.png"), "15° ramp and 9 cm stairs"),
-                                  (os.path.join(MEDIA, "world", "course_slalom_goal.png"), "Slalom and goal pad")]):
+        txt(s, x + 0.25, TOP + 1.55, cw - 0.4, 0.85, body, size=13, color=BODY)
+    # [REPLACED] three still pictures of the course (rubble, ramp and stairs, slalom) --
+    # [NEW] three videos of the Phase 1 story (user: "include videos in presentation")
+    D1 = os.path.join(MEDIA, "review_65M_20261117_0046", "ring_e12_seed0")
+    for i, (v, f, cap) in enumerate([
+            (os.path.join(MEDIA, "e6_ring_v1_sprinting", "walk.mp4"), "p1_e6_sprint_50.png",
+             "E6 reward hack: sprinting and bounding"),
+            (os.path.join(D1, "walk.mp4"), "p1_e12_trot_50.png", "E12: a natural trot"),
+            (os.path.join(D1, "wall.mp4"), "p1_e12_wall_50.png", "E12: facing a wall, it turns away")]):
         x = M + i * 4.1
-        rect(s, x, TOP + 2.95, 3.85, 2.2)
-        pic(s, f, x + 0.12, TOP + 3.07, 3.61, 1.6)
-        txt(s, x + 0.15, TOP + 4.72, 3.6, 0.35, cap, size=12, color=MUTED, italic=True)
+        rect(s, x, TOP + 2.62, 3.85, 2.53)
+        movie(s, v, os.path.join(FRAMES, f), x + 0.61, TOP + 2.7, 2.63, 1.97)
+        txt(s, x + 0.15, TOP + 4.72, 3.6, 0.35, cap + " (video)", size=12, color=MUTED, italic=True)
 
     # 6  phase 1 result ---------------------------------------------------------------------------
     s = base(prs, "Healthy result: 9 of 12 crossings of the full-difficulty course",
@@ -495,8 +502,10 @@ def build():
     txt(s, M, TOP + 4.45, 8.8, 0.7, "Each cell: course crossings out of 12 · mean distance walked "
         "(24 m course). Peach: no crossings.", size=12.5, color=MUTED, italic=True)
     rect(s, 9.55, TOP, W - M - 9.55, 5.15)
-    pic(s, os.path.join(FRAMES, "c16_noadapt_FR_0_90.png"), 9.7, TOP + 0.15, W - M - 9.85, 2.5, trim_top=60)
-    txt(s, 9.75, TOP + 2.75, W - M - 9.95, 2.3, [
+    # [REPLACED] still picture c16_noadapt_FR_0_90.png -- [NEW] the video
+    movie(s, os.path.join(MEDIA, "phase2", "c16_noadapt_FR_0.mp4"),
+          os.path.join(FRAMES, "c16_noadapt_FR_0_90.png"), 9.7, TOP + 0.15, W - M - 9.85, (W - M - 9.85) * 0.75)
+    txt(s, 9.75, TOP + 2.5, W - M - 9.95, 2.3, [
         [("Chosen for Phase 2", {"bold": True, "color": INK})],
         "Front-right leg at 30%: falls after 2 m",
         "Front-right leg limp: falls after 1 m"], size=14.5, after=6)
