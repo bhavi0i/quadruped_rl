@@ -74,6 +74,35 @@ not leaning or crabbing. Every review now also measures:
 
 ---
 
+## Report 62: 2026-12-06, slower stride works for the limp leg (36 m/min, no falls); one policy for every leg (RMA) does not
+
+### 1. Results (Amarel, 12 runs per cell)
+
+| Policy (ring, 60 s) | Healthy | FR limp | FR 30 % | Other leg limp |
+|---|---|---|---|---|
+| No adaptation (C16) | 68.6 m, 0 | 0.2 m, 12 | 0.9 m, 12 | 0.2–0.4 m, 12 |
+| Limp-FR specialist (p2ring) | 44.8 m, 0 | **42.8 m, 0** | **47.0 m, 0** | 0.2–0.3 m, 12 |
+| **Slow stride, limp-FR (S1)** | 2–3 m, 12 | **36.1 / 35.7 m, 0** | 35.8 m, 2 (s1) | — |
+| RMA teacher, told the injury | 43.9 m, 0 | 0.2 m, 12 | 23.4 m, 3 | 0.1–0.6 m, 12 |
+| RMA, blind / estimator input | 43.9 m, 0 | 0.1–0.2 m, 12 | 24.5 m, 0–1 | 0.1–0.6 m, 12 |
+
+- **Slower steps (user request):** the stride is now 0.7 s at 0.5 m/s (was 0.5 s at 0.6 m/s).
+  The limp-leg robot walks 36 m a minute with no falls at the slower stride. The healthy course
+  robot lost crossings after 60M steps (4/12 at half difficulty, 0/12 at full; C16: 9/12), so
+  it is training longer (S2, 120M more steps). C16 stays the presentation policy until S2 matches it.
+- **RMA (one policy for every leg) failed as a limp-leg method:** it falls on any limp leg, and
+  told / blind / estimator inputs score the same, so it ignores the strength input. The ring
+  estimator is accurate (99 % right leg on held-out episodes); the teacher is the problem.
+- **Limp leg on the course:** the mixed course + ring run walks 4–9 m (was 1.1 m), 1 goal in 36
+  runs. Still open. More weak-leg training (p2ft3) did worse than p2ft2; p2ft2 stays.
+- The deck (`presentation/final_v1`) is rebuilt with every result; no cell is pending.
+
+### 2. Running now
+
+- **S2:** slow-stride healthy course policy, 341M → 461M, 2 seeds; tested on 12 layouts when done.
+
+---
+
 ## Report 61: 2026-12-06, the robot walks on three legs: limp front-right leg, 0.2 m → 43 m per minute with no falls
 
 ### 1. Results (Amarel, 12 runs per cell)

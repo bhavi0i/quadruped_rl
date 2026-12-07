@@ -1,0 +1,392 @@
+{
+ "model": "obstacle_course/runs/course_slowlimp_1/final.zip",
+ "arena": "ring",
+ "onset": 0.0,
+ "injury_input": "true",
+ "estimator": null,
+ "summary": {
+  "FR:0.0@0.0": {
+   "goals": 0,
+   "falls": 0,
+   "episodes": 12,
+   "mean_distance": 35.66,
+   "mean_sections": 0.0
+  },
+  "FR:0.3@0.0": {
+   "goals": 0,
+   "falls": 2,
+   "episodes": 12,
+   "mean_distance": 35.8,
+   "mean_sections": 0.83
+  },
+  "healthy@0.0": {
+   "goals": 0,
+   "falls": 12,
+   "episodes": 12,
+   "mean_distance": 2.31,
+   "mean_sections": 0.0
+  }
+ },
+ "rows": [
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 0,
+   "goal": false,
+   "fell": false,
+   "distance": 35.58,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 1,
+   "goal": false,
+   "fell": false,
+   "distance": 35.48,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 2,
+   "goal": false,
+   "fell": false,
+   "distance": 35.96,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 3,
+   "goal": false,
+   "fell": false,
+   "distance": 35.8,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 4,
+   "goal": false,
+   "fell": false,
+   "distance": 35.58,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 5,
+   "goal": false,
+   "fell": false,
+   "distance": 35.7,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 6,
+   "goal": false,
+   "fell": false,
+   "distance": 35.6,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 7,
+   "goal": false,
+   "fell": false,
+   "distance": 35.95,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 8,
+   "goal": false,
+   "fell": false,
+   "distance": 35.6,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 9,
+   "goal": false,
+   "fell": false,
+   "distance": 35.52,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 10,
+   "goal": false,
+   "fell": false,
+   "distance": 35.58,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.0",
+   "difficulty": 0.0,
+   "layout": 11,
+   "goal": false,
+   "fell": false,
+   "distance": 35.63,
+   "time": 60.0,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 0,
+   "goal": false,
+   "fell": true,
+   "distance": 31.59,
+   "time": 48.1,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 1,
+   "goal": false,
+   "fell": false,
+   "distance": 39.65,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 2,
+   "goal": false,
+   "fell": false,
+   "distance": 39.55,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 3,
+   "goal": false,
+   "fell": false,
+   "distance": 39.61,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 4,
+   "goal": false,
+   "fell": false,
+   "distance": 39.3,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 5,
+   "goal": false,
+   "fell": false,
+   "distance": 39.73,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 6,
+   "goal": false,
+   "fell": false,
+   "distance": 39.88,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 7,
+   "goal": false,
+   "fell": false,
+   "distance": 39.67,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 8,
+   "goal": false,
+   "fell": true,
+   "distance": 1.73,
+   "time": 2.8,
+   "sections": 0
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 9,
+   "goal": false,
+   "fell": false,
+   "distance": 39.6,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 10,
+   "goal": false,
+   "fell": false,
+   "distance": 39.8,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "FR:0.3",
+   "difficulty": 0.0,
+   "layout": 11,
+   "goal": false,
+   "fell": false,
+   "distance": 39.51,
+   "time": 60.0,
+   "sections": 1
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 0,
+   "goal": false,
+   "fell": true,
+   "distance": 4.85,
+   "time": 8.3,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 1,
+   "goal": false,
+   "fell": true,
+   "distance": 0.62,
+   "time": 1.5,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 2,
+   "goal": false,
+   "fell": true,
+   "distance": 0.69,
+   "time": 1.0,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 3,
+   "goal": false,
+   "fell": true,
+   "distance": 0.62,
+   "time": 1.1,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 4,
+   "goal": false,
+   "fell": true,
+   "distance": 0.5,
+   "time": 1.4,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 5,
+   "goal": false,
+   "fell": true,
+   "distance": 3.58,
+   "time": 6.1,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 6,
+   "goal": false,
+   "fell": true,
+   "distance": 5.04,
+   "time": 8.3,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 7,
+   "goal": false,
+   "fell": true,
+   "distance": 3.93,
+   "time": 6.2,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 8,
+   "goal": false,
+   "fell": true,
+   "distance": 2.47,
+   "time": 4.3,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 9,
+   "goal": false,
+   "fell": true,
+   "distance": 3.69,
+   "time": 6.0,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 10,
+   "goal": false,
+   "fell": true,
+   "distance": 0.29,
+   "time": 0.7,
+   "sections": 0
+  },
+  {
+   "injury": "healthy",
+   "difficulty": 0.0,
+   "layout": 11,
+   "goal": false,
+   "fell": true,
+   "distance": 1.4,
+   "time": 2.8,
+   "sections": 0
+  }
+ ]
+}

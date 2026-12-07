@@ -606,8 +606,13 @@ def build():
     stat(s, M + 4.15, TOP + 2.2, 3.9, 2.95, "~86%", "of healthy moments read as healthy (all four legs "
          "estimated above 80%)", color=TEAL, big_size=44)
     rect(s, M + 8.3, TOP + 2.2, W - 2 * M - 8.3, 2.95)
+    # [REPLACED] est_line = ("pending: the ring estimator trains tonight" if not any(RMA_E) else
+    #     f"Ring, limp leg, policy driven by the estimate: {best(RMA_E, 'FR:0.0@0.0'):.0f} m/min")
+    # [NEW] the ring teacher falls on any limp leg, so a limp-leg number would only show 0 m; report the
+    #   weak leg (FR 30 %), where the teacher does walk, and compare the estimate with the true input
     est_line = ("pending: the ring estimator trains tonight" if not any(RMA_E) else
-                f"Ring, limp leg, policy driven by the estimate: {best(RMA_E, 'FR:0.0@0.0'):.0f} m/min")
+                f"Ring, weak leg (30%): {best(RMA_E, 'FR:0.3@0.0'):.0f} m/min on the estimate vs "
+                f"{best(RMA_T, 'FR:0.3@0.0'):.0f} on the true strengths")
     txt(s, M + 8.55, TOP + 2.4, W - 2 * M - 8.8, 2.6, [
         [("Validation: ", {"bold": True, "color": INK}), ("course teachers, held-out episodes, two seeds", {})],
         [("Live test: ", {"bold": True, "color": INK}), (est_line, {})]], size=14, after=9)
@@ -617,7 +622,9 @@ def build():
              "One table for the comparison. No adaptation is the healthy policy. The specialist is the "
              "limp-front-right fine-tune. The teacher is told the true leg strengths; blind is the same "
              "network told all legs are healthy; the student is driven by the estimator. Each cell: metres "
-             "walked in 60 seconds, mean of 12 runs, and falls.", nxt())
+             "walked in 60 seconds, mean of 12 runs, and falls. Finding: the teacher, blind and student rows "
+             "are nearly identical, so the one-for-all policy is not using the injury input; only the "
+             "specialist walks on a limp leg, and only on the leg it was trained for.", nxt())
 
     def cell(sm, key):
         if sm is None or key not in sm:
@@ -661,19 +668,25 @@ def build():
         "Stairs and the ramp need both front legs to lift the body",
         "Falls end runs early, so the course curriculum stays at its easiest level",
         "A policy told the injury (teacher) learned neither the course nor the limp"], size=15)
-    txt(s, M + 4.45, TOP + 3.2, W - 2 * M - 4.75, 0.4, "Running now", size=18, color=INK, bold=True)
+    # [REPLACED] "Running now" / "Start from the three-legged ring walker, train on course and ring together"
+    # [NEW] that run finished (p2climp): report it
+    txt(s, M + 4.45, TOP + 3.2, W - 2 * M - 4.75, 0.4, "Latest try", size=18, color=INK, bold=True)
     bullets(s, M + 4.45, TOP + 3.75, W - 2 * M - 4.75, 1.3, [
-        "Start from the three-legged ring walker, train on course and ring together"], size=15, marker=TEAL)
+        "Ring walker trained on course and ring together: a few metres, still 0/12 crossings"],
+        size=15, marker=TEAL)
 
     # 15 what did not work ---------------------------------------------------------------------------------
     s = base(prs, "What did not work, and what it taught us",
              "Honest list. Each of these cost a training run and changed the next one: the stand-still "
              "fine-tune led to the injury-aware reward; the failed course teacher led to training the "
-             "three-legged gait on the ring first; the drill rings showed that the obstacle course "
+             "three-legged gait on the ring first; the ring teacher for every leg walked no better told than "
+             "blind and fell on every limp leg; the drill rings showed that the obstacle course "
              "punishes any change to a working gait.", nxt())
     fails = [("Reward hack (E6)", "The dog sprinted and bounded", "Reward the gait, cap the speed"),
              ("Fine-tune v1, limp", "Stood still", "Don't ask a limp leg to step"),
-             ("Teacher on the course", "Failed even healthy", "Learn the limp gait on flat ground first"),
+             # [REPLACED] ("Teacher on the course", "Failed even healthy", "Learn the limp gait on flat ground first"),
+             ("One policy for every leg (RMA)", "Falls on any limp leg; told or blind, same result",
+              "Learn each limp gait first"),
              ("Drill rings (D1, D2)", "Course fell to 0/12", "Keep the gait that works")]
     cw = (W - 2 * M - 3 * 0.22) / 4
     for i, (head, what, lesson) in enumerate(fails):

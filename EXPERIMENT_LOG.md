@@ -1035,7 +1035,7 @@ injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **
   - Limp-FR specialist (p2ring_0): **FR 0.3 47.1 m, 0 falls**; FL/RR/RL limp 0.2–0.3 m, 12/12 falls.
     A specialist only helps the leg it was trained on.
 
-### S1: slower stride, healthy and limp-leg (2026-12-06 19:30). RUNNING
+### S1: slower stride, healthy and limp-leg (2026-12-06 19:30). DONE (limp: works; healthy: lost crossings, continued as S2)
 
 - **Why:** user feedback: the steps are too quick; slow them down so the robot has more time
   per step to place each foot. Group review #2 asked the same (C17).
@@ -1050,3 +1050,44 @@ injuries, not all twelve: the **front-right leg at 30 % strength (weak)** and **
 - **Test when done** (queued automatically): S1-healthy on the 12 course layouts at 0.5 / 0.75 /
   1.0; S1-limp on the ring (FR limp, FR 0.3, healthy). Keep C16 and p2ring as the presentation
   policies unless S1 matches them.
+
+### P2 v3 result (Amarel, 2026-12-06 evening; `progress/phase2/*.json`)
+
+Ring: 60 s, 12 spawns, metres walked / falls. Course: 12 layouts, goals / falls.
+
+| Run | Healthy | FR limp | FR 30 % | FR 60 % | FL limp | RR limp | RL limp |
+|---|---|---|---|---|---|---|---|
+| Ring RMA teacher s0, true input | 38.5 / 0 | 0.3 / 12 | 19.9 / 6 | 39.0 / 0 | 0.4 / 12 | 0.6 / 10 | 0.1 / 12 |
+| same, blind (told healthy) | 38.5 / 0 | 0.3 / 12 | 27.0 / 4 | 38.9 / 0 | 0.3 / 12 | 0.9 / 9 | 0.1 / 12 |
+| same, estimator input | 38.1 / 0 | 0.3 / 12 | 28.2 / 4 | 38.9 / 0 | 0.3 / 12 | 0.7 / 10 | 0.1 / 12 |
+| Ring RMA teacher s1, true input | 43.9 / 0 | 0.2 / 12 | 23.4 / 3 | 41.6 / 0 | 0.3 / 12 | 0.6 / 12 | 0.1 / 12 |
+| same, blind | 43.9 / 0 | 0.2 / 12 | 24.5 / 0 | 41.5 / 0 | 0.3 / 12 | 0.6 / 12 | 0.1 / 12 |
+| same, estimator input | 44.0 / 0 | 0.1 / 12 | 24.5 / 1 | 41.6 / 0 | 0.3 / 12 | 0.4 / 12 | 0.1 / 12 |
+
+- **Ring RMA (FAILED as a limp-leg method):** one policy for every leg falls on every limp leg.
+  True input, blind input and estimator input give nearly the same numbers, so the policy does not
+  use the strength input; it learned one cautious gait that tolerates a weak leg. The ring
+  estimators themselves are accurate on held-out episodes (seed 1: injured leg found 99.3 %,
+  healthy read as healthy 98.8 %, MAE 0.008), so the gap is the teacher, not the estimator.
+- **Mid-walk onset (estimator input, injury at 10 s):** FR 30 %: 23.0 / 18.4 m walked after the
+  failure, 2–3 of 12 fell; FR or RL limp: under 0.7 m after the failure, all fell.
+- **Course limp (p2climp, ring walker trained on course + ring):** FR limp at 0 / 0.5 / 1.0:
+  s0 6.5 / 6.2 / 4.4 m, s1 9.3 / 3.9 / 5.0 m; 1 goal in 36 runs (s1 at difficulty 0). Up from
+  1.1 m, still no crossings. Its healthy runs got worse (3–4 m, most fall). FAILED.
+- **Weak leg, more training (p2ft3_0):** FR 30 % at 0.5 / 1.0: 0 / 0 goals (5.3 / 4.7 m). Worse
+  than p2ft2 (5 / 1); the longer run overfit or drifted. Keep p2ft2 for the presentation.
+- **S1-limp (slow stride, ring):** FR limp 36.1 m / 0 falls (s0), 35.7 m / 0 (s1); FR 30 %
+  15.3 m / 11 (s0), 35.8 m / 2 (s1). Slower than p2ring (42.8 m) by design (0.5 vs 0.6 m/s
+  target) and still no falls with the limp leg: the slow stride works for the limp leg. Healthy
+  legs: 2–3 m, all fall (it no longer knows a four-legged gait; p2ring kept 44.8 m).
+- **S1-healthy (slow stride, course):** goals at 0.5 / 0.75 / 1.0: s0 4 / 3 / 0, s1 3 / 1 / 0
+  (C16: 9 / – / 9). 60M steps were not enough to relearn the course at the slower stride.
+
+### S2: slow stride, healthy, longer fine-tune. RUNNING (Amarel job 64912846, 2 seeds)
+
+- **Why:** S1-healthy lost most crossings after 60M steps; the limp-leg version shows the slower
+  stride itself is learnable. Give the healthy course policy more time.
+- **What:** from S1-healthy seed 0 (341M), same settings (`--gait-period 0.7 --target-speed 0.5`,
+  sections at 0.75), 341M → 461M.
+- **Test:** 12 layouts at 0.5 / 0.75 / 1.0. Swap it into the presentation only if it reaches
+  C16's 9/12.
