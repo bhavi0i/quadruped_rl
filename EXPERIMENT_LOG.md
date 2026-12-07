@@ -1156,6 +1156,17 @@ instead. Amarel was idle about 03:00-08:50.
 - Decision: M1 s1 stays the 0.6 s result on slide 15; C16 stays the course policy. Slide 15 notes
   now say the longer run collapsed too.
 
+### Presentation: videos as looping GIFs (2026-12-07, user request "make the videos repeating gifs in the pptx")
+
+- `movie()` in `presentation/final_v1/build_slides.py` now converts each mp4 (ffmpeg from
+  imageio-ffmpeg) to an animated GIF that loops forever and places it as a picture: it plays by
+  itself in PowerPoint, Keynote and Google Slides, with no click. The old mp4 embedding is kept
+  commented ([REPLACED]).
+- 360 px wide, 8 fps, 96-colour palette, cropped to each box's shape; the fall clips (~1.5 s) hold
+  their last frame 1.5 s before repeating. Full clip length kept (10 to 40 s).
+- 10 GIFs on slides 2, 5 (×3), 6, 7, 10, 15, 17 (×2); all `loop=0`. PPTX 32.6 MB (41 MB at
+  400 px / 10 fps). Both deck checks pass.
+
 ### Presentation: more slides play video (2026-12-07, user request "include videos in presentation")
 
 Still pictures replaced by embedded, playable videos (poster frame shows in the PDF):

@@ -205,20 +205,44 @@ def pic(slide, path, x, y, w, h, trim_top=0):
     return slide.shapes.add_picture(out, Inches(x), Inches(y), Inches(w), Inches(h))
 
 
+# [REPLACED] embedded mp4 (user: "make the videos repeating gifs in the pptx")
+# def movie(slide, video, poster, x, y, w, h):
+#     """embedded mp4 (plays in PowerPoint/Keynote); the poster frame is pre-cropped to the box."""
+#     tgt = w / h
+#     key = hashlib.md5(f"{poster}|{tgt:.4f}|poster".encode()).hexdigest()[:12]
+#     out = os.path.join(CACHE, key + ".png")
+#     if not os.path.exists(out):
+#         im = Image.open(poster).convert("RGB")
+#         iw, ih = im.size
+#         if abs(iw / ih - tgt) > 0.01:
+#             nh = int(iw / tgt)
+#             im = im.crop((0, max(0, (ih - nh) // 2), iw, max(0, (ih - nh) // 2) + nh)) if nh <= ih else im
+#         im.save(out)
+#     return slide.shapes.add_movie(video, Inches(x), Inches(y), Inches(w), Inches(h),
+#                                   poster_frame_image=out, mime_type="video/mp4")
+GIF_W, GIF_FPS = 360, 8           # [NEW] GIF size and frame rate (keeps the deck small enough to email)
+
+
 def movie(slide, video, poster, x, y, w, h):
-    """embedded mp4 (plays in PowerPoint/Keynote); the poster frame is pre-cropped to the box."""
+    """[NEW] the video as an animated GIF that loops forever (plays in PowerPoint, Keynote, Google Slides
+    with no click). Cropped to the box, 360 px wide, 8 fps. Clips under 3 s (the falls) hold their last
+    frame 1.5 s before repeating. `poster` is unused: the PDF shows the GIF's first frame."""
+    import subprocess
+    import imageio_ffmpeg
     tgt = w / h
-    key = hashlib.md5(f"{poster}|{tgt:.4f}|poster".encode()).hexdigest()[:12]
-    out = os.path.join(CACHE, key + ".png")
+    key = hashlib.md5(f"{video}|{os.path.getmtime(video)}|{tgt:.4f}|{GIF_W}|{GIF_FPS}|gif".encode()).hexdigest()[:12]
+    out = os.path.join(CACHE, key + ".gif")
     if not os.path.exists(out):
-        im = Image.open(poster).convert("RGB")
-        iw, ih = im.size
-        if abs(iw / ih - tgt) > 0.01:
-            nh = int(iw / tgt)
-            im = im.crop((0, max(0, (ih - nh) // 2), iw, max(0, (ih - nh) // 2) + nh)) if nh <= ih else im
-        im.save(out)
-    return slide.shapes.add_movie(video, Inches(x), Inches(y), Inches(w), Inches(h),
-                                  poster_frame_image=out, mime_type="video/mp4")
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        dur = imageio_ffmpeg.count_frames_and_secs(video)[1]
+        hold = ",tpad=stop_mode=clone:stop_duration=1.5" if dur < 3 else ""
+        gh = int(round(GIF_W / tgt / 2)) * 2      # crop to the box's shape, wider or narrower than 4:3
+        vf = (f"fps={GIF_FPS},scale={GIF_W}:{gh}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={GIF_W}:{gh}"
+              f"{hold},split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];"
+              f"[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle")
+        subprocess.run([ff, "-v", "error", "-y", "-i", video, "-filter_complex", vf, "-loop", "0", out], check=True)
+    return slide.shapes.add_picture(out, Inches(x), Inches(y), Inches(w), Inches(h))
 
 
 def tag(slide, x, y, text, color=ORANGE, fill=None):
