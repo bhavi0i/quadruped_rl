@@ -341,7 +341,7 @@ def build():
              "We trained a Unitree Go1 in simulation to walk and cross an obstacle course, broke one of "
              "its legs, measured how badly it fails, and trained it to keep walking on three legs.",
              nxt(), dark=True)
-    pic(s, os.path.join(FRAMES, "ring_limp_FR_adapted_50.png"), 7.35, 0, W - 7.35, H, trim_top=80)
+    pic(s, os.path.join(FRAMES, "clean_ring_limp_adapted_50.png"), 7.35, 0, W - 7.35, H, trim_top=80)
     txt(s, 0.75, 1.55, 6.3, 0.35, "FINAL PRESENTATION", size=12.5, color=ORANGE, bold=True)
     txt(s, 0.75, 2.0, 6.3, 2.6, "Teaching a robot dog to walk, and to keep walking when a leg fails",
         size=38, color=CARD, bold=True, spacing=1.05)
@@ -457,9 +457,10 @@ def build():
              "C16 seed 1 at 281M steps is the healthy policy every injured test starts from. The video is "
              "a full-difficulty crossing.", nxt())
     rect(s, M, TOP, 6.2, 5.15)
-    movie(s, os.path.join(REPO, "progress", "milestones", "STAGE2c_c16_seed1_281M_full_9of12",
-                          "crossing_full_layout2.mp4"),
-          os.path.join(FRAMES, "c16_noadapt_healthy_50.png"), M + 0.15, TOP + 0.15, 5.9, 4.42)
+    # [REPLACED] crossing_full_layout2.mp4 -- [NEW] cleanest of the 7 full-difficulty crossings
+    #   (tools/pick_clean_demo.py: layout 0, fewest shin contacts)
+    movie(s, os.path.join(MEDIA, "phase2", "clean_course_healthy.mp4"),
+          os.path.join(FRAMES, "clean_course_healthy_50.png"), M + 0.15, TOP + 0.15, 5.9, 4.42)
     txt(s, M + 0.2, TOP + 4.65, 5.8, 0.4, "C16 crossing the full-difficulty course (video)", size=12,
         color=MUTED, italic=True)
     cell_grid(s, 7.1, TOP, [2.3, 1.2, 1.2, 1.2], 0.62,
@@ -561,8 +562,8 @@ def build():
     rect(s, M, TOP, 7.3, 5.15)
     s.shapes.add_picture(chart_path("ring"), Inches(M + 0.2), Inches(TOP + 0.25), Inches(6.9))
     rect(s, 8.15, TOP, W - M - 8.15, 5.15)
-    movie(s, os.path.join(MEDIA, "phase2", "ring_limp_FR_adapted.mp4"),
-          os.path.join(FRAMES, "ring_limp_FR_adapted_50.png"), 8.3, TOP + 0.15, W - M - 8.45, 3.43)
+    movie(s, os.path.join(MEDIA, "phase2", "clean_ring_limp_adapted.mp4"),     # [NEW] cleanest of 24 starts
+          os.path.join(FRAMES, "clean_ring_limp_adapted_50.png"), 8.3, TOP + 0.15, W - M - 8.45, 3.43)
     txt(s, 8.3, TOP + 3.7, W - M - 8.45, 1.3, [
         [("Video: ", {"bold": True, "color": INK}), ("adapted policy, front-right leg limp, 30 s, no fall", {})],
         [("Seed 0 also keeps a healthy walk: ", {"bold": True, "color": INK}),
@@ -716,7 +717,7 @@ def build():
              f"healthy, slow stride, course crossings at half / full difficulty; fast stride: "
              f"{g(BASE, 'healthy@0.5')}/12 · {g(BASE, 'healthy@1.0')}/12", color=ORANGE, big_size=36)
     rect(s, M + 4.15, TOP, W - 2 * M - 4.15, 5.15)
-    vid = "ring_slowboth_limp" if sb else "ring_limp_FR_slowstride"
+    vid = "clean_ring_slowboth_limp" if sb else "ring_limp_FR_slowstride"   # [NEW] cleanest of 48 runs
     movie(s, os.path.join(MEDIA, "phase2", vid + ".mp4"),
           os.path.join(FRAMES, vid + "_50.png"), M + 4.3, TOP + 0.15, 5.2, 3.9)
     txt(s, M + 9.75, TOP + 0.3, W - 2 * M - 9.95, 4.6, [
@@ -755,12 +756,13 @@ def build():
     # 16 demo -------------------------------------------------------------------------------------------
     s = base(prs, "Demo: the same leg failure, before and after adaptation",
              "Left: the healthy-trained policy with the front-right leg limp, down in half a second. "
-             "Right: the adapted policy with the same injury walking laps. Both videos are embedded; click "
+             "Right: the adapted policy with the same injury, from the same starting spot, walking laps. Both videos are embedded; click "
              "to play.", nxt())
     vw = (W - 2 * M - 0.3) / 2
     for i, (vid, poster, cap, col) in enumerate([
-            ("ring_limp_FR_noadapt.mp4", "ring_limp_FR_noadapt_10.png", "No adaptation: falls in 0.5 s", ORANGE),
-            ("ring_limp_FR_adapted.mp4", "ring_limp_FR_adapted_10.png", "Adapted: 22 m in 30 s, no fall", TEAL)]):
+            # [NEW] same start (spawn 11) for both; the adapted run is the cleanest of 24
+            ("clean_ring_limp_noadapt.mp4", "clean_ring_limp_noadapt_10.png", "No adaptation: falls in 0.5 s", ORANGE),
+            ("clean_ring_limp_adapted.mp4", "clean_ring_limp_adapted_10.png", "Adapted: 22 m in 30 s, no fall", TEAL)]):
         x = M + i * (vw + 0.3)
         rect(s, x, TOP, vw, 5.15)
         movie(s, os.path.join(MEDIA, "phase2", vid), os.path.join(FRAMES, poster), x + 0.15, TOP + 0.15,

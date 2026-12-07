@@ -1140,3 +1140,17 @@ instead. Amarel was idle about 03:00-08:50.
 
 - From M1 seed 1 (341M), same settings (0.6 s, 0.55 m/s, sections at 0.75), 341M → 401M.
 - Watch for the S2 failure (standing still): test on 12 layouts when done.
+
+### Presentation videos: cleanest run per demo (2026-12-07, user request)
+
+`tools/pick_clean_demo.py` replays each policy's deterministic runs without rendering and keeps
+the cleanest that does not fall (and, on the course, reaches the goal). Cleanness score: shin/thigh
+contacts per second, mean body tilt, action jitter. Re-recorded with `record_injury.py` as
+`docs/media/phase2/clean_*.mp4`:
+
+| Demo (slide) | Policy | Picked from | Picked run |
+|---|---|---|---|
+| Healthy full-difficulty crossing (6) | C16 s1 281M | 7 crossings of 12 layouts | layout 0: 0.96 shin contacts/s (old video, layout 2: 1.85), goal at 38.6 s |
+| Limp leg, adapted (1, 10, 17) | p2ring_0 | 48 starts, 2 seeds | start 11: 21.8 m in 30 s, tilt 5.2° |
+| No adaptation (17) | C16 | same start 11 as the adapted video | falls at 0.4 s |
+| One slow policy, limp leg (15) | slowboth_0 | 48 starts, 2 seeds | start 0: 17.4 m, tilt 7.0° (s1: 8.3°) |
